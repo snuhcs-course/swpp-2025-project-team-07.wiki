@@ -1,9 +1,9 @@
 # Document Revision History
 
-| Version | Date       | Key Changes                               |
-|---------|------------|-------------------------------------------|
-| 1.0     | 2025-09-23 | Initial Draft.                            |
-| 1.1     | YYYY-MM-DD | [Brief description of changes].           |
+| Version | Date       | Username     | Key Changes                               |
+|---------|------------|--------------|-------------------------------------------|
+| 1.0     | 2025-09-23 | leejoey0921  | Initial Draft.                            |
+| 1.1     | YYYY-MM-DD | [username]   | [Brief description of changes].           |
 
 ---
 # System Design
