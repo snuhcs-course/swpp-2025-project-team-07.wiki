@@ -17,7 +17,7 @@
     * [Library Name 1]: [Brief description of its purpose]
     * [Library Name 2]: [Brief description of its purpose]
 
-## Android Design
+## Frontend Design
 1. Class Diagrams and Data Models
 [Insert a class diagram for the frontend and backend. The diagrams should include essential classes, key functions, important variables, and clear relationships between them. Refer to the provided link for inspiration.]
 
@@ -40,7 +40,7 @@
 ---
 # Testing Plan
 ## Unit Testing & Integration Testing
-### Android
+### Frontend
 * **Frameworks Used:**
     * Unit Testing: [e.g., Jest, JUnit, NUnit]
     * Integration Testing: [e.g., Cypress, Postman, Selenium]
