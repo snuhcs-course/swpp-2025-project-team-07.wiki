@@ -1,7 +1,4 @@
-# Design Documentation
-
----
-## Document Revision History
+# Document Revision History
 
 | Version | Date       | Key Changes                               |
 |---------|------------|-------------------------------------------|
@@ -9,9 +6,9 @@
 | 1.1     | YYYY-MM-DD | [Brief description of changes].           |
 
 ---
-## System Design
+# System Design
 
-### Architecture Overview
+## Architecture Overview
 
 [Insert a high-level diagram of your system architecture here. You can use tools like Lucidchart, draw.io, or Excalidraw to create a visual representation. Focus on major components, their relationships, and interfaces.]
 
@@ -20,13 +17,13 @@
     * [Library Name 1]: [Brief description of its purpose]
     * [Library Name 2]: [Brief description of its purpose]
 
-### Android Design
+## Android Design
 1. Class Diagrams and Data Models
 [Insert a class diagram for the frontend and backend. The diagrams should include essential classes, key functions, important variables, and clear relationships between them. Refer to the provided link for inspiration.]
 
 2. ...
 
-### API Server Design
+## API Server Design
 1. Class Diagrams
 2. Database Models
 3. Security Considerations
@@ -41,8 +38,8 @@
 5. Deployment Specifications
 
 ---
-## Testing Plan
-
+# Testing Plan
+## Unit Testing & Integration Testing
 ### Android
 * **Frameworks Used:**
     * Unit Testing: [e.g., Jest, JUnit, NUnit]
@@ -69,7 +66,7 @@
     * [Component 1 (e.g., Model)]: [e.g., 80% code coverage]
     * [Component 2 (e.g., View)]: [e.g., 70% code coverage]
     * [Component 3 (e.g., ViewModel)]: [e.g., 90% code coverage]
-### Acceptance Testing
+## Acceptance Testing
 
 The following are the 5 user stories for User Acceptance Testing, which will not be modified after Iteration 3.
 
