@@ -9,7 +9,7 @@
 # System Design
 
 ## Architecture Overview
-<img width="1124" height="800" alt="SWPP-team7" src="https://github.com/user-attachments/assets/bcd7a387-7fe8-4771-8870-bd7780429383" />
+<img width="702" height="500" alt="SWPP-team7" src="https://github.com/user-attachments/assets/bcd7a387-7fe8-4771-8870-bd7780429383" />
 
 
 * **Architectural Pattern:**
