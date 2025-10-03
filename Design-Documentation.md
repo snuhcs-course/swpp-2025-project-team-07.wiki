@@ -26,9 +26,9 @@ Process boundaries are strict by design:
 * Renderer: pure UI + lightweight business logic; never uses Node APIs directly.
 
 ### 2. Class Diagrams and Data Models
+![frontend-class-diagram](https://github.com/user-attachments/assets/0443b79a-a957-4340-b315-6c67b12ca154)
 
 ### 3. UI Composition
-<img width="1425" height="1958" alt="frontend-class-diagram drawio" src="https://github.com/user-attachments/assets/d446d9d7-e3cd-4e71-a6e1-5b08ab5a1573" />
 
 | Component                                                            | Path                               | Notes                                                |
 |----------------------------------------------------------------------|------------------------------------|------------------------------------------------------|
