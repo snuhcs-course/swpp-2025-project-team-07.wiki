@@ -28,7 +28,7 @@ Process boundaries are strict by design:
 ### 2. Class Diagrams and Data Models
 
 ### 3. UI Composition
-<img width="2850" height="2917" alt="frontend-class-diagram drawio" src="https://github.com/user-attachments/assets/d446d9d7-e3cd-4e71-a6e1-5b08ab5a1573" />
+<img width="1425" height="1958" alt="frontend-class-diagram drawio" src="https://github.com/user-attachments/assets/d446d9d7-e3cd-4e71-a6e1-5b08ab5a1573" />
 
 | Component                                                            | Path                               | Notes                                                |
 |----------------------------------------------------------------------|------------------------------------|------------------------------------------------------|
