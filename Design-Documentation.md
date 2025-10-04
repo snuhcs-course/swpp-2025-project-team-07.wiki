@@ -9,23 +9,33 @@
 ---
 # System Design
 
-## Architecture Overview
+## 1. Architecture Overview
 <img width="702" height="500" alt="SWPP-team7" src="https://github.com/user-attachments/assets/bcd7a387-7fe8-4771-8870-bd7780429383" />
 
+Our system architecture consists of 3 following main components.
+* **Frontend**: 
+  * Responsibilities: User interface for application, serves multiple functionalities including chat, and text retrieval by utilizing on-device AI models. Also conducts screen recording and homomorphic encryption/decryption of personal data. Client of API Server, which it communicates over HTTP.
+  * Key Technologies: Electron, llama.cpp, electron-screen-recorder
+* **API Server**: 
+  * Responsibilities: Serves as the single entrypoint into the backend launched in our AWS VPC. Serves the Frontend over HTTP using REST APIs. Performs user authentication using JWT cookies, and is the interface layer between the Frontend and the VectorDB.
+  * Key Technologies: Django, Django REST Framework, Gunicorn, Swagger
+* **VectorDB**:
+  * Responsibilities: Stores homomorphically encrypted user data (both text and video embeddings) in collections. Performs computations for storing or searching and retrieving encrypted data.
+  * Key Technologies: **TODO**
 
-* **Architectural Pattern:**
-* **External Libraries:**
-    * [Library Name 1]: [Brief description of its purpose]
-    * [Library Name 2]: [Brief description of its purpose]
+In addition, there are the following auxillary components:
+* Relational Database: MySQL database hosted on Amazon RDS
+* Static File Storage: Amazon S3 bucket for serving static resources such as user profile photos or HTML/CSS files
 
-## Frontend Design
-### 1. High-Level Frontend Architecture
+
+## 2.Frontend Design
+### 2.1. High-Level Frontend Architecture
 Process boundaries are strict by design:
 * Main: privileged, OS access, key management, encryption/decryption, LLM process control.
 * Preload: exposes a safe window.api surface (whitelist, input validation).
 * Renderer: pure UI + lightweight business logic; never uses Node APIs directly.
 
-### 2. Class Diagrams and Data Models
+### 2.2. Class Diagrams and Data Models
 <div style="width:100%; overflow-x:auto;">
   <a href="https://github.com/user-attachments/assets/0443b79a-a957-4340-b315-6c67b12ca154">
     <img src="https://github.com/user-attachments/assets/0443b79a-a957-4340-b315-6c67b12ca154"
@@ -35,7 +45,7 @@ Process boundaries are strict by design:
 <p><a href="https://github.com/user-attachments/assets/0443b79a-a957-4340-b315-6c67b12ca154">Open full size</a></p>
 
 
-### 3. UI Composition
+### 2.3. UI Composition
 
 | Component                                                            | Path                               | Notes                                                |
 |----------------------------------------------------------------------|------------------------------------|------------------------------------------------------|
@@ -46,7 +56,7 @@ Process boundaries are strict by design:
 | ChatInterface                                                        | `src/components/ChatInterface.tsx` | Chat page scaffold                                   |
 | ChatHeader / ChatMessages / ChatInput / ChatSidebar / SettingsDialog | `src/components/*.tsx`             | Chat UI parts (header, stream, input, nav, settings) |
 
-### 4. Services (Renderer)
+### 2.4. Services (Renderer)
 
 | Service        | Path                        | Responsibility                                                                  |
 |----------------|-----------------------------|---------------------------------------------------------------------------------|
@@ -56,7 +66,7 @@ Process boundaries are strict by design:
 | RecorderService| `src/services/recorder.ts`  | Start/stop screen/mic capture; chunk production                                 |
 | MemoryService  | `src/services/memory.ts`    | Text/video “memory” index/list/remove; decrypt & assemble for playback          |
 
-### 5. State Models (Stores)
+### 2.5. State Models (Stores)
 
 | Store          | Path                       | Core State / Actions                                          |
 |----------------|----------------------------|---------------------------------------------------------------|
@@ -65,19 +75,23 @@ Process boundaries are strict by design:
 | MemoryStore    | `src/stores/memory.ts`     | `items`, `refresh()`, `delete(id)`                            |
 
 
-## API Server Design
-1. Class Diagrams
-2. Database Models
-3. Security Considerations
-4. Performance Requirements
-5. Deployment Specifications
+## 3. API Server Design
+3.1. Class Diagrams
+3.2. Database Models
+3.3. Security Considerations
+3.4. Performance Requirements
+3.5. Deployment Specifications
 
-## VectorDB Design
-1. Class Diagrams
-2. Database Models
-3. Security Considerations
-4. Performance Requirements
-5. Deployment Specifications
+## 4. VectorDB Design
+4.1. Class Diagrams
+4.2. Database Models
+4.3. Security Considerations
+4.4. Performance Requirements
+4.5. Deployment Specifications
+
+---
+## 5. CI/CD
+
 
 ---
 # Testing Plan
