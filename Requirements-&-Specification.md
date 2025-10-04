@@ -267,19 +267,15 @@ Clone differentiates itself by making your entire digital history searchable and
 ---
 # Non-functional Requirements
 
-* **Personalization Quality:** The RAG-enhanced LLM must successfully retrieve relevant context from screen recordings with at least 85% accuracy for queries about recent activities (within the past week). Responses must demonstrably incorporate user-specific context that generic LLMs cannot provide.
+* **Personalization Quality:** The RAG-enhanced LLM must successfully retrieve relevant context from screen recordings with at least 80% accuracy for queries about recent activities (within the past week). Responses must demonstrably incorporate user-specific context that generic LLMs cannot provide.
 
-* **Response Latency:** Standard chat queries without RAG retrieval must complete within 5 seconds. Queries requiring screen history retrieval (RAG-enhanced) must return results within 10 seconds, including vector database search and re-ranking.
+* **Response Latency:** Standard chat queries without RAG retrieval must complete within 3 seconds. Queries requiring screen history retrieval (RAG-enhanced) must return results within 5 seconds, including vector database search.
 
-* **Security & Privacy:** All screen recordings, embeddings, and metadata must be homomorphically encrypted before leaving the device. Cryptographic keys must be stored and managed exclusively on the user's device. The system must protect against honest-but-curious server attacks, ensuring zero plaintext exposure to service providers. All data processing for personalization (embedding generation, RAG retrieval) must occur locally.
+* **Security & Privacy:** All screen recordings and metadata must be encrypted before leaving the device, while embeddings must be homomorphically encrypted to enable secure vector database operations. Cryptographic keys must be stored and managed exclusively on the user's device. The system must protect against honest-but-curious server attacks, ensuring zero plaintext exposure to service providers. All data processing for personalization (embedding generation, RAG retrieval) must occur locally.
 
 * **Recording Performance:** Screen recording must operate continuously with minimal performance impact—less than 10% CPU usage during idle periods and no more than 15% during active recording. Recording must not cause noticeable lag or frame drops in user applications.
 
-* **Storage Efficiency:** Encrypted screen recordings must be efficiently compressed and stored. The system should support at least 30 days of continuous screen recording (8 hours/day) within 50GB of storage, with configurable retention policies.
-
-* **Search Performance:** Natural language queries over the encrypted vector database must return relevant results within 3 seconds for databases containing up to 100,000 embedded screen captures. Semantic search must outperform keyword-based search in user satisfaction metrics.
-
-* **Usability:** First-time users must be able to set up screen recording and make their first context-aware query within 5 minutes. The memory management interface must allow users to understand what's been recorded and delete specific memories within 3 clicks.
+* **Storage Efficiency:** Encrypted screen recordings must be efficiently compressed and stored. The system should support at least 7 days of continuous screen recording (8 hours/day) within 50GB of storage, with configurable retention policies.
 
 * **Reliability:** The application must maintain 99% uptime for local operations. Screen recording must handle application crashes gracefully, automatically resuming after system restart. Encrypted data sync to cloud must occur within 60 seconds of capture, with automatic retry on network failure.
 
