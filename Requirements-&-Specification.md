@@ -43,18 +43,18 @@
 ---
 # Competitive Landscape
 
-Clone differentiates itself by making your entire digital history searchable and usable as context for AI interactions. Unlike traditional AI assistants that only know what you explicitly tell them, Clone automatically understands your context through continuous screen recording. While other tools focus on security or local processing, Clone uniquely combines deep personalization through RAG-enhanced responses with necessary privacy protections.
+Clone differentiates itself by making your entire digital history searchable and usable as context for AI interactions. While ChatGPT uses chat history and user-provided memory for RAG, Clone automatically captures and indexes your screen activity—enabling queries about anything you've seen or done on your computer without manual input. Unlike Cluely's stealth meeting assistance or Limitless's audio-only wearable approach, Clone combines comprehensive visual context capture with on-device processing and homomorphic encryption for true privacy-preserving personalization.
 
-| Feature / Competitor | ChatGPT | Rewind AI | Microsoft Copilot | Ours (Clone) |
-|----------------------|---------|-----------|-------------------|--------------|
+| Feature / Competitor | ChatGPT | [Cluely](https://cluely.com/) |[Limitless](https://www.limitless.ai/) | Ours (Clone) |
+|----------------------|---------|--------|-----------|--------------|
 | Continuous Screen Recording | X | O | X | O |
-| Natural Language Search of History | X | O | X | O |
-| Context-Aware AI Responses (RAG) | X | X | O | O |
+| RAG Context Source | Chat history + Manual memory | Screen + Audio | Audio only | Chat history + Screen recording |
+| Natural Language Search of Screen History | X | X | X | O |
 | On-Device LLM Inference | X | X | X | O |
 | Homomorphic Encryption | X | X | X | O |
 | Zero Server-Side Plaintext Access | X | X | X | O |
-| Contextual Suggested Replies | X | X | O | O |
-| Cross-Platform Desktop Support | O | O (Mac only) | O | O |
+| Contextual Suggested Replies | O | O | O | O |
+| Cross-Platform Desktop Support | O | O | X (wearable) | O |
 | Data Flow Visualization | X | X | X | O |
 
 ---
