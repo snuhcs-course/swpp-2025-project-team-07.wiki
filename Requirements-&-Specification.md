@@ -286,9 +286,286 @@ Clone differentiates itself by making your entire digital history searchable and
 ---
 # User Interface Requirements
 
-[Insert wireframes or UI mockups of your application. Ensure the visuals reflect screen transitions, user inputs, and how the system handles both successful and failure cases.]
+[Figma](https://www.figma.com/make/UeSqCcHQV2wrSOyU1SA2LU/Desktop-App-Auth-Flow?node-id=0-1&t=N8JFKqT925rcPs5s-1)
 
-* **[Page/Screen Name]:** [Briefly describe the functionality of this page, what a user can do, and what inputs are allowed.]
-    * 
-* **[Page/Screen Name]:** [Briefly describe the functionality of this page, what a user can do, and what inputs are allowed.]
-    *
+## Implemented Screens
+
+### 1. Sign In Screen
+**Purpose:** Initial authentication screen for returning users.
+
+**Layout & Components:**
+- **App Icon:** Clone logo displayed at the top center
+- **Header:** "Welcome back" with subtitle "Sign in to your account to continue"
+- **Email Address Field:**
+  - Label: "Email address"
+  - Input field with envelope icon
+  - Placeholder: "Enter your email"
+- **Password Field:**
+  - Label: "Password"
+  - Input field with lock icon
+  - Placeholder: "Enter your password"
+  - Eye icon button to toggle password visibility
+- **Forgot Password Link:** Right-aligned below password field
+- **Sign In Button:** Full-width primary button
+- **Divider:** "or" text centered with horizontal lines
+- **Sign Up Link:** "Don't have an account? Sign up" with "Sign up" as clickable link
+
+**User Interactions:**
+- Click "Sign up" → Navigate to Sign Up screen
+- Click "Forgot password?" → Navigate to Password Recovery flow
+- Enter credentials and click "Sign in" → Validate and navigate to Main Chat Interface
+- Toggle password visibility using eye icon
+
+**Error Handling:**
+- Invalid email format: Display "Please enter a valid email address"
+- Wrong credentials: Display "Invalid email or password"
+- Network error: Display "Connection failed. Please try again"
+- Empty fields: Display "Please fill in all fields"
+
+**Figma Reference:** Image 1
+
+---
+
+### 2. Sign Up Success Screen
+**Purpose:** Confirmation screen shown immediately after successful account creation.
+
+**Layout & Components:**
+- **Success Icon:** Green checkmark with sparkle animation
+- **Header:** "Welcome aboard!"
+- **Subtitle:** "Your account has been successfully created"
+- **Welcome Message:** "Hi there! We're excited to have you join our community."
+- **User Email Display:** Shows the registered email address (e.g., "2668992@snu.ac.kr")
+- **What's Next Section:**
+  - "Complete your profile setup"
+  - "Explore our features and tools"
+  - "Connect with your team"
+- **Continue Button:** "Continue to app →" full-width primary button
+
+**User Interactions:**
+- Click "Continue to app" → Navigate to Main Chat Interface
+- Automatic key generation happens in background during this screen
+
+**Success Flow:**
+- User completes sign up → Encryption keys generated locally → Success screen shown → User clicks continue → Main Chat Interface
+
+**Figma Reference:** Image 2
+
+---
+
+### 3. Main Chat Interface
+**Purpose:** Primary workspace for AI conversations with context-aware assistance.
+
+**Layout & Components:**
+
+**Left Sidebar (Chat History):**
+- **New Chat Button:** "＋ New Chat" button at the top
+- **Chat List:**
+  - Each chat item displays:
+    - Chat icon/avatar
+    - Chat title (e.g., "Project Planning Assistant", "Code Review Helper")
+    - Preview of last message
+    - Timestamp (e.g., "Just now", "1h ago")
+  - Three-dot menu (⋯) for additional options on hover
+- **App Version:** "AI Chat Assistant v1.0" displayed at bottom
+
+**Center Panel (Conversation Area):**
+- **Chat Header:**
+  - AI icon/avatar
+  - Message count indicator (e.g., "1 messages")
+  - User profile icon (right side)
+- **Message Display:**
+  - AI messages with avatar and timestamp
+  - User messages (not shown in current screenshot but will be right-aligned)
+  - Timestamp format: "오후 08:31"
+- **Empty State:** Large conversation area ready for messages
+
+**Bottom Input Area:**
+- **Message Input Field:**
+  - Placeholder: "Type your message..."
+  - Multi-line text input support
+  - Send button (paper plane icon) on the right
+- **Helper Text:** "Press Enter to send, Shift + Enter for new line"
+
+**User Interactions:**
+- Click "＋ New Chat" → Start a new conversation
+- Click on chat in sidebar → Switch to that conversation
+- Type message and press Enter → Send message to AI
+- Click three-dot menu → Rename, delete, or manage chat
+- Click user profile icon → Open Settings
+
+**Features to be Implemented:**
+- Visual indicator when AI is retrieving context from screen recordings
+- Loading animations during LLM inference
+- Screen recording status indicator in header
+- Quick access to Memory Management and Data Flow Visualization
+
+**Error Handling:**
+- Network error during message send: Display "Failed to send message" with retry option
+- LLM inference failure: Display "Unable to generate response. Please try again."
+- Long response time: Show loading indicator with "Generating response..."
+
+**Figma Reference:** Image 3
+
+---
+
+### 4. Settings Screen
+**Purpose:** User profile and application configuration.
+
+**Layout & Components:**
+
+**Modal/Overlay Design:**
+- Close button (×) in top-right corner
+- Settings icon and "Settings" header
+
+**Left Navigation Panel:**
+- **Profile** (currently selected, highlighted)
+- **Appearance**
+- **Notifications**
+- **Privacy**
+
+**Right Content Area (Profile Settings):**
+- **Profile Photo Section:**
+  - Circular avatar with user initials (e.g., "AJ")
+  - "Change Photo" button
+  - Supported formats: "JPG, PNG or GIF. Max size 2MB"
+- **Full Name Field:**
+  - Label: "Full Name"
+  - Input field with current value (e.g., "Alex Johnson")
+- **Email Address Field:**
+  - Label: "Email Address"
+  - Input field with current value (e.g., "alexjohnson@example.com")
+- **Action Buttons:**
+  - "Cancel" button (secondary)
+  - "Save Changes" button (primary, black)
+
+**User Interactions:**
+- Click settings tabs → Switch between Profile, Appearance, Notifications, Privacy
+- Click "Change Photo" → Open file picker for image upload
+- Edit Full Name or Email → Enable "Save Changes" button
+- Click "Cancel" → Discard changes and close settings
+- Click "Save Changes" → Update profile information and show success message
+- Click × or outside modal → Close settings
+
+**Additional Settings Sections (To be implemented):**
+- **Appearance:**
+  - Theme selector: Light / Dark / System
+  - Font size adjuster
+  - Display density options
+- **Notifications:**
+  - Enable/disable desktop notifications
+  - Sound preferences
+  - Message preview settings
+- **Privacy:**
+  - Screen recording controls
+  - Data retention policies
+  - Encryption key management
+  - Export/delete account data
+
+**Error Handling:**
+- Invalid email format: Display "Please enter a valid email address"
+- Image too large: Display "Image must be smaller than 2MB"
+- Network error on save: Display "Failed to save changes" with retry option
+- Successful save: Display "Profile updated successfully" toast notification
+
+**Figma Reference:** Image 4
+
+---
+
+## Screens to be Implemented
+
+### 5. Memory Management Interface
+**Purpose:** Dashboard for viewing, searching, and managing recorded screen context and chat history.
+
+**Planned Components:**
+- **Overview Dashboard:**
+  - Total memories count and storage usage
+  - Breakdown: Chat history vs. Screen recordings
+  - Encryption status indicators
+- **Timeline View:**
+  - Chronological visualization of screen captures
+  - Filter by date range, application, content type
+  - Thumbnail/preview for each memory
+  - Delete and export options
+- **Search Functionality:**
+  - Natural language search bar
+  - Semantic search through encrypted memories
+  - Results with relevance scoring
+- **Settings:**
+  - Retention period configuration
+  - Auto-delete policies
+  - Recording frequency options
+  - Excluded applications list
+
+---
+
+### 6. Screen Recorder Setup Wizard
+**Purpose:** Guided onboarding flow for enabling and configuring screen recording feature.
+
+**Planned Steps:**
+1. **Introduction:**
+   - Explanation of personalization benefits
+   - Visual diagram of data flow
+   - Privacy guarantees
+   - "Enable" or "Skip" options
+
+2. **Permissions:**
+   - OS-level screen recording permission request
+   - Platform-specific instructions
+   - Test recording functionality
+
+3. **Configuration:**
+   - Recording frequency selection
+   - Application exclusions
+   - Storage limits
+   - Confirmation of active recording
+
+---
+
+### 7. Data Flow Visualization
+**Purpose:** Real-time visual representation of how data is captured, encrypted, and used.
+
+**Planned Components:**
+- Node-based diagram showing:
+  - Screen Capture (on device)
+  - Local Embedding Generation
+  - Homomorphic Encryption
+  - Cloud Sync
+  - RAG Retrieval
+- Color-coded encryption status
+- Real-time operation log
+- Technical details toggle
+- Can be accessed as overlay from main interface
+
+---
+
+### 8. Contextual Suggestions Popup
+**Purpose:** Proactive AI assistance based on detected screen content.
+
+**Planned Components:**
+- Non-intrusive notification overlay
+- Preview of detected message/content
+- 2-3 suggested responses
+- Copy to clipboard or open in chat
+- Dismiss and exclusion options
+
+---
+
+## Navigation Flow
+
+```
+Sign In Screen
+    ↓ (successful login)
+Main Chat Interface (default landing)
+    ↔ (sidebar) Chat History
+    → (profile icon) Settings
+        → Profile / Appearance / Notifications / Privacy tabs
+    → (future) Memory Management
+    → (future) Data Flow Visualization
+    
+Sign Up → Success Screen → Main Chat Interface
+
+First-time users (future):
+Sign Up → Success → Screen Recorder Setup Wizard → Main Chat Interface
+```
+
+---
