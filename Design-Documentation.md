@@ -5,7 +5,7 @@
 | 1.0     | 2025-09-23 | leejoey0921  | Initial Draft.                            |
 | 1.1     | 2025-10-02 | leejoey0921  | Add architecture overview.                |
 | 1.2     | 2025-10-03 | YongHyeon02  | Add frontend design.                      |
-
+| 1.3     | 2025-10-05 | leejoey0921  | Add CI/CD pipeline.                       |
 ---
 # System Design
 
@@ -92,6 +92,19 @@ Process boundaries are strict by design:
 ---
 ## 5. CI/CD
 
+<img width="727" height="250" alt="SWPP-team7 - Page 2" src="https://github.com/user-attachments/assets/0306758b-3188-446a-b45c-6c5671617ed7" />
+
+
+We utilize a simple Continuous Integration/Continuous Deployment (CI/CD) workflow centered around Github Actions, Docker, and AWS.
+The pipeline is either triggered manually, or by a Pull Request (PR) targeting the `main` branch.
+
+**CI**: Testing and Building:
+* When triggered, a GitHub Action automatically runs unit tests and lint checks. ex) for the Django app: `python manage.py test`
+* If the tests pass, the pipeline executes the Build phase: a new Docker image is built and pushed to the Amazon Elastic Container Registry (ECR).
+
+**CD**: Zero-Touch Update:
+* The GitHub Action establishes a secure SSH connection to the EC2 instance to run the Docker image.
+* The deployment script on the EC2 host pulls the new Docker image from ECR, stops the old container, and starts a new one using the latest image.
 
 ---
 # Testing Plan
