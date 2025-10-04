@@ -1,6 +1,6 @@
 # Project: Clone
 
-<img width="1024" height="1024" alt="Image" src="https://github.com/user-attachments/assets/be0d399f-2404-4922-87ca-a3542fd222a9" />
+<img width="512" height="512" alt="Image" src="https://github.com/user-attachments/assets/be0d399f-2404-4922-87ca-a3542fd222a9" />
 
 ## Table of Contents
 1. [Document Revision History](#document-revision-history)
