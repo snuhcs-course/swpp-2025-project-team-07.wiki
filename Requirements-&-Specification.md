@@ -1,4 +1,22 @@
-### Document Revision History
+# Project: Clone
+
+## Table of Contents
+1. [Document Revision History](#document-revision-history)
+2. [Project Abstract](#project-abstract)
+3. [Customer](#customer)
+4. [Competitive Landscape](#competitive-landscape)
+5. [Functional Requirements](#functional-requirements)
+   - [User Stories](#user-stories)
+     - [Epic 1: User Account & Profile Management](#epic-1-user-account--profile-management)
+     - [Epic 2: Core Chat Experience](#epic-2-core-chat-experience)
+     - [Epic 3: Chat History & Management](#epic-3-chat-history--management)
+     - [Epic 4: Screen Recording & Memory Management](#epic-4-screen-recording--memory-management)
+     - [Epic 5: Privacy & Security](#epic-5-privacy--security)
+     - [Epic 6: Advanced Personalization Features](#epic-6-advanced-personalization-features)
+6. [Non-functional Requirements](#non-functional-requirements)
+7. [User Interface Requirements](#user-interface-requirements)
+
+# Document Revision History
 
 | Version | Date       | Username     | Key Changes                               |
 |---------|------------|--------------|-------------------------------------------|
