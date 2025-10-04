@@ -12,7 +12,7 @@
      - [Epic 3: Chat History & Management](#epic-3-chat-history--management)
      - [Epic 4: Screen Recording & Memory Management](#epic-4-screen-recording--memory-management)
      - [Epic 5: Privacy & Security](#epic-5-privacy--security)
-     - [Epic 6: Advanced Personalization Features](#epic-6-advanced-personalization-features)
+     - [Epic 6: Advanced Personalization Features with Recorded Contents](#epic-6-advanced-personalization-features-with-recorded-contents)
 6. [Non-functional Requirements](#non-functional-requirements)
 7. [User Interface Requirements](#user-interface-requirements)
 
@@ -26,7 +26,7 @@
 ---
 # Project Abstract
 
-**Clone** is a desktop application that creates a personalized AI assistant by continuously recording and understanding your digital activities. Built with Electron, Clone captures everything you see and do on your screen—from YouTube videos you watch to messages you receive—and makes this context instantly searchable through natural language queries. Instead of manually copying and pasting information, users can simply ask "What were the shoes mentioned in the fashion video I watched earlier?" or "Suggest a response to James's message" and receive contextually aware, personalized answers. The system performs on-device LLM inference using Gemma 3 4B and leverages Retrieval-Augmented Generation (RAG) with your screen history to provide uniquely tailored responses that no cloud-based AI can match. To enable this unprecedented level of personalization, Clone employs homomorphic encryption for all stored data, ensuring that your complete digital history remains private and secure—processed locally and stored as encrypted vectors that even the service provider cannot access. Clone transforms passive screen time into an active, queryable memory that makes AI assistance truly personal.
+**Clone** is a desktop application that creates a personalized AI assistant by continuously recording and understanding your digital activities. Built with Electron, Clone captures everything you see and do on your screen—from YouTube videos you watch to messages you receive—and makes this context instantly searchable through natural language queries. Instead of manually copying and pasting information, users can simply ask "What were the shoes mentioned in the fashion video I watched earlier?" or "Suggest a response to James's message" and receive contextually aware, personalized answers. The system performs on-device LLM inference and leverages Retrieval-Augmented Generation (RAG) with your screen history to provide uniquely tailored responses that no cloud-based AI can match. To enable this unprecedented level of personalization, Clone employs homomorphic encryption, ensuring that your complete digital history remains private and secure—processed locally and stored as encrypted vectors that even the service provider cannot interpret. Clone transforms passive screen time into an active, queryable memory that makes AI assistance truly personal.
 
 ---
 # Customer
@@ -81,16 +81,16 @@ Clone differentiates itself by making your entire digital history searchable and
   * **Scenario:** Accessing profile information
     * **Given** I am logged in
     * **When** I navigate to the profile settings page
-    * **Then** I can see my account details, current LLM model selection, screen recording status, storage usage, and UI preferences
+    * **Then** I can see my account details, current LLM model selection, screen recording status, and UI preferences
 
 * **Story 1.3: Edit Profile and Preferences**
   
-  **As a** user, **I want** to edit my profile and preferences, **so that** I can adjust the AI model parameters, screen recording frequency, and UI theme to suit my workflow.
+  **As a** user, **I want** to edit my profile and preferences, **so that** I can adjust the AI model parameters, and UI theme to suit my workflow.
   
   **User Acceptance Criteria:**
   * **Scenario:** Modifying user preferences
     * **Given** I am on the profile settings page
-    * **When** I change my AI model settings, enable/disable screen recording, or select a different theme, and click save
+    * **When** I change my AI model settings, or select a different theme, and click save
     * **Then** my preferences are updated immediately and reflected throughout the application
 
 ---
@@ -196,16 +196,6 @@ Clone differentiates itself by making your entire digital history searchable and
     * **When** I navigate to the Memory Management interface
     * **Then** I can see a timeline view of my recorded screens (represented as thumbnails or text summaries), filter by date or application, search by content, and delete individual memories or bulk selections
 
-* **Story 4.3: Configure Screen Recording Exclusions**
-  
-  **As a** user, **I want** to exclude specific applications or windows from recording, **so that** I can use Clone without capturing sensitive apps like banking or private conversations.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Setting up exclusion rules
-    * **Given** I am in the screen recording settings
-    * **When** I add applications to the exclusion list (e.g., banking apps, password managers)
-    * **Then** those applications are never recorded, even when recording is active globally, and I receive confirmation of the exclusion
-
 ---
 
 ### Epic 5: Privacy & Security
@@ -237,7 +227,7 @@ Clone differentiates itself by making your entire digital history searchable and
 
 ---
 
-### Epic 6: Advanced Personalization Features
+### Epic 6: Advanced Personalization Features with Recorded Contents
 *Stories that provide enhanced ways of interacting with the user's recorded context.*
 
 * **Story 6.1: Natural Language Search of Past Screen Content**
