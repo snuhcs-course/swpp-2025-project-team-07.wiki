@@ -471,7 +471,7 @@ Clone differentiates itself by making your entire digital history searchable and
 - Successful save: Display "Profile updated successfully" toast notification
 
 **Figma Reference:**
-<img width="2864" height="1277" alt="Image" src="https://github.com/user-attachments/assets/53784960-cd3d-4592-8a18-e47a4b9ea211" />
+<img width="560" height="240" alt="Image" src="https://github.com/user-attachments/assets/53784960-cd3d-4592-8a18-e47a4b9ea211" />
 
 ---
 
