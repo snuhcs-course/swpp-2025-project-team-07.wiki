@@ -323,7 +323,8 @@ Clone differentiates itself by making your entire digital history searchable and
 - Empty fields: Display "Please fill in all fields"
 
 **Figma Reference:**
-<img width="2872" height="1283" alt="Image" src="https://github.com/user-attachments/assets/699b494f-c58b-4cb5-9814-5a87151ce5c1" />
+
+<img width="560" height="240" alt="Image" src="https://github.com/user-attachments/assets/699b494f-c58b-4cb5-9814-5a87151ce5c1" />
 
 ---
 
@@ -350,7 +351,8 @@ Clone differentiates itself by making your entire digital history searchable and
 - User completes sign up → Encryption keys generated locally → Success screen shown → User clicks continue → Main Chat Interface
 
 **Figma Reference:**
-<img width="2879" height="1288" alt="Image" src="https://github.com/user-attachments/assets/b1867dc4-b2fd-426b-88cb-6bb38052a1b7" />
+
+<img width="560" height="240" alt="Image" src="https://github.com/user-attachments/assets/b1867dc4-b2fd-426b-88cb-6bb38052a1b7" />
 
 ---
 
@@ -407,7 +409,8 @@ Clone differentiates itself by making your entire digital history searchable and
 - Long response time: Show loading indicator with "Generating response..."
 
 **Figma Reference:**
-<img width="2879" height="1277" alt="Image" src="https://github.com/user-attachments/assets/39ea5471-6bb4-4902-8cc5-6dd9baefd19d" />
+
+<img width="560" height="240" alt="Image" src="https://github.com/user-attachments/assets/39ea5471-6bb4-4902-8cc5-6dd9baefd19d" />
 
 ---
 
@@ -471,6 +474,7 @@ Clone differentiates itself by making your entire digital history searchable and
 - Successful save: Display "Profile updated successfully" toast notification
 
 **Figma Reference:**
+
 <img width="560" height="240" alt="Image" src="https://github.com/user-attachments/assets/53784960-cd3d-4592-8a18-e47a4b9ea211" />
 
 ---
