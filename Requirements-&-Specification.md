@@ -322,7 +322,8 @@ Clone differentiates itself by making your entire digital history searchable and
 - Network error: Display "Connection failed. Please try again"
 - Empty fields: Display "Please fill in all fields"
 
-**Figma Reference:** Image 1
+**Figma Reference:**
+<img width="2872" height="1283" alt="Image" src="https://github.com/user-attachments/assets/699b494f-c58b-4cb5-9814-5a87151ce5c1" />
 
 ---
 
@@ -348,7 +349,8 @@ Clone differentiates itself by making your entire digital history searchable and
 **Success Flow:**
 - User completes sign up → Encryption keys generated locally → Success screen shown → User clicks continue → Main Chat Interface
 
-**Figma Reference:** Image 2
+**Figma Reference:**
+<img width="2879" height="1288" alt="Image" src="https://github.com/user-attachments/assets/b1867dc4-b2fd-426b-88cb-6bb38052a1b7" />
 
 ---
 
@@ -404,7 +406,8 @@ Clone differentiates itself by making your entire digital history searchable and
 - LLM inference failure: Display "Unable to generate response. Please try again."
 - Long response time: Show loading indicator with "Generating response..."
 
-**Figma Reference:** Image 3
+**Figma Reference:**
+<img width="2879" height="1277" alt="Image" src="https://github.com/user-attachments/assets/39ea5471-6bb4-4902-8cc5-6dd9baefd19d" />
 
 ---
 
@@ -467,7 +470,8 @@ Clone differentiates itself by making your entire digital history searchable and
 - Network error on save: Display "Failed to save changes" with retry option
 - Successful save: Display "Profile updated successfully" toast notification
 
-**Figma Reference:** Image 4
+**Figma Reference:**
+<img width="2864" height="1277" alt="Image" src="https://github.com/user-attachments/assets/53784960-cd3d-4592-8a18-e47a4b9ea211" />
 
 ---
 
