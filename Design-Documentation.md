@@ -72,7 +72,7 @@ Process boundaries are strict by design:
 4. Performance Requirements
 5. Deployment Specifications
 
-### VectorDB Design
+## VectorDB Design
 1. Class Diagrams
 2. Database Models
 3. Security Considerations
