@@ -29,6 +29,7 @@ Our system architecture consists of 3 following main components.
 * **VectorDB**:
   * Responsibilities: Stores homomorphically encrypted user data (both text and video embeddings) in collections. Performs computations for storing or searching and retrieving encrypted data. Has a Django REST API layer to interface with API Server.
   * Key Technologies: Django, Gunicorn, Swagger, HEXL
+    * [HEXL](https://github.com/IntelLabs/hexl) is a library to accelerate homomorphic encryption operations.  
 
 In addition, there are the following auxillary components:
 * Relational Database: MySQL database hosted on Amazon RDS
@@ -293,7 +294,6 @@ erDiagram
 
 ### 4.5. Deployment Specifications
 
-- The vector database uses the **[HEXL](https://github.com/IntelLabs/hexl)** library to accelerate homomorphic encryption operations.  
 - Because HEXL relies on **AVX (Advanced Vector Extensions)** for SIMD (Single Instruction, Multiple Data) optimization, the deployment instance must support AVX.  
 - **Multi-threading** is essential for optimal performance, and the CPU must have enough cores to exceed the optimal thread count.  
 - The **network bandwidth** should be at least **3 Gbps** to minimize the impact of latency on retrieval operations.
