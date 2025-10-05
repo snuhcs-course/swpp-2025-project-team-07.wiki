@@ -121,6 +121,256 @@ privacy-preserving AI assistance.
 ### 3.3. API Specifications
 http://ec2-43-202-157-112.ap-northeast-2.compute.amazonaws.com:8000/swagger/
 
+#### Security
+**Bearer**  
+
+|apiKey|*API Key*|
+|---|---|
+|Name|Authorization|
+|In|header|
+
+#### POST /auth/login/
+
+Description: Login with email and password
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| data | body |  | Yes | [UserLogin](#UserLogin) |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Login successful |
+| 400 | Invalid credentials |
+
+#### POST /auth/logout/
+
+Description: Logout user by blacklisting refresh token
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| data | body |  | Yes | object |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Logout successful |
+| 400 | Bad Request |
+
+Security
+
+| Security Schema | Scopes |
+| --- | --- |
+| Bearer | |
+
+#### POST /auth/refresh/
+
+Description: Takes a refresh type JSON web token and returns an access type JSON web token if the refresh token is valid.
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| data | body |  | Yes | [TokenRefresh](#TokenRefresh) |
+
+Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 |  | [TokenRefresh](#TokenRefresh) |
+
+#### POST /auth/signup/
+
+Description: Register a new user
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| data | body |  | Yes | [UserSignup](#UserSignup) |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 201 | User created successfully |
+| 400 | Bad Request |
+
+#### GET /collections/
+
+Description: [MOCK] List all collections for the authenticated user. Filter by collection_type (TEXT or VIDEO).
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| collection_type | query | Filter by collection type | No | string |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | List of collections |
+
+Security
+
+| Security Schema | Scopes |
+| --- | --- |
+| Bearer | |
+
+##### POST
+Description: [MOCK] Create a new collection
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| data | body |  | Yes | object |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 201 | Collection created |
+
+Security
+
+| Security Schema | Scopes |
+| --- | --- |
+| Bearer | |
+
+#### POST /collections/search/
+
+Description: [MOCK] Perform homomorphic search across collections. Returns HE-encrypted similarity scores.
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| data | body |  | Yes | object |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Search results with HE-encrypted similarity scores |
+
+Security
+
+| Security Schema | Scopes |
+| --- | --- |
+| Bearer | |
+
+#### POST /collections/{collection_id}/keys/
+
+Description: [MOCK] Store HE-encrypted vectors and AES-encrypted values. Called every 5 seconds during screen recording or after chat messages.
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| collection_id | path |  | Yes | string |
+| data | body |  | Yes | object |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 201 | Keys stored successfully |
+
+Security
+
+| Security Schema | Scopes |
+| --- | --- |
+| Bearer | |
+
+#### POST /collections/{collection_id}/retrieve/
+
+Description: [MOCK] Retrieve top-k results using PIR. Returns AES-encrypted data and metadata.
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| collection_id | path |  | Yes | string |
+| data | body |  | Yes | object |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Retrieved encrypted payloads |
+
+Security
+
+| Security Schema | Scopes |
+| --- | --- |
+| Bearer | |
+
+#### GET /user/profile/
+
+Description: Get current user's profile information
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+
+Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | User profile retrieved successfully | [User](#User) |
+| 401 | Unauthorized - Invalid or missing token |  |
+
+Security
+
+| Security Schema | Scopes |
+| --- | --- |
+| Bearer | |
+
+#### Models
+
+
+##### UserLogin
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| email | string (email) |  | Yes |
+| password | string |  | Yes |
+
+##### TokenRefresh
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| refresh | string |  | Yes |
+| access | string |  | No |
+
+##### UserSignup
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| email | string (email) |  | Yes |
+| username | string |  | Yes |
+| password | string |  | Yes |
+| password_confirm | string |  | Yes |
+
+##### User
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | integer |  | No |
+| email | string (email) |  | Yes |
+| username | string |  | Yes |
+| date_joined | dateTime |  | No |
+
+
 ### 3.4. Security Considerations
 The Django server serves as the single entry point into our AWS VPC and is the only component exposed to public internet traffic through the Internet Gateway. Given this critical security boundary, we have implemented several layers of defense:
 
