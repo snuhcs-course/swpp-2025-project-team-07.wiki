@@ -8,6 +8,8 @@
 | 1.3     | 2025-10-05 | leejoey0921  | Add CI/CD pipeline description.           |
 | 1.4     | 2025-10-05 | thetist      | Add vector database design.               |
 | 1.5     | 2025-10-05 | thetist      | Add sequence diagrams.                    |
+| 1.6     | 2025-10-05 | leejoey0921  | Add server design.                        |
+| 1.7     | 2025-10-05 | leejoey0921  | Add testing plan.                         |
 ---
 # System Design
 
@@ -118,11 +120,50 @@ privacy-preserving AI assistance.
 
 
 ## 3. API Server Design
-3.1. Class Diagrams
-3.2. Database Models
-3.3. Security Considerations
-3.4. Performance Requirements
-3.5. Deployment Specifications
+### 3.1. Class Diagrams
+<img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121341" src="https://github.com/user-attachments/assets/cdcf4b3b-c046-46a5-9379-20076be6c1ee" />
+
+* The API Server's operation revolves around the `User` class. As we follow the standard MVT architecture, we have the `User` model and multiple `Views` for signup, login, logout, and retrieving the user profile. We do not have any `Templates` as our application only responds with JSON data.
+* Each user owns JWT tokens for authentication, and Collections that contain metadata for querying the VectorDB.
+
+
+### 3.2. Database Models
+<img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121223" src="https://github.com/user-attachments/assets/655e693a-2547-4ec5-85f5-ce554e157bd9" />
+
+### 3.3. API Specifications
+http://ec2-43-202-157-112.ap-northeast-2.compute.amazonaws.com:8000/swagger/
+
+### 3.4. Security Considerations
+The Django server serves as the single entry point into our AWS VPC and is the only component exposed to public internet traffic through the Internet Gateway. Given this critical security boundary, we have implemented several layers of defense:
+
+* Authentication & Authorization: We use JWT for stateless authentication, implemented via Django REST Framework Simple JWT. Access tokens have a 1-hour lifetime to minimize exposure window, while refresh tokens last 7 days with automatic rotation enabled. All refresh tokens are tracked in the database via the `OutstandingToken` model, and revoked tokens are immediately blacklisted to prevent reuse. User permissions are enforced through Django's built-in permission system integrated with JWT claims.
+
+* Network Security: The EC2 instance resides within our VPC with security groups configured to allow only HTTPS (port 443) and HTTP (port 80) traffic from the internet. All internal VPC resources are isolated from direct internet access and can only be reached through the Django server's authenticated API endpoints. Database access is restricted to connections originating from the Django server's security group.
+
+* Data Protection: User passwords are hashed using Django's default PBKDF2 algorithm with SHA256. Sensitive configuration including SECRET_KEY, database credentials, and AWS credentials are stored as environment variables and never committed to version control. All API responses sanitize sensitive fields (passwords are write-only in serializers).
+
+* API Security: CORS is currently configured for development with CORS_ALLOW_ALL_ORIGINS = True but must be restricted to specific frontend origins in production. Django's CSRF protection is enabled for session-based requests, while JWT tokens provide protection for API endpoints. Rate limiting should be implemented before production deployment to prevent brute-force attacks on authentication endpoints.
+
+### 3.5. Performance Requirements
+
+Performance Requirements
+- Response Latency: omitted as it is highly dependent on the VectorDB performance.
+
+- Throughput:
+  - Minimum 100 concurrent users without performance degradation
+  - Support at least 1,000 requests per minute during normal operation
+  - Peak load capacity of 5,000 requests per minute during high-traffic periods
+
+- Database Performance:
+  - Database queries should be optimized with appropriate indexing, particularly on frequently queried fields (User.email, Collection.user_id + collection_type composite index)
+  - N+1 query problems must be avoided through Django ORM's select_related() and prefetch_related() where applicable
+  - Database connection pooling configured to handle concurrent requests efficiently
+
+- Resource Utilization:
+  - Server memory usage should remain below 70% under normal load
+  - CPU utilization should remain below 60% under normal load to allow headroom for traffic spikes
+
+### 3.6. Deployment Specifications
 * The server process runs in a Docker container, hosted in an EC2 instance in our AWS VPC.
   * There are no strict requirements for the specifications of the host EC2 instance, and for cost-efficiency we are using the `t3.micro` instance type, which is eligible for Free Tier.
   * `t3.micro`: 2 vCPUs, 1.0 GiB Memory, 5 Gbps Network Bandwidth
@@ -186,39 +227,56 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
 
 ---
 # Testing Plan
+
 ## Unit Testing & Integration Testing
+
 ### Frontend
-* **Frameworks Used:**
-    * Unit Testing: [e.g., Jest, JUnit, NUnit]
-    * Integration Testing: [e.g., Cypress, Postman, Selenium]
-* **Coverage Goals:**
-    * [Component 1 (e.g., Model)]: [e.g., 80% code coverage]
-    * [Component 2 (e.g., View)]: [e.g., 70% code coverage]
-    * [Component 3 (e.g., ViewModel)]: [e.g., 90% code coverage]
+
+* Frameworks Used:
+  * Unit Testing: Jest
+  * Integration Testing: Playwright
+
+* Coverage Goals:
+  * State Models (Stores): 80%
+  * Renderer Services (e.g., ApiClient, AuthService): 70%
+  * UI Components (Views): 60% (Focus on interaction logic, not just rendering)
 
 ### API Server
-* **Frameworks Used:**
-    * Unit Testing: [e.g., Jest, JUnit, NUnit]
-    * Integration Testing: [e.g., Cypress, Postman, Selenium]
-* **Coverage Goals:**
-    * [Component 1 (e.g., Model)]: [e.g., 80% code coverage]
-    * [Component 2 (e.g., View)]: [e.g., 70% code coverage]
-    * [Component 3 (e.g., ViewModel)]: [e.g., 90% code coverage]
+
+* Frameworks Used:
+  * Unit Testing: Pytest with pytest-django
+  * Integration Testing: Pytest, Postman (for manual testing)
+
+* Coverage Goals:
+  * Database Models: 80%
+  * Views and Serializers: 90%
 
 ### VectorDB
-* **Frameworks Used:**
-    * Unit Testing: [e.g., Jest, JUnit, NUnit]
-    * Integration Testing: [e.g., Cypress, Postman, Selenium]
-* **Coverage Goals:**
-    * [Component 1 (e.g., Model)]: [e.g., 80% code coverage]
-    * [Component 2 (e.g., View)]: [e.g., 70% code coverage]
-    * [Component 3 (e.g., ViewModel)]: [e.g., 90% code coverage]
+
+* Frameworks Used:
+  * Unit Testing: Pytest
+  * Integration Testing: Pytest-Django (to test the DRF interface)
+
+* Coverage Goals:
+  * Encryption/Decryption Logic (HEXL Interfaces): 90%
+  * Django Models and Views: 80%
+  * Database Models (Key/Vector/Metadata): 90%
+
 ## Acceptance Testing
 
-The following are the 5 user stories for User Acceptance Testing, which will not be modified after Iteration 3.
+The following are the 5 core user stories for User Acceptance Testing (UAT), which will not be modified after Iteration 3. These prioritize security, core functionality, and data privacy.
 
-1.  [User Story 1: As a [type of user], I want to [goal], so that [reason].]
-2.  [User Story 2: As a [type of user], I want to [goal], so that [reason].]
-3.  [User Story 3: As a [type of user], I want to [goal], so that [reason].]
-4.  [User Story 4: As a [type of user], I want to [goal], so that [reason].]
-5.  [User Story 5: As a [type of user], I want to [goal], so that [reason].]
+### 1. Secure Sign-up and Login
+As a new user, I want to sign up and log in securely, so that I can use Private GPT with my own encrypted data.
+
+### 2. Clear Consent UI for Data Recording
+As a privacy-conscious user, I want a clear consent UI and persistent notification, so that I know exactly what’s being recorded and can stop anytime.
+
+### 3. Core Chat Interaction
+As a user, I want to start a chat and see quick, relevant responses, so that I can use the LLM like a normal assistant for real-time assistance.
+
+### 4. On-Device Encryption & Secure Storage
+As a user, I want my captured content to be embedded on-device and sent as Homomorphically Encrypted (HE) vectors, so that the VectorDB never sees plaintext.
+
+### 5. Natural Language Search of Past Content
+As a user, I want to retrieve information about my past actions/screens using natural language queries, so that I can find specific past content efficiently.
