@@ -5,12 +5,16 @@
 | 1.0     | 2025-09-23 | leejoey0921  | Initial Draft.                            |
 | 1.1     | 2025-10-02 | leejoey0921  | Add architecture overview.                |
 | 1.2     | 2025-10-03 | YongHyeon02  | Add frontend design.                      |
-| 1.3     | 2025-10-05 | leejoey0921  | Add CI/CD pipeline.                       |
+| 1.3     | 2025-10-05 | leejoey0921  | Add CI/CD pipeline description.           |
 | 1.4     | 2025-10-05 | thetist      | Add vector database design.               |
+| 1.5     | 2025-10-05 | thetist      | Add sequence diagrams.                    |
 ---
 # System Design
 
 ## 1. Architecture Overview
+
+### 1.1. System Architecture Diagram
+
 <img width="702" height="500" alt="SWPP-team7" src="https://github.com/user-attachments/assets/bcd7a387-7fe8-4771-8870-bd7780429383" />
 
 Our system architecture consists of 3 following main components.
@@ -28,6 +32,119 @@ In addition, there are the following auxillary components:
 * Relational Database: MySQL database hosted on Amazon RDS
 * Static File Storage: Amazon S3 bucket for serving static resources such as user profile photos or HTML/CSS files
 
+### 1.2. Sequence Diagrams
+
+#### 1.2.1. Login & Logout
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant FE as Frontend
+    participant API as API Server
+    participant RDB as RelationalDB
+
+    %% ---------- Login ----------
+    U->>FE: Enter email and password
+    FE->>API: POST /auth/login (email, password)
+    API->>RDB: Query user by email
+    RDB-->>API: Return user record with password_hash
+    API->>API: Verify password hash
+    API-->>FE: Issue JWT cookie (success) or return 401 (failure)
+    FE-->>U: Display main interface
+
+    %% ---------- Logout ----------
+    U->>FE: Click "Logout"
+    FE->>API: POST /auth/logout
+    API-->>FE: Clear JWT cookie
+    FE-->>U: Redirect to sign-in screen
+```
+
+#### 1.2.2. Sync Screen Recording
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant FE as Frontend
+    participant API as API Server
+    participant VDB as VectorDB
+
+    %% ---------- Start Recording ----------
+    U->>FE: Click "Start Recording"
+    FE->>FE: Initialize recording session
+    FE-->>U: Show recording indicator
+
+    %% ---------- Continuous Capture & Upload Loop ----------
+    loop Every 5 seconds during recording
+        FE->>FE: Capture screen frames and user activity
+        FE->>FE: Generate video embeddings from captured frames
+        FE->>FE: Encrypt key vectors (HE) and values (AES)
+        FE->>API: POST /collections/{id}/keys (HE-encrypted vectors, AES-encrypted values, metadata)
+        API->>VDB: Insert key vectors, values, and metadata
+        VDB-->>API: OK
+        API-->>FE: Store complete
+    end
+
+    %% ---------- Stop Recording ----------
+    U->>FE: Click "Stop Recording"
+    FE->>FE: Terminate recording session
+    FE-->>U: Show recording stopped confirmation
+```
+
+#### 1.2.3. Chat
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant FE as Frontend
+    participant API as API Server
+    participant VDB as VectorDB
+
+    %% ---------- Start Chat Query ----------
+    U->>FE: Ask a question
+    FE->>FE: Generate query embedding
+    FE->>FE: Encrypt query vector (HE)
+    FE->>API: Send HE-encrypted query to video and chat collections
+
+    %% ---------- Parallel Search ----------
+    par Search - Video Collection
+        API->>VDB: Perform homomorphic search on video embeddings
+        VDB-->>API: Return HE-encrypted similarity scores (video)
+    and Search - Chat Collection
+        API->>VDB: Perform homomorphic search on chat embeddings
+        VDB-->>API: Return HE-encrypted similarity scores (chat)
+    end
+    API-->>FE: Return HE-encrypted similarity scores from both sources
+
+    %% ---------- Decrypt and Rank per Source ----------
+    FE->>FE: Decrypt similarity scores (video + chat)
+    FE->>FE: Select top-k indices for each source (video + chat)
+
+    %% ---------- Parallel PIR Retrieval ----------
+    par Return - Video Collection
+        FE->>API: Request top-k video memories via PIR
+        API->>VDB: Top-k indices (video)
+        VDB-->>API: Return AES-encrypted data and metadata (video)
+        API-->>FE: Return AES-encrypted payloads (video)
+    and Return - Chat Collection
+        FE->>API: Request top-k chat memories via PIR
+        API->>VDB: Top-k indices (chat)
+        VDB-->>API: Return AES-encrypted data and metadata (chat)
+        API-->>FE: Return AES-encrypted payloads (chat)
+    end
+
+    %% ---------- Decrypt and Respond ----------
+    FE->>FE: Decrypt all retrieved payloads
+    FE->>FE: Generate final response using video and chat context
+    FE-->>U: Display personalized answer
+
+    %% ---------- Save Current Chat ----------
+    FE->>FE: Generate key embedding for new chat history
+    FE->>FE: Encrypt key vector (HE) and value (AES)
+    FE->>API: POST /collections/{id}/keys (HE-encrypted vectors, AES-encrypted values, metadata)
+    API->>VDB: Insert key vectors, values, and metadata (chat)
+    VDB-->>API: OK
+    API-->>FE: Store complete
+```
 
 ## 2.Frontend Design
 ### 2.1. High-Level Frontend Architecture
