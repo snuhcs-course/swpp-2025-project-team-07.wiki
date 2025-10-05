@@ -6,6 +6,7 @@
 | 1.1     | 2025-10-02 | leejoey0921  | Add architecture overview.                |
 | 1.2     | 2025-10-03 | YongHyeon02  | Add frontend design.                      |
 | 1.3     | 2025-10-05 | leejoey0921  | Add CI/CD pipeline.                       |
+| 1.4     | 2025-10-05 | thetist      | Add vector database design.               |
 ---
 # System Design
 
@@ -83,11 +84,93 @@ Process boundaries are strict by design:
 3.5. Deployment Specifications
 
 ## 4. VectorDB Design
-4.1. Class Diagrams
-4.2. Database Models
-4.3. Security Considerations
-4.4. Performance Requirements
-4.5. Deployment Specifications
+
+### 4.1. Class Diagrams
+
+(TBD)
+
+### 4.2. Database Models
+
+```mermaid
+erDiagram
+    USER {
+        bigint id PK
+        string name
+    }
+
+    COLLECTION {
+        bigint id PK
+        bigint user_id FK
+        string name
+        string modality
+        string type
+        int    dim
+        string metric
+    }
+
+    KEY_VECTOR {
+        bigint id PK
+        bigint collection_id FK
+        vector embedding
+        bigint value_id FK
+        bigint metadata_id FK
+        datetime created_at
+    }
+
+    QUERY_VECTOR {
+        bigint id PK
+        bigint collection_id FK
+        vector embedding
+        datetime created_at
+    }
+
+    VALUE {
+        bigint id PK
+        string payload_type
+        text   text_body
+        string uri_or_ref
+        datetime updated_at
+    }
+
+    METADATA {
+        bigint id PK
+        json   attrs_json
+        datetime updated_at
+    }
+
+    USER ||--o{ COLLECTION : has
+    COLLECTION ||--o{ KEY_VECTOR : contains
+    COLLECTION ||--o{ QUERY_VECTOR : queries
+    VALUE ||--o{ KEY_VECTOR : "payload for"
+    METADATA ||--o{ KEY_VECTOR : "describes"
+```
+
+- Each user can have multiple collections.
+- Each collection contains many key vectors and query vectors.
+- Each key vector links to one value and one metadata record.
+- The metadata table stores schema-free attributes in JSON format for filtering and retrieval.
+- Timestamps such as created_at and updated_at are used for filtering and retrieval.
+
+### 4.3. Security Considerations
+
+- The vector database is assumed to operate under a **semi-honest** threat model.  
+- It holds only the **evaluation key** and has no access to the encryption or decryption keys.  
+- Only **authenticated users** are allowed to send queries through the API server, and each user can query **only their own collections**.  
+
+### 4.4. Performance Requirements
+
+- Retrieval operations consist of two main stages: **Search** and **Return**.  
+- The **Search latency** must be less than or equal to **1.5 seconds** for a dataset containing **1 million entries**.  
+- The **Return latency** must also be less than or equal to **1.5 seconds** for the same scale.  
+- The ciphertext storage overhead for **key vectors** must not exceed **6 times** the size of the plaintext data.  
+- The ciphertext storage overhead for **values** must not exceed **2 times** the size of the plaintext data.  
+
+### 4.5. Deployment Specifications
+
+- The vector database uses the **[HEXL](https://github.com/IntelLabs/hexl)** library to accelerate homomorphic encryption operations.  
+- Because HEXL relies on **AVX (Advanced Vector Extensions)** for SIMD (Single Instruction, Multiple Data) optimization, the deployment instance must support AVX.  
+- **Multi-threading** is essential for optimal performance, and the CPU must have enough cores to exceed the optimal thread count.  
+- The **network bandwidth** should be at least **3 Gbps** to minimize the impact of latency on retrieval operations.   
 
 ---
 ## 5. CI/CD
