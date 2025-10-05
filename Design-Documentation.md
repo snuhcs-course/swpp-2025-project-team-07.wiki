@@ -42,16 +42,14 @@ In addition, there are the following auxillary components:
 #### 1.2.1. Login & Logout
 <img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-112047" src="https://github.com/user-attachments/assets/5dbaff9e-d6a0-4ba5-89dc-767810753c3a" />
 
-
 #### 1.2.2. Screen Recording
-<img width="3840" height="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-114734" src="https://github.com/user-attachments/assets/862a5b29-df9b-478e-afc8-db446cacb42c" />
-
+<img alt="Untitled diagram _ Mermaid Chart-2025-10-05-114734" src="https://github.com/user-attachments/assets/862a5b29-df9b-478e-afc8-db446cacb42c" style="max-width:100%; height:auto; display:block; margin:0 auto;" />
 
 #### 1.2.3. Chat
 <img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-112520" src="https://github.com/user-attachments/assets/9790a180-1981-4aaa-81e9-21a56969eb7f" />
 
-
 ## 2.Frontend Design
+
 ### 2.1. High-Level Frontend Architecture
 Process boundaries are strict by design:
 * Main: privileged, OS access, key management, encryption/decryption, LLM process control.
@@ -59,7 +57,7 @@ Process boundaries are strict by design:
 * Renderer: pure UI + lightweight business logic; never uses Node APIs directly.
 
 ### 2.2. Class Diagrams and Data Models
-<img style="max-width:100%; height:auto; display:block; margin:0 auto;" alt="Screenshot 2025-10-05 at 10 29 31 PM" src="https://github.com/user-attachments/assets/064ced60-987e-464e-bb5e-ee133f7b46e6" />
+<img alt="Screenshot 2025-10-05 at 10 29 31 PM" src="https://github.com/user-attachments/assets/064ced60-987e-464e-bb5e-ee133f7b46e6" style="max-width:100%; height:auto; display:block; margin:0 auto;" />
 
 
 ### 2.3. UI Composition
@@ -109,14 +107,13 @@ privacy-preserving AI assistance.
 | ModelDownloader| `src/llm/downloader.ts`       | Downloads Gemma-3-12B-IT (Q4_0, ~7.5GB) to userData      |
 | LLMService     | `src/services/llm.ts`         | Renderer-side singleton API (streaming, session control) |
 
-
 ## 3. API Server Design
+
 ### 3.1. Class Diagrams
 <img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121341" src="https://github.com/user-attachments/assets/cdcf4b3b-c046-46a5-9379-20076be6c1ee" />
 
 * The API Server's operation revolves around the `User` class. As we follow the standard MVT architecture, we have the `User` model and multiple `Views` for signup, login, logout, and retrieving the user profile. We do not have any `Templates` as our application only responds with JSON data.
 * Each user owns JWT tokens for authentication, and Collections that contain metadata for querying the VectorDB.
-
 
 ### 3.2. Database Models
 <img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121223" src="https://github.com/user-attachments/assets/655e693a-2547-4ec5-85f5-ce554e157bd9" />
@@ -167,7 +164,7 @@ Performance Requirements
 
 ### 4.1. Class Diagrams
 
-<img width="1684" height="692" alt="Screenshot 2025-10-05 at 10 07 16 PM" src="https://github.com/user-attachments/assets/51a73e66-7821-4f6e-90f7-3f7f97220688" />
+<img alt="Screenshot 2025-10-05 at 10 07 16 PM" src="https://github.com/user-attachments/assets/51a73e66-7821-4f6e-90f7-3f7f97220688" style="max-width:100%; height:auto; display:block; margin:0 auto;" />
 
 ### 4.2. Database Models
 <img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-120508" src="https://github.com/user-attachments/assets/877d06b1-79c6-4eff-b288-04937f988221" />
