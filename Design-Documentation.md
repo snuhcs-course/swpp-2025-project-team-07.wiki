@@ -261,7 +261,7 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
 The following are the 5 core user stories for User Acceptance Testing (UAT), which will not be modified after Iteration 3. These prioritize security, core functionality, and data privacy.
 
 ### 1. Secure Sign-up and Login
-As a new user, I want to sign up and log in securely, so that I can use Private GPT with my own encrypted data.
+As a new user, I want to sign up and log in securely, so that I can use Clone with my own encrypted data.
 
 ### 2. Clear Consent UI for Data Recording
 As a privacy-conscious user, I want a clear consent UI and persistent notification, so that I know exactly what’s being recorded and can stop anytime.
