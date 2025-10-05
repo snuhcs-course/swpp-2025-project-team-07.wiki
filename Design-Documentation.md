@@ -195,6 +195,24 @@ Process boundaries are strict by design:
 | RecordingStore | `src/stores/recording.ts`  | `isRecording`, `chunks`, `start()`, `stop()`                  |
 | MemoryStore    | `src/stores/memory.ts`     | `items`, `refresh()`, `delete(id)`                            |
 
+### 2.6. Local LLM Integration
+
+The application integrates an on-device LLM ([Gemma-3-12B-IT](https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-gguf))
+running via node-llama-cpp in the Main process for
+privacy-preserving AI assistance.
+
+#### Architecture
+- **Main Process**: Hosts LLMManager and model lifecycle
+- **Preload**: Exposes safe IPC bridge (`window.llmAPI`)
+- **Renderer**: LLMService singleton consumes streamed responses
+
+#### Key Components
+| Component      | Path                          | Responsibility|
+|----------------|-------------------------------|----------------------------------------------------------|
+| LLMManager     | `src/llm/manager.ts`          | Model loading, session management, inference execution   |
+| ModelDownloader| `src/llm/downloader.ts`       | Downloads Gemma-3-12B-IT (Q4_0, ~7.5GB) to userData      |
+| LLMService     | `src/services/llm.ts`         | Renderer-side singleton API (streaming, session control) |
+
 
 ## 3. API Server Design
 3.1. Class Diagrams
