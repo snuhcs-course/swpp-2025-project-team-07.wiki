@@ -51,9 +51,6 @@ In addition, there are the following auxillary components:
 <img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-112520" src="https://github.com/user-attachments/assets/9790a180-1981-4aaa-81e9-21a56969eb7f" />
 
 
-
-
-
 ## 2.Frontend Design
 ### 2.1. High-Level Frontend Architecture
 Process boundaries are strict by design:
@@ -62,7 +59,7 @@ Process boundaries are strict by design:
 * Renderer: pure UI + lightweight business logic; never uses Node APIs directly.
 
 ### 2.2. Class Diagrams and Data Models
-<img width="1684" height="767" alt="Screenshot 2025-10-05 at 10 29 31 PM" src="https://github.com/user-attachments/assets/064ced60-987e-464e-bb5e-ee133f7b46e6" />
+<img width="1684" height="692" alt="Screenshot 2025-10-05 at 10 29 31 PM" src="https://github.com/user-attachments/assets/064ced60-987e-464e-bb5e-ee133f7b46e6" />
 
 
 ### 2.3. UI Composition
