@@ -59,7 +59,118 @@
   * ✅ Yesterday:
   * 🔧 Today:
   * ⚠️ Blockers:
-## Date: 2025-10-04
+
+## Date: 2025-10-03
+* **Minchan Kim**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Junkyoung Lee**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Hyeongjun Jang**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Yonghyeon Cho**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Changwoo Cheon**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+
+## Date: 2025-10-01
+* **Minchan Kim**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Junkyoung Lee**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Hyeongjun Jang**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Yonghyeon Cho**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Changwoo Cheon**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+
+## Date: 2025-09-29
+* **Minchan Kim**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Junkyoung Lee**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Hyeongjun Jang**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Yonghyeon Cho**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Changwoo Cheon**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+
+## Date: 2025-09-26
+* **Minchan Kim**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Junkyoung Lee**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Hyeongjun Jang**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Yonghyeon Cho**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Changwoo Cheon**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+
+## Date: 2025-09-24
+* **Minchan Kim**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Junkyoung Lee**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Hyeongjun Jang**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Yonghyeon Cho**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+* **Changwoo Cheon**
+  * ✅ Yesterday:
+  * 🔧 Today:
+  * ⚠️ Blockers:
+
+## Date: 2025-09-22
 * **Minchan Kim**
   * ✅ Yesterday:
   * 🔧 Today:
