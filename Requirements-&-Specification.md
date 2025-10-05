@@ -24,11 +24,12 @@
 |---------|------------|--------------|-------------------------------------------|
 | 1.0     | 2025-09-23 | leejoey0921  | Initial Draft [no contents]               |
 | 1.1     | 2025-10-04 | Jun-0913     | Initial Version                           |
+| 1.2     | 2025-10-05 | thetist      | Update non-functional requirements.       |
 
 ---
 # Project Abstract
 
-**Clone** is a desktop application that creates a personalized AI assistant by continuously recording and understanding your digital activities. Built with Electron, Clone captures everything you see and do on your screen—from YouTube videos you watch to messages you receive—and makes this context instantly searchable through natural language queries. Instead of manually copying and pasting information, users can simply ask "What were the shoes mentioned in the fashion video I watched earlier?" or "Suggest a response to James's message" and receive contextually aware, personalized answers. The system performs on-device LLM inference and leverages Retrieval-Augmented Generation (RAG) with your screen history to provide uniquely tailored responses that no cloud-based AI can match. To enable this unprecedented level of personalization, Clone employs homomorphic encryption, ensuring that your complete digital history remains private and secure—processed locally and stored as encrypted vectors that even the service provider cannot interpret. Clone transforms passive screen time into an active, queryable memory that makes AI assistance truly personal.
+**Clone** is a desktop app that creates a highly personalized AI assistant by continuously recording and understanding your digital activities. Built with Electron, Clone captures everything you see and do on your screen—from YouTube videos you watch to messages you receive—and makes this context instantly searchable through natural language queries. Instead of manually copying and pasting information, users can simply ask "What were the shoes mentioned in the fashion video I watched earlier?" or "Suggest a response to James's message" and receive contextually aware, personalized answers. The system performs on-device LLM inference and leverages Retrieval-Augmented Generation (RAG) with your screen history to provide uniquely tailored responses that no cloud-based AI can match. To enable this unprecedented level of personalization, Clone employs homomorphic encryption, ensuring that your complete digital history remains private and secure—processed locally and stored as encrypted vectors that even the service provider cannot interpret. Clone transforms passive screen time into an active, queryable memory that makes AI assistance truly personal.
 
 ---
 # Customer
@@ -112,7 +113,7 @@ Clone differentiates itself by making your entire digital history searchable and
   * **Scenario:** Receive a timely response
     * **Given** I have sent a message to the LLM
     * **When** the LLM has processed my query using on-device inference
-    * **Then** I should see a response appear in the chat within 5 seconds for standard queries
+    * **Then** I should see a response appear in the chat within 3 seconds for standard queries
 
 * **Story 2.2: Maintain Conversation Context**
   
@@ -271,19 +272,19 @@ Clone differentiates itself by making your entire digital history searchable and
 
 * **Personalization Quality:** The RAG-enhanced LLM must successfully retrieve relevant context from screen recordings with at least 80% accuracy for queries about recent activities (within the past week). Responses must demonstrably incorporate user-specific context that generic LLMs cannot provide.
 
-* **Response Latency:** Standard chat queries without RAG retrieval must complete within 3 seconds. Queries requiring screen history retrieval (RAG-enhanced) must return results within 5 seconds, including vector database search.
+* **Response Latency:** Standard chat queries must complete within 5 seconds, including search, return, and on-device model inference.
 
-* **Security & Privacy:** All screen recordings and metadata must be encrypted before leaving the device, while embeddings must be homomorphically encrypted to enable secure vector database operations. Cryptographic keys must be stored and managed exclusively on the user's device. The system must protect against honest-but-curious server attacks, ensuring zero plaintext exposure to service providers. All data processing for personalization (embedding generation, RAG retrieval) must occur locally.
+* **Security & Privacy:** All screen recordings must be AES-encrypted before leaving the device, while embeddings must be HE-encrypted to enable secure vector database operations. Secret keys must be stored and managed exclusively on the user's device. The system must protect against malicious attacks, ensuring zero plaintext exposure to service providers.
 
 * **Recording Performance:** Screen recording must operate continuously with minimal performance impact—less than 10% CPU usage during idle periods and no more than 15% during active recording. Recording must not cause noticeable lag or frame drops in user applications.
 
-* **Storage Efficiency:** Encrypted screen recordings must be efficiently compressed and stored. The system should support at least 7 days of continuous screen recording (8 hours/day) within 50GB of storage, with configurable retention policies.
+* **Storage Efficiency:** Encrypted screen recordings must be efficiently compressed and stored.
 
-* **Reliability:** The application must maintain 99% uptime for local operations. Screen recording must handle application crashes gracefully, automatically resuming after system restart. Encrypted data sync to cloud must occur within 60 seconds of capture, with automatic retry on network failure.
+* **Reliability:** The application must maintain 99% uptime for local operations. Screen recording must handle application crashes gracefully.
 
-* **Transparency:** All cryptographic operations, data capture events, and RAG retrieval processes must be visualizable through the Data Flow Visualization interface, enabling users to verify that personalization doesn't compromise privacy.
+* **Transparency:** All cryptographic operations, data capture events, and RAG processes must be visualizable through the Data Flow Visualization interface, enabling users to verify that personalization doesn't compromise privacy.
 
-* **Cross-Platform Compatibility:** The Electron-based application must run smoothly on Windows, macOS, and Linux desktop environments with consistent functionality across all platforms.
+* **Cross-Platform Compatibility:** Electron-based application must run smoothly on Windows, macOS, and Linux desktop environments with consistent functionality across all platforms.
 
 ---
 # User Interface Requirements
@@ -540,7 +541,7 @@ Clone differentiates itself by making your entire digital history searchable and
   - Local Embedding Generation
   - Homomorphic Encryption
   - Cloud Sync
-  - RAG Retrieval
+  - Retrieval-Augmented Generation
 - Color-coded encryption status
 - Real-time operation log
 - Technical details toggle
