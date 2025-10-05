@@ -258,19 +258,14 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
 
 ## Acceptance Testing
 
-The following are the 5 core user stories for User Acceptance Testing (UAT), which will not be modified after Iteration 3. These prioritize security, core functionality, and data privacy.
+The following are the 5 core user stories for User Acceptance Testing (UAT). The full list of user stories can be found in our [Requirements & Specification](https://github.com/snuhcs-course/swpp-2025-project-team-07/wiki/Requirements-&-Specification) document.
 
-### 1. Secure Sign-up and Login
-As a new user, I want to sign up and log in securely, so that I can use Clone with my own encrypted data.
+- **On-Device Encryption Before Cloud Sync**: As a user, I want my captured screen content to be embedded on-device and encrypted homomorphically before cloud sync, so that the server never sees my plaintext data.
 
-### 2. Clear Consent UI for Data Recording
-As a privacy-conscious user, I want a clear consent UI and persistent notification, so that I know exactly what’s being recorded and can stop anytime.
+- **Natural Language Search of Past Screen Content**: As a user, I want to retrieve information about my past actions or previously viewed screens using natural language queries, so that I can instantly access information without remembering where or when I saw it.
 
-### 3. Core Chat Interaction
-As a user, I want to start a chat and see quick, relevant responses, so that I can use the LLM like a normal assistant for real-time assistance.
+- **Enable Screen Recording with Clear Consent**: As a privacy-conscious user, I want a clear consent UI and persistent notification when recording is active, so that I know exactly what's being captured and can stop anytime.
 
-### 4. On-Device Encryption & Secure Storage
-As a user, I want my captured content to be embedded on-device and sent as Homomorphically Encrypted (HE) vectors, so that the VectorDB never sees plaintext.
+- **Start a Chat and Get Fast Responses**: As a user, I want to start a chat and see responses quickly, so that I can use the LLM like a normal assistant without frustrating delays.
 
-### 5. Natural Language Search of Past Content
-As a user, I want to retrieve information about my past actions/screens using natural language queries, so that I can find specific past content efficiently.
+- **Transparent Data Flow Visualization**: As a user, I want to visualize how my data flows through the system in real-time, so that I can trust that my sensitive information is being handled securely.
