@@ -62,7 +62,7 @@
 
 ## Date: 2025-10-03
 * **Minchan Kim**
-  * ✅ Yesterday: Advised the team on decoupling the screen recorder. implementation using Dependency Injection to support various platforms like macOS.
+  * ✅ Yesterday: Advised the team on decoupling the screen recorder implementation using Dependency Injection (DI) to support various platforms like macOS.
   * 🔧 Today: Begin setting up and configuring the VectorDB using the access information provided.
   * ⚠️ Blockers: None
 * **Junkyoung Lee**
