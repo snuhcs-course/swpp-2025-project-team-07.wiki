@@ -74,9 +74,9 @@
   * 🔧 Today: Work on the Requirements & Specification document.
   * ⚠️ Blockers: None
 * **Yonghyeon Cho**
-  * ✅ Yesterday: Resolved a merge conflict issue by coordinating with Changwoo to resubmit a pull request.
-  * 🔧 Today: Continue development on the screen recording feature using the getDisplayMedia method as a more compatible alternative to the electron-screen-recorder library.
-  * ⚠️ Blockers: The initially chosen electron-screen-recorder library has limited compatibility with modern Electron versions and Apple Silicon Macs
+  * ✅ Yesterday: Continue studying Electron from the perspective of developing a screen recorder.
+  * 🔧 Today: Work on the frontend design doc. 
+  * ⚠️ Blockers: None
 * **Changwoo Cheon**
   * ✅ Yesterday: Re-submitted a pull request to resolve a merge conflict; Confirmed with the server-side that no further changes were needed for the Iteration 1 submission.
   * 🔧 Today: Continue implementing frontend features and preparing the working demo for the iteration deadline.
