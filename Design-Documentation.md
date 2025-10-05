@@ -16,13 +16,13 @@
 Our system architecture consists of 3 following main components.
 * **Frontend**: 
   * Responsibilities: User interface for application, serves multiple functionalities including chat, and text retrieval by utilizing on-device AI models. Also conducts screen recording and homomorphic encryption/decryption of personal data. Client of API Server, which it communicates over HTTP.
-  * Key Technologies: Electron, llama.cpp, electron-screen-recorder
+  * Key Technologies: Electron, llama.cpp
 * **API Server**: 
   * Responsibilities: Serves as the single entrypoint into the backend launched in our AWS VPC. Serves the Frontend over HTTP using REST APIs. Performs user authentication using JWT cookies, and is the interface layer between the Frontend and the VectorDB.
   * Key Technologies: Django, Django REST Framework, Gunicorn, Swagger
 * **VectorDB**:
-  * Responsibilities: Stores homomorphically encrypted user data (both text and video embeddings) in collections. Performs computations for storing or searching and retrieving encrypted data.
-  * Key Technologies: **TODO**
+  * Responsibilities: Stores homomorphically encrypted user data (both text and video embeddings) in collections. Performs computations for storing or searching and retrieving encrypted data. Has a Django REST API layer to interface with API Server.
+  * Key Technologies: Django, Gunicorn, Swagger, HEXL
 
 In addition, there are the following auxillary components:
 * Relational Database: MySQL database hosted on Amazon RDS
