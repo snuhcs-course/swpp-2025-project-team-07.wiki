@@ -5,16 +5,12 @@
 | 1.0     | 2025-09-23 | leejoey0921  | Initial Draft.                            |
 | 1.1     | 2025-10-02 | leejoey0921  | Add architecture overview.                |
 | 1.2     | 2025-10-03 | YongHyeon02  | Add frontend design.                      |
-| 1.3     | 2025-10-05 | leejoey0921  | Add CI/CD pipeline description.           |
+| 1.3     | 2025-10-05 | leejoey0921  | Add CI/CD pipeline.                       |
 | 1.4     | 2025-10-05 | thetist      | Add vector database design.               |
-| 1.5     | 2025-10-05 | thetist      | Add sequence diagrams.                    |
 ---
 # System Design
 
 ## 1. Architecture Overview
-
-### 1.1. System Architecture Diagram
-
 <img width="702" height="500" alt="SWPP-team7" src="https://github.com/user-attachments/assets/bcd7a387-7fe8-4771-8870-bd7780429383" />
 
 Our system architecture consists of 3 following main components.
@@ -23,131 +19,15 @@ Our system architecture consists of 3 following main components.
   * Key Technologies: Electron, llama.cpp
 * **API Server**: 
   * Responsibilities: Serves as the single entrypoint into the backend launched in our AWS VPC. Serves the Frontend over HTTP using REST APIs. Performs user authentication using JWT cookies, and is the interface layer between the Frontend and the VectorDB.
-  * Key Technologies: Django, Django REST Framework, Gunicorn, Swagger, django-storages, simple-jwt
-    * django-storages is used to sync the Django app with our Amazon S3 bucket in order to store and sync static resources required for the project.
-    * simple-jwt provides the authentication layer of our application using JWT tokens.
+  * Key Technologies: Django, Django REST Framework, Gunicorn, Swagger
 * **VectorDB**:
   * Responsibilities: Stores homomorphically encrypted user data (both text and video embeddings) in collections. Performs computations for storing or searching and retrieving encrypted data. Has a Django REST API layer to interface with API Server.
   * Key Technologies: Django, Gunicorn, Swagger, HEXL
-    * [HEXL](https://github.com/IntelLabs/hexl) is a library to accelerate homomorphic encryption operations.  
 
 In addition, there are the following auxillary components:
 * Relational Database: MySQL database hosted on Amazon RDS
 * Static File Storage: Amazon S3 bucket for serving static resources such as user profile photos or HTML/CSS files
 
-### 1.2. Sequence Diagrams
-
-#### 1.2.1. Login & Logout
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as User
-    participant FE as Frontend
-    participant API as API Server
-    participant RDB as RelationalDB
-
-    %% ---------- Login ----------
-    U->>FE: Enter email and password
-    FE->>API: POST /auth/login (email, password)
-    API->>RDB: Query user by email
-    RDB-->>API: Return user record with password_hash
-    API->>API: Verify password hash
-    API-->>FE: Issue JWT cookie (success) or return 401 (failure)
-    FE-->>U: Display main interface
-
-    %% ---------- Logout ----------
-    U->>FE: Click "Logout"
-    FE->>API: POST /auth/logout
-    API-->>FE: Clear JWT cookie
-    FE-->>U: Redirect to sign-in screen
-```
-
-#### 1.2.2. Sync Screen Recording
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as User
-    participant FE as Frontend
-    participant API as API Server
-    participant VDB as VectorDB
-
-    %% ---------- Start Recording ----------
-    U->>FE: Click "Start Recording"
-    FE->>FE: Initialize recording session
-    FE-->>U: Show recording indicator
-
-    %% ---------- Continuous Capture & Upload Loop ----------
-    loop Every 5 seconds during recording
-        FE->>FE: Capture screen frames and user activity
-        FE->>FE: Generate video embeddings from captured frames
-        FE->>FE: Encrypt key vectors (HE) and values (AES)
-        FE->>API: POST /collections/{id}/keys (HE-encrypted vectors, AES-encrypted values, metadata)
-        API->>VDB: Insert key vectors, values, and metadata
-        VDB-->>API: OK
-        API-->>FE: Store complete
-    end
-
-    %% ---------- Stop Recording ----------
-    U->>FE: Click "Stop Recording"
-    FE->>FE: Terminate recording session
-    FE-->>U: Show recording stopped confirmation
-```
-
-#### 1.2.3. Chat
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as User
-    participant FE as Frontend
-    participant API as API Server
-    participant VDB as VectorDB
-
-    %% ---------- Start Chat Query ----------
-    U->>FE: Ask a question
-    FE->>FE: Generate query embedding
-    FE->>FE: Encrypt query vector (HE)
-    FE->>API: Send HE-encrypted query to video and chat collections
-
-    %% ---------- Parallel Search ----------
-    par Search - Video Collection
-        API->>VDB: Perform homomorphic search on video embeddings
-        VDB-->>API: Return HE-encrypted similarity scores (video)
-    and Search - Chat Collection
-        API->>VDB: Perform homomorphic search on chat embeddings
-        VDB-->>API: Return HE-encrypted similarity scores (chat)
-    end
-    API-->>FE: Return HE-encrypted similarity scores from both sources
-
-    %% ---------- Decrypt and Rank per Source ----------
-    FE->>FE: Decrypt similarity scores (video + chat)
-    FE->>FE: Select top-k indices for each source (video + chat)
-
-    %% ---------- Parallel PIR Retrieval ----------
-    par Return - Video Collection
-        FE->>API: Request top-k video memories via PIR
-        API->>VDB: Top-k indices (video)
-        VDB-->>API: Return AES-encrypted data and metadata (video)
-        API-->>FE: Return AES-encrypted payloads (video)
-    and Return - Chat Collection
-        FE->>API: Request top-k chat memories via PIR
-        API->>VDB: Top-k indices (chat)
-        VDB-->>API: Return AES-encrypted data and metadata (chat)
-        API-->>FE: Return AES-encrypted payloads (chat)
-    end
-
-    %% ---------- Decrypt and Respond ----------
-    FE->>FE: Decrypt all retrieved payloads
-    FE->>FE: Generate final response using video and chat context
-    FE-->>U: Display personalized answer
-
-    %% ---------- Save Current Chat ----------
-    FE->>FE: Generate key embedding for new chat history
-    FE->>FE: Encrypt key vector (HE) and value (AES)
-    FE->>API: POST /collections/{id}/keys (HE-encrypted vectors, AES-encrypted values, metadata)
-    API->>VDB: Insert key vectors, values, and metadata (chat)
-    VDB-->>API: OK
-    API-->>FE: Store complete
-```
 
 ## 2.Frontend Design
 ### 2.1. High-Level Frontend Architecture
@@ -194,6 +74,24 @@ Process boundaries are strict by design:
 | ChatStore      | `src/stores/chat.ts`       | `threads`, `messagesByThread`, `activeThreadId`, `send(text)` |
 | RecordingStore | `src/stores/recording.ts`  | `isRecording`, `chunks`, `start()`, `stop()`                  |
 | MemoryStore    | `src/stores/memory.ts`     | `items`, `refresh()`, `delete(id)`                            |
+
+### 2.6. Local LLM Integration
+
+The application integrates an on-device LLM ([Gemma-3-12B-IT](https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-gguf))
+running via node-llama-cpp in the Main process for
+privacy-preserving AI assistance.
+
+#### Architecture
+- **Main Process**: Hosts LLMManager and model lifecycle
+- **Preload**: Exposes safe IPC bridge (`window.llmAPI`)
+- **Renderer**: LLMService singleton consumes streamed responses
+
+#### Key Components
+| Component      | Path                          | Responsibility|
+|----------------|-------------------------------|----------------------------------------------------------|
+| LLMManager     | `src/llm/manager.ts`          | Model loading, session management, inference execution   |
+| ModelDownloader| `src/llm/downloader.ts`       | Downloads Gemma-3-12B-IT (Q4_0, ~7.5GB) to userData      |
+| LLMService     | `src/services/llm.ts`         | Renderer-side singleton API (streaming, session control) |
 
 
 ## 3. API Server Design
@@ -294,11 +192,10 @@ erDiagram
 
 ### 4.5. Deployment Specifications
 
+- The vector database uses the **[HEXL](https://github.com/IntelLabs/hexl)** library to accelerate homomorphic encryption operations.  
 - Because HEXL relies on **AVX (Advanced Vector Extensions)** for SIMD (Single Instruction, Multiple Data) optimization, the deployment instance must support AVX.  
 - **Multi-threading** is essential for optimal performance, and the CPU must have enough cores to exceed the optimal thread count.  
 - The **network bandwidth** should be at least **3 Gbps** to minimize the impact of latency on retrieval operations.
-- The application is launched inside a Docker container hosted on an AWS EC2 instance. For cost reduction, our development box runs on a `r6i.large` instance with the following specs:
-  - 2 vCPUs, 16 GiB Memory, 12.5 Gbps Network Bandwidth, 10 Gbps EBS Bandwidth, Supports AVX-512
 - **Storage** is done in mounted **EBS** volumes. Currently the capacity is 22 GiB, which is the limit of our free plan.
 
 ---
