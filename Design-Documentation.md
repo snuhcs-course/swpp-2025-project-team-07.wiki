@@ -82,6 +82,13 @@ Process boundaries are strict by design:
 3.3. Security Considerations
 3.4. Performance Requirements
 3.5. Deployment Specifications
+* The server process runs in a Docker container, hosted in an EC2 instance in our AWS VPC.
+  * There are no strict requirements for the specifications of the host EC2 instance, and for cost-efficiency we are using the `t3.micro` instance type, which is eligible for Free Tier.
+  * `t3.micro`: 2 vCPUs, 1.0 GiB Memory, 5 Gbps Network Bandwidth
+* Since it serves clients running the Frontend, it's located in a public subnet and exposes a public IP via the AWS IGW (Internet Gatweway).
+* For data storage, it connects to an RDS instance running MySQL in our AWS VPC.
+* For static data storage, it uses an S3 bucket. Static files are uploaded automatically using the `python manage.py collectstatic` command in the CI/CD workflow.
+  * This requires the `django-storages` and `boto3` libraries.
 
 ## 4. VectorDB Design
 
@@ -170,7 +177,8 @@ erDiagram
 - The vector database uses the **[HEXL](https://github.com/IntelLabs/hexl)** library to accelerate homomorphic encryption operations.  
 - Because HEXL relies on **AVX (Advanced Vector Extensions)** for SIMD (Single Instruction, Multiple Data) optimization, the deployment instance must support AVX.  
 - **Multi-threading** is essential for optimal performance, and the CPU must have enough cores to exceed the optimal thread count.  
-- The **network bandwidth** should be at least **3 Gbps** to minimize the impact of latency on retrieval operations.   
+- The **network bandwidth** should be at least **3 Gbps** to minimize the impact of latency on retrieval operations.
+- **Storage** is done in mounted **EBS** volumes. Currently the capacity is 22 GiB, which is the limit of our free plan.
 
 ---
 ## 5. CI/CD
