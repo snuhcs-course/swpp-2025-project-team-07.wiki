@@ -295,6 +295,8 @@ erDiagram
 - Because HEXL relies on **AVX (Advanced Vector Extensions)** for SIMD (Single Instruction, Multiple Data) optimization, the deployment instance must support AVX.  
 - **Multi-threading** is essential for optimal performance, and the CPU must have enough cores to exceed the optimal thread count.  
 - The **network bandwidth** should be at least **3 Gbps** to minimize the impact of latency on retrieval operations.
+- The application is launched inside a Docker container hosted on an AWS EC2 instance. For cost reduction, our development box runs on a `r6i.large` instance with the following specs:
+  - 2 vCPUs, 16 GiB Memory, 12.5 Gbps Network Bandwidth, 10 Gbps EBS Bandwidth, Supports AVX-512
 - **Storage** is done in mounted **EBS** volumes. Currently the capacity is 22 GiB, which is the limit of our free plan.
 
 ---
