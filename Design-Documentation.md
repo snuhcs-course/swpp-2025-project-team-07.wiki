@@ -500,8 +500,6 @@ The following are the 5 core user stories for User Acceptance Testing (UAT). The
 
 - **On-Device Encryption Before Cloud Sync**: As a user, I want my captured screen content to be embedded on-device and encrypted homomorphically before cloud sync, so that the server never sees my plaintext data.
 
-- **Natural Language Search of Past Screen Content**: As a user, I want to retrieve information about my past actions or previously viewed screens using natural language queries, so that I can instantly access information without remembering where or when I saw it.
-
 - **Enable Screen Recording with Clear Consent**: As a privacy-conscious user, I want a clear consent UI and persistent notification when recording is active, so that I know exactly what's being captured and can stop anytime.
 
 - **Start a Chat and Get Fast Responses**: As a user, I want to start a chat and see responses quickly, so that I can use the LLM like a normal assistant without frustrating delays.
