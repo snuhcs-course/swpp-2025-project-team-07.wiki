@@ -231,32 +231,26 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
 ## Unit Testing & Integration Testing
 
 ### Frontend
-
 * Frameworks Used:
   * Unit Testing: Jest
   * Integration Testing: Playwright
-
 * Coverage Goals:
   * State Models (Stores): 80%
   * Renderer Services (e.g., ApiClient, AuthService): 70%
   * UI Components (Views): 60% (Focus on interaction logic, not just rendering)
 
 ### API Server
-
 * Frameworks Used:
   * Unit Testing: Pytest with pytest-django
   * Integration Testing: Pytest, Postman (for manual testing)
-
 * Coverage Goals:
   * Database Models: 80%
   * Views and Serializers: 90%
 
 ### VectorDB
-
 * Frameworks Used:
   * Unit Testing: Pytest
   * Integration Testing: Pytest-Django (to test the DRF interface)
-
 * Coverage Goals:
   * Encryption/Decryption Logic (HEXL Interfaces): 90%
   * Django Models and Views: 80%
