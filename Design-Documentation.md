@@ -62,8 +62,7 @@ Process boundaries are strict by design:
 * Renderer: pure UI + lightweight business logic; never uses Node APIs directly.
 
 ### 2.2. Class Diagrams and Data Models
-<img width="2849" height="2917" alt="1" src="https://github.com/user-attachments/assets/7d258df2-4e58-49ae-864c-5f519062cd0f" />
-<p><a href="https://github.com/user-attachments/assets/0443b79a-a957-4340-b315-6c67b12ca154">Open full size</a></p>
+<img width="1684" height="767" alt="Screenshot 2025-10-05 at 10 29 31 PM" src="https://github.com/user-attachments/assets/064ced60-987e-464e-bb5e-ee133f7b46e6" />
 
 
 ### 2.3. UI Composition
