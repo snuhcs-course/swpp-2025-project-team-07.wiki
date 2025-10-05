@@ -176,7 +176,7 @@ Performance Requirements
 
 ### 4.1. Class Diagrams
 
-(TBD)
+<img width="1684" height="692" alt="Screenshot 2025-10-05 at 10 07 16 PM" src="https://github.com/user-attachments/assets/51a73e66-7821-4f6e-90f7-3f7f97220688" />
 
 ### 4.2. Database Models
 <img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-120508" src="https://github.com/user-attachments/assets/877d06b1-79c6-4eff-b288-04937f988221" />
