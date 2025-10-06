@@ -6,8 +6,8 @@
 | 1.1     | 2025-10-02 | leejoey0921  | Add architecture overview.                |
 | 1.2     | 2025-10-03 | YongHyeon02  | Add frontend design.                      |
 | 1.3     | 2025-10-05 | leejoey0921  | Add CI/CD pipeline description.           |
-| 1.4     | 2025-10-05 | thetist      | Add vector database design.               |
-| 1.5     | 2025-10-05 | thetist      | Add sequence diagrams.                    |
+| 1.4     | 2025-10-05 | cloneisme    | Add vector database design.               |
+| 1.5     | 2025-10-05 | cloneisme    | Add sequence diagrams.                    |
 | 1.6     | 2025-10-05 | leejoey0921  | Add server design.                        |
 | 1.7     | 2025-10-05 | leejoey0921  | Add testing plan.                         |
 ---
