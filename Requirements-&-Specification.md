@@ -24,8 +24,8 @@
 |---------|------------|--------------|-------------------------------------------|
 | 1.0     | 2025-09-23 | leejoey0921  | Initial Draft [no contents]               |
 | 1.1     | 2025-10-04 | Jun-0913     | Initial Version                           |
-| 1.2     | 2025-10-05 | thetist      | Update non-functional requirements.       |
-| 1.3     | 2025-10-06 | thetist      | Update logo.                              |
+| 1.2     | 2025-10-05 | cloneisme    | Update non-functional requirements.       |
+| 1.3     | 2025-10-06 | cloneisme    | Update logo.                              |
 
 ---
 # Project Abstract
