@@ -1,6 +1,6 @@
 # Project: Clone
 
-<img width="512" height="512" alt="Image" src="https://github.com/user-attachments/assets/be0d399f-2404-4922-87ca-a3542fd222a9" />
+<img width="500" height="500" alt="clone_logo" src="https://github.com/user-attachments/assets/3d1fd4b7-48e1-441f-a36a-d10703e6b2d3" />
 
 ## Table of Contents
 1. [Document Revision History](#document-revision-history)
@@ -25,6 +25,7 @@
 | 1.0     | 2025-09-23 | leejoey0921  | Initial Draft [no contents]               |
 | 1.1     | 2025-10-04 | Jun-0913     | Initial Version                           |
 | 1.2     | 2025-10-05 | thetist      | Update non-functional requirements.       |
+| 1.3     | 2025-10-06 | thetist      | Update logo.       |
 
 ---
 # Project Abstract
