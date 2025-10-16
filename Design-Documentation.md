@@ -10,6 +10,7 @@
 | 1.5     | 2025-10-05 | cloneisme    | Add sequence diagrams.                    |
 | 1.6     | 2025-10-05 | leejoey0921  | Add server design.                        |
 | 1.7     | 2025-10-05 | leejoey0921  | Add testing plan.                         |
+| 1.8     | 2025-10-16 | leejoey0921  | Add HEXL to architecture diagram.         |
 ---
 # System Design
 
@@ -17,7 +18,7 @@
 
 ### 1.1. System Architecture Diagram
 
-<img width="800" alt="SWPP-team7" src="https://github.com/user-attachments/assets/bcd7a387-7fe8-4771-8870-bd7780429383" />
+<img width="1200" alt="SWPP-team7 - System Architecture" src="https://github.com/user-attachments/assets/e622fa6c-ec3c-4189-8aae-6d6ed00763c8" />
 
 Our system architecture consists of 3 following main components.
 * **Frontend**: 
@@ -40,13 +41,13 @@ In addition, there are the following auxillary components:
 ### 1.2. Sequence Diagrams
 
 #### 1.2.1. Login & Logout
-<img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-112047" src="https://github.com/user-attachments/assets/5dbaff9e-d6a0-4ba5-89dc-767810753c3a" />
+<img width="1000" alt="Untitled diagram _ Mermaid Chart-2025-10-05-112047" src="https://github.com/user-attachments/assets/5dbaff9e-d6a0-4ba5-89dc-767810753c3a" />
 
 #### 1.2.2. Screen Recording
 <img alt="Untitled diagram _ Mermaid Chart-2025-10-05-114734" src="https://github.com/user-attachments/assets/862a5b29-df9b-478e-afc8-db446cacb42c" style="max-width:100%; height:auto; display:block; margin:0 auto;" />
 
 #### 1.2.3. Chat
-<img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-112520" src="https://github.com/user-attachments/assets/9790a180-1981-4aaa-81e9-21a56969eb7f" />
+<img width="1000" alt="Untitled diagram _ Mermaid Chart-2025-10-05-112520" src="https://github.com/user-attachments/assets/9790a180-1981-4aaa-81e9-21a56969eb7f" />
 
 ## 2.Frontend Design
 
@@ -110,13 +111,13 @@ privacy-preserving AI assistance.
 ## 3. API Server Design
 
 ### 3.1. Class Diagrams
-<img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121341" src="https://github.com/user-attachments/assets/cdcf4b3b-c046-46a5-9379-20076be6c1ee" />
+<img width="1000" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121341" src="https://github.com/user-attachments/assets/cdcf4b3b-c046-46a5-9379-20076be6c1ee" />
 
 * The API Server's operation revolves around the `User` class. As we follow the standard MVT architecture, we have the `User` model and multiple `Views` for signup, login, logout, and retrieving the user profile. We do not have any `Templates` as our application only responds with JSON data.
 * Each user owns JWT tokens for authentication, and Collections that contain metadata for querying the VectorDB.
 
 ### 3.2. Database Models
-<img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121223" src="https://github.com/user-attachments/assets/655e693a-2547-4ec5-85f5-ce554e157bd9" />
+<img width="1000" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121223" src="https://github.com/user-attachments/assets/655e693a-2547-4ec5-85f5-ce554e157bd9" />
 
 ### 3.3. API Specifications
 http://ec2-43-202-157-112.ap-northeast-2.compute.amazonaws.com:8000/swagger/
@@ -417,7 +418,7 @@ Performance Requirements
 <img alt="Screenshot 2025-10-05 at 10 07 16 PM" src="https://github.com/user-attachments/assets/51a73e66-7821-4f6e-90f7-3f7f97220688" style="max-width:100%; height:auto; display:block; margin:0 auto;" />
 
 ### 4.2. Database Models
-<img width="800" alt="Untitled diagram _ Mermaid Chart-2025-10-05-120508" src="https://github.com/user-attachments/assets/877d06b1-79c6-4eff-b288-04937f988221" />
+<img width="1000" alt="Untitled diagram _ Mermaid Chart-2025-10-05-120508" src="https://github.com/user-attachments/assets/877d06b1-79c6-4eff-b288-04937f988221" />
 
 - Each collection contains many key vectors and query vectors.
 - Each key vector links to one value and one metadata record.
@@ -450,7 +451,7 @@ Performance Requirements
 ---
 ## 5. CI/CD
 
-<img width="800" alt="SWPP-team7 - Page 2" src="https://github.com/user-attachments/assets/0306758b-3188-446a-b45c-6c5671617ed7" />
+<img width="1000" alt="SWPP-team7 - Page 2" src="https://github.com/user-attachments/assets/0306758b-3188-446a-b45c-6c5671617ed7" />
 
 We utilize a simple Continuous Integration/Continuous Deployment (CI/CD) workflow centered around Github Actions, Docker, and AWS.
 The pipeline is either triggered manually, or by a Pull Request (PR) targeting the `main` branch.
