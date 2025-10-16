@@ -17,8 +17,7 @@
 ## 1. Architecture Overview
 
 ### 1.1. System Architecture Diagram
-
-<img width="1200" alt="SWPP-team7 - System Architecture" src="https://github.com/user-attachments/assets/e622fa6c-ec3c-4189-8aae-6d6ed00763c8" />
+<img width="1200" alt="SWPP-team7 - System Architecture (1)" src="https://github.com/user-attachments/assets/024700e0-9787-43ef-abbc-7479986f19b3" />
 
 Our system architecture consists of 3 following main components.
 * **Frontend**: 
