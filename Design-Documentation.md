@@ -11,6 +11,7 @@
 | 1.6     | 2025-10-05 | leejoey0921  | Add server design.                        |
 | 1.7     | 2025-10-05 | leejoey0921  | Add testing plan.                         |
 | 1.8     | 2025-10-16 | leejoey0921  | Add HEXL to architecture diagram.         |
+| 1.9     | 2025-10-19 | leejoey0921  | Add embedding extraction to frontend.     |
 ---
 # System Design
 
@@ -104,8 +105,19 @@ privacy-preserving AI assistance.
 | Component      | Path                          | Responsibility|
 |----------------|-------------------------------|----------------------------------------------------------|
 | LLMManager     | `src/llm/manager.ts`          | Model loading, session management, inference execution   |
-| ModelDownloader| `src/llm/downloader.ts`       | Downloads Gemma-3-12B-IT (Q4_0, ~7.5GB) to userData      |
+| ModelDownloader| `src/utils/downloader.ts`       | Downloads Gemma-3-12B-IT (Q4_0, ~7.5GB) to userData      |
 | LLMService     | `src/services/llm.ts`         | Renderer-side singleton API (streaming, session control) |
+
+### 2.7. Embedding Extraction
+We use `onnxruntime-node` and `@xenova/transformers` libraries to run DRAGON Query Encoder and Context Encoder ONNX models locally.
+By hosting our embedding models on our AWS S3 bucket, we can prompt the user to download the required files before use. 
+
+#### Key Components
+| Component      | Path                          | Responsibility|
+|----------------|-------------------------------|----------------------------------------------------------|
+| EmbeddingManager  | `src/llm/embedding.ts`          | Manages DRAGON embedding models using ONNX   |
+| ModelDownloader| `src/utils/downloader.ts`       | Downloads embedding models to userData     |
+
 
 ## 3. API Server Design
 
