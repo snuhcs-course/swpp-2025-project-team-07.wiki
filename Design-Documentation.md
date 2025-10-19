@@ -17,12 +17,12 @@
 ## 1. Architecture Overview
 
 ### 1.1. System Architecture Diagram
-<img width="1200" alt="SWPP-team7 - System Architecture (1)" src="https://github.com/user-attachments/assets/024700e0-9787-43ef-abbc-7479986f19b3" />
+<img width="1200" alt="SWPP-team7 - System Architecture (2)" src="https://github.com/user-attachments/assets/6903cbcc-0892-495d-a279-26cab0ba43c4" />
 
 Our system architecture consists of 3 following main components.
 * **Frontend**: 
   * **Responsibilities**: User interface for application, serves multiple functionalities including chat, and text retrieval by utilizing on-device AI models. Also conducts screen recording and homomorphic encryption/decryption of personal data. Client of API Server, which it communicates over HTTP.
-  * **Key Technologies**: Electron, llama.cpp, transformers.js
+  * **Key Technologies**: Electron, Gemma 3, llama.cpp, transformers.js
 * **API Server**: 
   * **Responsibilities**: Serves as the single entrypoint into the backend launched in our AWS VPC. Serves the Frontend over HTTP using REST APIs. Performs user authentication using JWT cookies, and is the interface layer between the Frontend and the VectorDB.
   * **Key Technologies**: Django, Django REST Framework, Gunicorn, Swagger, django-storages, simple-jwt
