@@ -12,6 +12,7 @@
 | 1.7     | 2025-10-05 | leejoey0921  | Add testing plan.                         |
 | 1.8     | 2025-10-16 | leejoey0921  | Add HEXL to architecture diagram.         |
 | 1.9     | 2025-10-19 | leejoey0921  | Add embedding extraction to frontend.     |
+| 1.10    | 2025-10-23 | Jun-0913     | Add detailed testing plan.                |
 ---
 # System Design
 
@@ -480,14 +481,41 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
 
 ## Unit Testing & Integration Testing
 
+### Test Code Responsibility (Who)
+* New Development (Iteration 3 onwards)
+  * Individual Coders: Each developer is responsible for writing test code for their own implementations
+  * Code Ownership: Test code must be submitted together with the feature code in the same PR
+
+* Existing Codebase (up to Iteration 2)
+  * Frontend: Jang Hyeongjun
+  * API Server: Lee Junkyung
+  * VectorDB: Kim Minchan
+
+### Test Execution Schedule (When)
+* Automated Testing
+  * Trigger: Automated tests run whenever a Pull Request (PR) is created or updated
+  * CI/CD Pipeline: All tests must pass before the PR can be merged
+  * Coverage Check: Coverage reports are automatically generated and reviewed for each PR
+* Manual Testing
+  * Integration Testing: Postman tests run manually for API Server integration verification as needed
+  * End-to-End Testing: Playwright tests may be run manually for comprehensive UI flow validation
+
 ### Frontend
 * Frameworks Used:
   * Unit Testing: Jest
   * Integration Testing: Playwright
 * Coverage Goals:
-  * State Models (Stores): 80%
-  * Renderer Services (e.g., ApiClient, AuthService): 70%
-  * UI Components (Views): 60% (Focus on interaction logic, not just rendering)
+  * Main Process (main.ts)
+    * Testing Goal: 80% coverage
+    * Scope: Window management, app lifecycle, IPC handlers
+  * Renderer Process
+    * UI Components (components/): 60% coverage
+    * Services (services/): 70% coverage
+    * Business Logic (llm/, recording/, utils/): 80% coverage
+    * State Management (types/ + stores if any): 80% coverage
+  * Preload Scripts (preload.ts)
+    * Testing Goal: 90% coverage
+    * Scope: IPC bridge, context bridge APIs
 
 ### API Server
 * Frameworks Used:
