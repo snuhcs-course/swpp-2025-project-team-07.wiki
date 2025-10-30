@@ -15,6 +15,7 @@
 | 1.10    | 2025-10-23 | Jun-0913     | Add detailed testing plan.                |
 | 1.11    | 2025-10-30 | leejoey0921  | Update api-server design doc.             |
 | 1.12    | 2025-10-30 | YongHyeon02  | Add video embedding extraction to frontend.|
+| 1.13    | 2025-10-30 | leejoey0921  | Update server testing frameworks.         |
 ---
 # System Design
 
@@ -813,6 +814,7 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
 
 ### API Server
 * Frameworks Used:
+(From `requirements.txt`)
 ```
 factory-boy==3.3.3
 Faker==37.3.0
