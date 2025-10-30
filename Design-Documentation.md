@@ -14,6 +14,7 @@
 | 1.9     | 2025-10-19 | leejoey0921  | Add embedding extraction to frontend.     |
 | 1.10    | 2025-10-23 | Jun-0913     | Add detailed testing plan.                |
 | 1.11    | 2025-10-30 | leejoey0921  | Update api-server design doc.             |
+| 1.12    | 2025-10-30 | YongHyeon02  | Add video embedding extraction to frontend.|
 ---
 # System Design
 
@@ -111,14 +112,17 @@ privacy-preserving AI assistance.
 | LLMService     | `src/services/llm.ts`         | Renderer-side singleton API (streaming, session control) |
 
 ### 2.7. Embedding Extraction
-We use `onnxruntime-node` and `@xenova/transformers` libraries to run DRAGON Query Encoder and Context Encoder ONNX models locally.
+We use `onnxruntime-web` and `@xenova/transformers` libraries to run DRAGON Query Encoder and Context Encoder ONNX models locally.
 By hosting our embedding models on our AWS S3 bucket, we can prompt the user to download the required files before use. 
 
 #### Key Components
-| Component      | Path                          | Responsibility|
-|----------------|-------------------------------|----------------------------------------------------------|
-| EmbeddingManager  | `src/llm/embedding.ts`          | Manages DRAGON embedding models using ONNX   |
-| ModelDownloader| `src/utils/downloader.ts`       | Downloads embedding models to userData     |
+| Component                | Path                                | Responsibility|
+|--------------------------|-------------------------------------|----------------------------------------------------------|
+| EmbeddingManager         | `src/llm/embedding.ts`              | Manages DRAGON embedding models using ONNX               |
+| ModelDownloader          | `src/utils/downloader.ts`           | Downloads embedding models to userData                   |
+| VideoSampler             | `src/embedding/videosampler.ts`     | Samples key frames from the recorded video               |
+| VideoEmbeddingManager    | `src/embedding/ClipVideoEmbedder.ts`| Manages Clip image embedding models using ONNX           |
+| ONNXBinder               | `src/embedding/ort.ts`              | Binds ONNX for use in `ClipVideoEmbedder.ts`             |
 
 
 ## 3. API Server Design
