@@ -813,8 +813,22 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
 
 ### API Server
 * Frameworks Used:
-  * Unit Testing: Pytest with pytest-django
-  * Integration Testing: Pytest, Postman (for manual testing)
+```
+factory-boy==3.3.3
+Faker==37.3.0
+pytest==8.3.4
+pytest-django==4.9.0
+pytest-cov==6.0.0
+pytest-xdist==3.6.1
+pytest-mock==3.14.0
+pytest-env==1.1.5
+pytest-randomly==3.16.0
+responses==0.25.3
+freezegun==1.5.1
+coverage[toml]==7.6.9
+model-bakery==1.19.5
+```
+
 * Coverage Goals:
   * Database Models: 80%
   * Views and Serializers: 90%
