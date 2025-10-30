@@ -15,6 +15,7 @@
      - [Epic 4: Screen Recording & Memory Management](#epic-4-screen-recording--memory-management)
      - [Epic 5: Privacy & Security](#epic-5-privacy--security)
      - [Epic 6: Advanced Personalization Features with Recorded Contents](#epic-6-advanced-personalization-features-with-recorded-contents)
+     - [Epic 7: Service Discovery and Client Access](#epic-7-service-discovery-and-client-access)
 6. [Non-functional Requirements](#non-functional-requirements)
 7. [User Interface Requirements](#user-interface-requirements)
 
@@ -26,7 +27,7 @@
 | 1.1     | 2025-10-04 | Jun-0913     | Initial Version                           |
 | 1.2     | 2025-10-05 | cloneisme    | Update non-functional requirements.       |
 | 1.3     | 2025-10-06 | cloneisme    | Update logo.                              |
-
+| 1.4     | 2025-10-30 | Jun-0913     | Add Epic 7(about landing page)            |
 ---
 # Project Abstract
 
@@ -267,6 +268,40 @@ Clone differentiates itself by making your entire digital history searchable and
     * **Given** I want to recall what I worked on last Tuesday
     * **When** I navigate to the Timeline view and select last Tuesday
     * **Then** I see a chronological visualization of my screen activities (websites visited, documents edited, videos watched) with thumbnails or text summaries, encrypted locally and decrypted only for display
+
+---
+
+### Epic 7: Service Discovery and Client Access
+
+*Stories related to the public landing page (https://clone.is/) for information and client distribution.*
+
+* **Story 7.1: Discover Service Information**
+  
+  **As a** potential user visiting `https://clone.is/`, **I want** to quickly understand the service's purpose, key features (like screen recording and RAG), and its strong privacy commitments, **so that** I can make an informed decision about whether to download and use 'Clone'.
+  
+  **User Acceptance Criteria:**
+  * **Scenario:** Understanding the value proposition
+    * **Given** I land on `https://clone.is/`
+    * **When** I view the main "hero" section
+    * **Then** I can clearly understand the service's main value proposition (e.g., personalized AI based on screen history)
+  * **Scenario:** Exploring features and privacy
+    * **Given** I am on the landing page
+    * **When** I scroll down through the page
+    * **Then** I can find distinct sections explaining core features, the technology (RAG, on-device LLM), and the privacy model (homomorphic encryption)
+
+* **Story 7.2: Download the Client**
+  
+  **As a** new user, **I want** to find a clear and prominent call-to-action (CTA) on `https://clone.is/` to download the client, **so that** I can install 'Clone' on my desktop.
+  
+  **User Acceptance Criteria:**
+  * **Scenario:** Locating the download
+    * **Given** I am on the landing page
+    * **When** I look for a way to get the application
+    * **Then** I can easily find a "Download" or "Get Started" button
+  * **Scenario:** Receiving the correct installer
+    * **Given** I click the download button
+    * **When** I am prompted to download
+    * **Then** the website provides the correct installer file (e.g., `.dmg`, `.exe`) for my operating system, either via auto-detection or manual selection
 
 ---
 # Non-functional Requirements
