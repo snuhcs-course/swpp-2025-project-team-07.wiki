@@ -16,6 +16,7 @@
 | 1.11    | 2025-10-30 | leejoey0921  | Update api-server design doc.             |
 | 1.12    | 2025-10-30 | YongHyeon02  | Add video embedding extraction to frontend.|
 | 1.13    | 2025-10-30 | leejoey0921  | Update server testing frameworks.         |
+| 1.14    | 2025-10-31 | Jun-0913     | Add frontend testing result.              |
 ---
 # System Design
 
@@ -797,20 +798,43 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
 
 ### Frontend
 * Frameworks Used:
-  * Unit Testing: Jest
+  * Unit Testing: Vitest
   * Integration Testing: Playwright
+* Testing Strategy:
+  * **Hybrid Approach**: Combines unit/integration tests (Vitest + React Testing Library) with E2E tests (Playwright) for comprehensive coverage
+  * **API Mocking**: MSW (Mock Service Worker) intercepts HTTP requests for isolated testing without real servers
+  * **Overall Coverage Target**: 90%+
 * Coverage Goals:
   * Main Process (main.ts)
     * Testing Goal: 80% coverage
     * Scope: Window management, app lifecycle, IPC handlers
+    * Validated primarily through Playwright E2E tests
   * Renderer Process
     * UI Components (components/): 60% coverage
     * Services (services/): 70% coverage
     * Business Logic (llm/, recording/, utils/): 80% coverage
-    * State Management (types/ + stores if any): 80% coverage
   * Preload Scripts (preload.ts)
     * Testing Goal: 90% coverage
     * Scope: IPC bridge, context bridge APIs
+    * Highest coverage requirement due to security-critical role
+* Test Execution Pipeline:
+  * **Development**: Watch mode with hot reload, UI mode for visual debugging
+  * **CI/CD**: Automated pipeline on GitHub Actions
+    1. Install dependencies
+    2. Run unit/integration tests with coverage validation
+    3. Build production app
+    4. Execute E2E tests on built application
+    5. Upload coverage reports to Codecov
+  * **Quality Gates**: 90% coverage threshold enforced, PR merge blocked on test failures
+* Test Isolation:
+  * Electron APIs auto-mocked in test setup
+  * External APIs mocked via MSW with handler reset per test
+  * Unit/Integration: happy-dom lightweight environment
+  * E2E: Real Chromium + Electron environment
+* Coverage Exclusions: Type definitions, test files, test utilities, external UI libraries
+* Testing Results (Test Date: 10/31)
+  <img width="1200" alt="Image" src="https://github.com/user-attachments/assets/395f8623-e151-45ab-a79c-8f1606933be3" />
+  * Code and files newly added in iteration 3 have not yet been reflected in the test results.
 
 ### API Server
 * Frameworks Used:
