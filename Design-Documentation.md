@@ -833,7 +833,7 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
   * E2E: Real Chromium + Electron environment
 * Coverage Exclusions: Type definitions, test files, test utilities, external UI libraries
 * Testing Results (Test Date: 10/31)
-  <img width="1200" alt="Image" src="https://github.com/user-attachments/assets/395f8623-e151-45ab-a79c-8f1606933be3" />
+  <img width="1200" alt="Image" src="https://github.com/user-attachments/assets/b186e99d-8b4a-4051-9110-5ea9c6c7a31b" />
   * Code and files newly added in iteration 3 have not yet been reflected in the test results.
 
 ### API Server
