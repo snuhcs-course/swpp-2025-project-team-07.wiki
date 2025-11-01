@@ -220,15 +220,34 @@ Clone differentiates itself by making your entire digital history searchable and
     * **When** I access the Data Flow Visualization
     * **Then** I can see a real-time diagram showing data remaining in plaintext only on my device, with clear indicators that all cloud-bound data is encrypted
 
-* **Story 5.2: Transparent Data Flow Visualization**
-  
-  **As a** user, **I want** to visualize how my data flows through the system in real-time, **so that** I can trust that my sensitive information is being handled securely.
-  
+
+* **Story 5.2: Transparent Processing Visibility During Query**
+
+  **As a** user, **I want** to see what happens behind the scenes when Clone generates a response, **so that** I can understand the processing steps and trust that my data is being handled securely.
+
   **User Acceptance Criteria:**
-  * **Scenario:** Understanding the security architecture
-    * **Given** I am concerned about data privacy
-    * **When** I open the Data Flow Visualization interface
-    * **Then** I see an animated, easy-to-understand diagram showing: screen capture → local embedding → on-device encryption → encrypted cloud storage, with color coding for encrypted vs. plaintext data
+
+  * **Scenario:** Understanding processing during response generation
+    * **Given** I have submitted a query to Clone
+    * **When** the system is generating a response
+    * **Then** I see real-time status indicators showing:
+      - "🔍 Searching your memories..." (Retrieval phase with encrypted search)
+      - "🔐 Processing securely..." (Embedding generation)
+      - "✨ Generating response..." (RAG with retrieved context)
+    * **And** I can see the approximate time spent on each phase
+    * **And** I can optionally expand to see technical details (e.g., "Retrieved 5 relevant memories", "Processing encrypted data")
+
+  * **Scenario:** Learning about the security process
+    * **Given** I want to understand how my data stays private
+    * **When** I visit the landing page's "How It Works" section
+    * **Then** I see a detailed visual diagram showing:
+      - Screen capture (on device)
+      - Local embedding generation
+      - Homomorphic encryption
+      - Encrypted cloud sync
+      - Secure retrieval process
+    * **And** the diagram uses color coding to distinguish encrypted vs. plaintext data
+    * **And** I can understand the full security architecture before using the service
 
 ---
 
@@ -568,33 +587,24 @@ Clone differentiates itself by making your entire digital history searchable and
 
 ---
 
-### 7. Data Flow Visualization
-**Purpose:** Real-time visual representation of how data is captured, encrypted, and used.
+### 7. Processing Status Indicators (In-Chat Processing Display)
+**Purpose:** Real-time visibility into query processing steps to build trust and understanding of the system's secure operation.
 
-**Planned Components:**
-- Node-based diagram showing:
-  - Screen Capture (on device)
-  - Local Embedding Generation
-  - Homomorphic Encryption
-  - Cloud Sync
-  - Retrieval-Augmented Generation
-- Color-coded encryption status
-- Real-time operation log
-- Technical details toggle
-- Can be accessed as overlay from main interface
+**Location:** Within the Main Chat Interface, displayed during response generation
 
----
-
-### 8. Contextual Suggestions Popup
-**Purpose:** Proactive AI assistance based on detected screen content.
-
-**Planned Components:**
-- Non-intrusive notification overlay
-- Preview of detected message/content
-- 2-3 suggested responses
-- Copy to clipboard or open in chat
-- Dismiss and exclusion options
-
+**Components:**
+- **Phase Indicators:**
+  - 🔍 "Searching your memories..." (Retrieval phase)
+  - 🔐 "Processing securely..." (Embedding generation with encrypted data)
+  - ✨ "Generating response..." (RAG with retrieved context)
+- **Timing Information:**
+  - Real-time elapsed time for current phase
+  - Optional: breakdown of time spent per phase after completion
+- **Expandable Details (Optional):**
+  - "Retrieved 5 relevant memories"
+  - "Processing encrypted data"
+  - "Secure search completed"
+  - Technical metrics (latency, number of embeddings searched)
 ---
 
 ## Navigation Flow
