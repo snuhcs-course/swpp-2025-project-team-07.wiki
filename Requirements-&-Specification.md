@@ -28,6 +28,7 @@
 | 1.2     | 2025-10-05 | cloneisme    | Update non-functional requirements.       |
 | 1.3     | 2025-10-06 | cloneisme    | Update logo.                              |
 | 1.4     | 2025-10-30 | Jun-0913     | Add Epic 7(about landing page)            |
+| 1.5     | 2025-11-01 | Jun-0913     | Revise Data Flow Visualization            |
 ---
 # Project Abstract
 
