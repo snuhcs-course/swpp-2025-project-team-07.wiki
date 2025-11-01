@@ -17,6 +17,7 @@
 | 1.12    | 2025-10-30 | YongHyeon02  | Add video embedding extraction to frontend.|
 | 1.13    | 2025-10-30 | leejoey0921  | Update server testing frameworks.         |
 | 1.14    | 2025-10-31 | Jun-0913     | Add frontend testing result.              |
+| 1.15    | 2025-11-01 | Jun-0913     | Add API Server testing result.            |
 ---
 # System Design
 
@@ -833,7 +834,7 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
   * E2E: Real Chromium + Electron environment
 * Coverage Exclusions: Type definitions, test files, test utilities, external UI libraries
 * Testing Results (Test Date: 10/31)
-  <img width="1200" alt="Image" src="https://github.com/user-attachments/assets/b186e99d-8b4a-4051-9110-5ea9c6c7a31b" />
+  <img width="1000" alt="Image" src="https://github.com/user-attachments/assets/b186e99d-8b4a-4051-9110-5ea9c6c7a31b" />
   * Code and files newly added in iteration 3 have not yet been reflected in the test results.
 
 ### API Server
@@ -858,6 +859,9 @@ model-bakery==1.19.5
 * Coverage Goals:
   * Database Models: 80%
   * Views and Serializers: 90%
+* Testing Results (Test Date: 10/31)
+  <img width="1000" alt="Image" src="https://github.com/user-attachments/assets/3d5ff1af-e6ee-43c7-afef-aab65fc2a74d" />
+
 
 ### VectorDB
 * Frameworks Used:
@@ -867,6 +871,8 @@ model-bakery==1.19.5
   * Encryption/Decryption Logic (HEXL Interfaces): 90%
   * Django Models and Views: 80%
   * Database Models (Key/Vector/Metadata): 90%
+* Testing Results
+  * We will test VectorDB code after implementing HE(Homomorphic Encryption). 
 
 ## Acceptance Testing
 
