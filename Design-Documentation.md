@@ -18,6 +18,7 @@
 | 1.13    | 2025-10-30 | leejoey0921  | Update server testing frameworks.         |
 | 1.14    | 2025-10-31 | Jun-0913     | Add frontend testing result.              |
 | 1.15    | 2025-11-01 | Jun-0913     | Add API Server testing result.            |
+| 1.16    | 2025-11-02 | Jun-0913     | Update Frontend design (2.6, 2.7)         |
 ---
 # System Design
 
@@ -96,37 +97,60 @@ Process boundaries are strict by design:
 | RecordingStore | `src/stores/recording.ts`  | `isRecording`, `chunks`, `start()`, `stop()`                  |
 | MemoryStore    | `src/stores/memory.ts`     | `items`, `refresh()`, `delete(id)`                            |
 
-### 2.6. Local LLM Integration
 
-The application integrates an on-device LLM ([Gemma-3-12B-IT](https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-gguf))
-running via node-llama-cpp in the Main process for
-privacy-preserving AI assistance.
+### 2.6. Local LLM Integration
+The application integrates an on-device LLM (Gemma 3 4B Multimodal) running via Ollama in the Main process for privacy-preserving AI assistance with multimodal support.
 
 #### Architecture
-- **Main Process**: Hosts LLMManager and model lifecycle
+- **Main Process**: Hosts OllamaManager, ElectronOllama server, and model lifecycle
 - **Preload**: Exposes safe IPC bridge (`window.llmAPI`)
 - **Renderer**: LLMService singleton consumes streamed responses
 
 #### Key Components
-| Component      | Path                          | Responsibility|
-|----------------|-------------------------------|----------------------------------------------------------|
-| LLMManager     | `src/llm/manager.ts`          | Model loading, session management, inference execution   |
-| ModelDownloader| `src/utils/downloader.ts`       | Downloads Gemma-3-12B-IT (Q4_0, ~7.5GB) to userData      |
-| LLMService     | `src/services/llm.ts`         | Renderer-side singleton API (streaming, session control) |
+| Component        | Path                          | Responsibility                                              |
+|------------------|-------------------------------|-------------------------------------------------------------|
+| OllamaManager    | `src/llm/ollama-manager.ts`   | Model management, session control, multimodal inference     |
+| ElectronOllama   | `electron-ollama` (npm)       | Manages embedded Ollama server lifecycle and binary downloads |
+| ModelDownloader  | `src/utils/downloader.ts`     | Downloads embedding models (~832MB total) to userData       |
+| LLMService       | `src/services/llm.ts`         | Renderer-side singleton API (streaming, session control)    |
+| VideoFrameExtractor | `src/utils/video-frame-extractor.ts` | Extracts frames from videos using FFmpeg for multimodal input |
+
+#### Model Details
+- **LLM**: Gemma 3 4B (Q4_0 quantization via Ollama, ~4.13 GB)
+- **Features**: Multimodal support (text + images), streaming responses, session management
+- **Context Size**: 128k tokens
 
 ### 2.7. Embedding Extraction
-We use `onnxruntime-web` and `@xenova/transformers` libraries to run DRAGON Query Encoder and Context Encoder ONNX models locally.
-By hosting our embedding models on our AWS S3 bucket, we can prompt the user to download the required files before use. 
+We use dual embedding systems for different data types: DRAGON encoders for text chat embeddings and CLIP for video frame embeddings.
+
+#### Text Embeddings (DRAGON)
+DRAGON (Dense Retrieval Augmented Generation Optimization Network) uses separate query and context encoders running via `@xenova/transformers` with ONNX Runtime in Node.js environment.
+
+#### Video Embeddings (CLIP)
+CLIP ViT-B/32 model runs in a dedicated browser worker window using `onnxruntime-web` for frame-level video embeddings with WebGPU acceleration support.
 
 #### Key Components
-| Component                | Path                                | Responsibility|
-|--------------------------|-------------------------------------|----------------------------------------------------------|
-| EmbeddingManager         | `src/llm/embedding.ts`              | Manages DRAGON embedding models using ONNX               |
-| ModelDownloader          | `src/utils/downloader.ts`           | Downloads embedding models to userData                   |
-| VideoSampler             | `src/embedding/videosampler.ts`     | Samples key frames from the recorded video               |
-| VideoEmbeddingManager    | `src/embedding/ClipVideoEmbedder.ts`| Manages Clip image embedding models using ONNX           |
-| ONNXBinder               | `src/embedding/ort.ts`              | Binds ONNX for use in `ClipVideoEmbedder.ts`             |
+| Component                | Path                                  | Responsibility                                           |
+|--------------------------|---------------------------------------|----------------------------------------------------------|
+| EmbeddingManager         | `src/llm/embedding.ts`                | Manages DRAGON query/context encoders using ONNX Runtime Node.js |
+| ClipVideoEmbedder        | `src/embedding/ClipVideoEmbedder.ts`  | Manages CLIP ViT-B/32 model for video frame embeddings  |
+| VideoFrameSampler        | `src/embedding/video-sampler.ts`      | Uniformly samples frames from video blobs (center-crop)  |
+| ONNXWebConfig            | `src/embedding/ort.ts`                | Configures onnxruntime-web with WASM paths and settings  |
+| ModelDownloader          | `src/utils/downloader.ts`             | Downloads models from S3 to userData directory           |
+| VideoFrameExtractor      | `src/utils/video-frame-extractor.ts`  | Server-side FFmpeg frame extraction at configurable FPS  |
 
+#### Model Details
+| Model                    | Size      | Purpose                           | Runtime Environment    |
+|--------------------------|-----------|-----------------------------------|------------------------|
+| DRAGON Query Encoder     | ~416 MB   | Query text embeddings (768-dim)   | Node.js (Main Process) |
+| DRAGON Context Encoder   | ~416 MB   | Context text embeddings (768-dim) | Node.js (Main Process) |
+| CLIP ViT-B/32           | ~578 MB   | Video frame embeddings (512-dim)  | Browser Worker (WebGPU/WASM) |
+
+#### Architecture Notes
+- **Text Embeddings**: Run in Main process via `@xenova/transformers` with onnxruntime-node backend
+- **Video Embeddings**: Run in separate browser worker window for parallel processing with WebGPU support
+- **Frame Sampling**: Uniform temporal sampling with center-crop preprocessing (224×224)
+- **Chunked Processing**: Videos are split into configurable chunks (default 30s) for progressive embedding
 
 ## 3. API Server Design
 
