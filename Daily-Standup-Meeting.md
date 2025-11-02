@@ -35,6 +35,316 @@
 
 # Iteration 3
 
+## Date: 2025-11-02
+* **Minchan Kim**
+  * ✅ Yesterday: Finalized Iteration 3 approach without HEXL for demo
+  * 🔧 Today: Attending midnight team meeting for final Iteration 3 review, preparing promotional materials for completion, planning custom NTT implementation for Iteration 4
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Continued CI work and documentation
+  * 🔧 Today: Final Iteration 3 submission preparation, attending midnight meeting, reviewing all test results and documentation
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Merged frontend test PR, documented test results
+  * 🔧 Today: Facilitating midnight meeting for Iteration 3 final review, coordinating submission materials, ensuring all documentation is complete
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Verified video embedding features
+  * 🔧 Today: Investigating model download logic issues after merge, coordinating with Changwoo to resolve conflicts, attending midnight meeting
+  * ⚠️ Blockers: Model download logic appears broken after recent merges - troubleshooting in progress
+* **Changwoo Cheon**
+  * ✅ Yesterday: Completed RAG system testing
+  * 🔧 Today: Debugging model download issues collaboratively, attending midnight meeting, finalizing Iteration 3 deliverables
+  * ⚠️ Blockers: Model download logic needs investigation - working with Yonghyeon to identify root cause
+
+## Date: 2025-11-01
+* **Minchan Kim**
+  * ✅ Yesterday: Identified HEXL ARM64 compatibility issue, planned custom NTT implementation for Iteration 4
+  * 🔧 Today: Finalizing Iteration 3 deliverables, preparing for Iteration 3 submission, planning HE without HEXL for demo purposes
+  * ⚠️ Blockers: HEXL not compatible with ARM64 Macs - decided to proceed without HE for Iteration 3 demo and implement custom solution in Iteration 4
+* **Junkyoung Lee**
+  * ✅ Yesterday: Worked on frontend CI integration
+  * 🔧 Today: Continuing frontend test CI work, attaching test results to design documentation
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Completed multiple frontend test suites
+  * 🔧 Today: Merging frontend test PR (#47), finalizing test documentation and results for submission, reviewing integration with main branch
+  * ⚠️ Blockers: Some tests may break after merging with latest frontend changes - planning comprehensive test update for Iteration 4
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Merged unified model download PR
+  * 🔧 Today: Final verification of video embedding functionality, preparing for Iteration 3 completion
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Successfully merged RAG system implementation with chat session management
+  * 🔧 Today: Testing complete RAG pipeline, verifying video memory and text memory integration, celebrating successful proof of concept
+  * ⚠️ Blockers: Model download logic conflict identified after merge - coordinating with team to resolve
+
+
+## Date: 2025-10-31
+* **Minchan Kim**
+  * ✅ Yesterday: Participated in TA meeting, reviewed testing progress
+  * 🔧 Today: Finalizing HE Vector DB tasks, working on HEXL to HTTP refactoring completion, discovered ARM64 build issues with HEXL library
+  * ⚠️ Blockers: HEXL library does not support ARM64 architecture - need to implement custom NTT for Iteration 4
+* **Junkyoung Lee**
+  * ✅ Yesterday: Merged PR #42 (server tests) and PR #43 (server testing CI workflow)
+  * 🔧 Today: Working on frontend test CI action (PR #48), supporting integration testing efforts
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Facilitated TA meeting, reviewed test results
+  * 🔧 Today: Completing frontend test implementations (main process, preload scripts, renderer UI and service), working on comprehensive test coverage
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Opened PR #45 for unified model download
+  * 🔧 Today: Merged PR #45, working on unifying video embedding model download logic, completing video embedding tasks
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Completed renderer service tests
+  * 🔧 Today: Opened PR #46 implementing end-to-end RAG system with chat session management, dual text and video memory capabilities, merged PR successfully
+  * ⚠️ Blockers: None
+
+## Date: 2025-10-30
+* **Minchan Kim**
+  * ✅ Yesterday: Planned remaining testing work
+  * 🔧 Today: Participating in TA Meeting (2), reviewing test results, finalizing landing page documentation
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Started server testing work
+  * 🔧 Today: Opened PR #42 for server tests (user tests, chat tests, collection/vectordb tests), opened PR #43 for server testing CI workflow, attending TA meeting
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Worked on frontend testing
+  * 🔧 Today: Facilitating TA Meeting (2), coordinating test documentation and results
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Discussed model integration strategy
+  * 🔧 Today: Opened PR #45 to unify video embedding model download logic with other models, attending TA meeting
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Evaluated Gemma 3 performance
+  * 🔧 Today: Writing frontend tests for renderer service, attending TA meeting
+  * ⚠️ Blockers: None
+
+## Date: 2025-10-29
+* **Minchan Kim**
+  * ✅ Yesterday: Delivered midterm presentation successfully
+  * 🔧 Today: Reviewing remaining Iteration 3 tasks, planning testing work
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Delivered midterm presentation
+  * 🔧 Today: Focusing on server testing implementation (P43)
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Led successful midterm presentation
+  * 🔧 Today: Working on frontend testing tasks, coordinating integration testing plans
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Participated in presentation
+  * 🔧 Today: Continuing video embedding work, considering Gemma 3n integration for Iteration 4
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Completed presentation
+  * 🔧 Today: Discussing video model performance and future Gemma 3n integration strategy
+  * ⚠️ Blockers: None
+
+## Date: 2025-10-28
+* **Minchan Kim**
+  * ✅ Yesterday: Completed presentation preparation
+  * 🔧 Today: Delivering midterm presentation, transitioning to remaining Iteration 3 tasks
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Final presentation practice
+  * 🔧 Today: Delivering midterm presentation, planning remaining work
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Final materials review
+  * 🔧 Today: Delivering midterm presentation as team, coordinating next steps
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Supported presentation prep
+  * 🔧 Today: Delivering midterm presentation
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Completed presentation preparation
+  * 🔧 Today: Delivering midterm presentation
+  * ⚠️ Blockers: None
+
+## Date: 2025-10-27
+* **Minchan Kim**
+  * ✅ Yesterday: Completed HE Vector DB backend integration, worked on presentation
+  * 🔧 Today: Final review of presentation materials, preparing for Tuesday's midterm presentation
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Finalized API integrations, worked on demo
+  * 🔧 Today: Final presentation preparation and practice
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Completed demo video
+  * 🔧 Today: Final presentation materials review and team practice session
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Finalized video embedding
+  * 🔧 Today: Supporting final presentation preparation
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Completed Gemma 3 model replacement
+  * 🔧 Today: Final presentation preparation and testing
+  * ⚠️ Blockers: None
+
+## Date: 2025-10-26
+* **Minchan Kim**
+  * ✅ Yesterday: Reviewed progress and planned weekend work
+  * 🔧 Today: Completing HE Vector DB refactoring and backend integration, working on midterm presentation materials, demo video preparation
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Supported integration work
+  * 🔧 Today: Finalizing API server integrations, working on presentation preparation and demo video
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Prepared user scenarios
+  * 🔧 Today: Creating working demo video, coordinating final presentation materials, landing page implementation completed
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Completed user scenario
+  * 🔧 Today: Finalizing on-device video embedding implementation, participating in demo video creation
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Decided to use Gemma 3 for Iteration 3
+  * 🔧 Today: Replacing local LM model with Gemma 3 (P60), working on presentation materials
+  * ⚠️ Blockers: None
+
+## Date: 2025-10-25
+* **Minchan Kim**
+  * ✅ Yesterday: Opened PR #36 for Encrypted Vector Database
+  * 🔧 Today: Reviewing team's progress, preparing for presentation weekend work
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Merged collection creation on signup PR
+  * 🔧 Today: Reviewing chat APIs and supporting integration work
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Coordinated presentation preparation
+  * 🔧 Today: Writing user scenarios for recording feature, preparing for weekend presentation work
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Worked on video embedding features
+  * 🔧 Today: Completing real-time video embedding tasks, writing user scenario for recording
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Analyzed Gemma 3n implementation challenges
+  * 🔧 Today: Making decision to use Gemma 3 instead of 3n for Iteration 3 to meet deadlines, planning structural changes for Iteration 4
+  * ⚠️ Blockers: Gemma 3n requires extensive refactoring that cannot be completed before midterm presentation
+
+
+## Date: 2025-10-24
+* **Minchan Kim**
+  * ✅ Yesterday: Participated in TA meeting and test planning
+  * 🔧 Today: Working on Encrypted Vector Database implementation, opening PR #36 for HE Vector DB features
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Merged PR #32 for chat initialization, continued working on PR #33
+  * 🔧 Today: Merging chat APIs, creating collections on signup (PR #30)
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Facilitated TA meeting and test planning
+  * 🔧 Today: Coordinating presentation preparation, reviewing frontend test requirements
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Continued work on video embedding
+  * 🔧 Today: Completing on-device video embedding after video stopped (P48), starting work on real-time video embedding (P49)
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Merged PR #34 (testing framework setup)
+  * 🔧 Today: Working on Gemma 3n model replacement, addressing llama.cpp architecture requirements
+  * ⚠️ Blockers: Gemma 3n requires complete structural changes to support multimodal input
+
+## Date: 2025-10-23
+* **Minchan Kim**
+  * ✅ Yesterday: Discussed API design for session management with team
+  * 🔧 Today: Participating in TA Meeting and Overall Test Planning meeting, finalizing metadata storage approach in RDS
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Designed ChatMessage and ChatSession models
+  * 🔧 Today: Opened PR #32 for chat message and session initialization, opened PR #33 implementing Chat APIs with Swagger documentation, attending TA meeting
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Led team meeting for testing and presentation planning
+  * 🔧 Today: Facilitating TA Meeting and Overall Test Planning session, coordinating presentation preparation efforts
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Opened PR #31 for on-device video embedding
+  * 🔧 Today: Attending TA meeting and test planning session
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Clarified session management requirements with team
+  * 🔧 Today: Opened PR #34 setting up testing library/framework (Vitest, Playwright, MSW), opened PR #35 to replace LM model with Gemma 3n, attending meetings
+  * ⚠️ Blockers: None
+
+## Date: 2025-10-22
+* **Minchan Kim**
+  * ✅ Yesterday: Prepared for midterm exam
+  * 🔧 Today: Designing session and message CRUD API specifications, discussing metadata storage strategy (RDS vs VectorDB), attending team meeting at 11pm
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Merged Collection APIs PR
+  * 🔧 Today: Working on Chat Django app initialization, designing ChatMessage and ChatSession models, attending team meeting at 11pm
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Scheduled presentation meeting
+  * 🔧 Today: Facilitating team meeting to finalize testing plan and presentation preparation, coordinating with TA meeting requirements
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Closed initial video recording PR
+  * 🔧 Today: Reopened PR #31 for on-device video embedding with improved implementation, attending team meeting at 11pm
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Completed midterm exam
+  * 🔧 Today: Verifying VectorDB and Collection API functionality, clarifying chat message storage requirements, attending team meeting at 11pm
+  * ⚠️ Blockers: Needs clarification on how to retrieve multi-round messages from a chat session
+
+## Date: 2025-10-21
+* **Minchan Kim**
+  * ✅ Yesterday: Reviewed VectorDB deployment PRs, provided specifications for collection creation
+  * 🔧 Today: Preparing for midterm exam, reviewing VectorDB integration work
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: Successfully deployed VectorDB instances and integrated with API server, merged Collection APIs PR
+  * 🔧 Today: Attending class and preparing for midterm exam
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Initial planning for midterm presentation
+  * 🔧 Today: Scheduled team meeting for tomorrow (10/22) at 11pm to discuss presentation preparation
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Opened PR #28 for video recording feature
+  * 🔧 Today: Closed PR #28 and refining video embedding implementation
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: Started exploring collections API requirements
+  * 🔧 Today: Studying for midterm exam, planning session management API design
+  * ⚠️ Blockers: None
+
+## Date: 2025-10-20
+* **Minchan Kim**
+  * ✅ Yesterday: N/A (Start of iteration)
+  * 🔧 Today: Working on HE Vector DB refactoring (TCP to HTTP), Backend Integration with server team, and providing API specifications for collection creation
+  * ⚠️ Blockers: None
+* **Junkyoung Lee**
+  * ✅ Yesterday: N/A (Start of iteration)
+  * 🔧 Today: Deploying two VectorDB instances (Chat and Screen) on EC2, implementing Collection API integration with API server, creating collections for existing users
+  * ⚠️ Blockers: None
+* **Hyeongjun Jang**
+  * ✅ Yesterday: N/A (Start of iteration)
+  * 🔧 Today: Planning for Midterm Presentation (scheduled for 10/28), coordinating testing strategy discussion for Iteration 3
+  * ⚠️ Blockers: None
+* **Yonghyeon Cho**
+  * ✅ Yesterday: N/A (Start of iteration)
+  * 🔧 Today: Working on video recording feature and implementing on-device video embedding after video stopped
+  * ⚠️ Blockers: None
+* **Changwoo Cheon**
+  * ✅ Yesterday: N/A (Start of iteration)
+  * 🔧 Today: Starting work on API Server Collections API, exploring session and message management requirements
+  * ⚠️ Blockers: None
+
 # Iteration 2
 
 ## Date: 2025-10-18
