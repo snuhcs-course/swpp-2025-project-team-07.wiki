@@ -33,6 +33,226 @@
 
 # Iteration 4
 
+## Date: 2025-11-14
+* **Minchan Kim**
+  * ✅ Yesterday: Discussed 'video set' retrieval performance.
+  * 🔧 Today: Planning remaining work for HE (Homomorphic Encryption) implementation until project completion.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Discussed 'video set' retrieval performance.
+  * 🔧 Today: Answering questions about the collection_version API; planning remaining tasks (Extend server API for chunk set ID, create OnBoarding, develop query encoder).
+  * ⚠️ Blockers: Confirmed (for Yonghyeon) that stitching split 'video sets' must be handled on the frontend.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Presented UI proposal.
+  * 🔧 Today: Planning remaining UI improvement tasks (general polishing).
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Discussed 'video set' retrieval performance.
+  * 🔧 Today: Asking questions about collection_version API; planning remaining tasks (Prevent screen recording of clone app, append chunk set id on frontend, adjust video transmission quality, test 4 methods).
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Co-presented UI proposal and applied 'Start Screen' UI.
+  * 🔧 Today: Planning remaining task (Improve image inference time).
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-13
+* **Minchan Kim**
+  * ✅ Yesterday: Detailed 'video set' retrieval strategy.
+  * 🔧 Today: Final discussion on improving retrieval performance based on 'video sets'.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Detailed 'video set' retrieval strategy.
+  * 🔧 Today: Final discussion on improving retrieval performance based on 'video sets'.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Prototyped user selection UI.
+  * 🔧 Today: Final feedback on signup/signin UI; presenting proposal for the user-selectable retrieved video UI.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Reviewed 'video set' frontend implementation.
+  * 🔧 Today: Final feedback on signup/signin UI; final discussion on 'video set' retrieval performance.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Completed video retrieval on/off toggle.
+  * 🔧 Today: Applying 'Start Screen' UI improvements; co-presenting proposal for user-selectable retrieved video UI.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-12
+* **Minchan Kim**
+  * ✅ Yesterday: Brainstormed 'video set' retrieval.
+  * 🔧 Today: Detailing the 'video set' retrieval strategy.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Brainstormed 'video set' retrieval.
+  * 🔧 Today: Detailing the 'video set' retrieval strategy and reviewing required backend API changes.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Provided UI feedback and new UI proposal.
+  * 🔧 Today: Prototyping the proposed user selection UI (for retrieved videos).
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Brainstormed 'video set' retrieval.
+  * 🔧 Today: Detailing the 'video set' retrieval strategy and reviewing frontend implementation plan.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Completed 'Start Screen' UI; started toggle implementation.
+  * 🔧 Today: Completed implementation of the video retrieval on/off toggle.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-11
+* **Minchan Kim**
+  * ✅ Yesterday: Tested vectorDB integration.
+  * 🔧 Today: Brainstorming with the team on methods to improve retrieval performance using 'video sets'.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Monitored server; initiated retrieval performance discussion.
+  * 🔧 Today: Participating in brainstorming for 'video set' performance improvement.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Reviewed signup/signin UI.
+  * 🔧 Today: Providing feedback for signup/signin UI improvements; proposing a UI for user selection of retrieved videos.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Reviewed signup/signin UI.
+  * 🔧 Today: Providing feedback for signup/signin UI improvements; participating in 'video set' performance brainstorming.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Worked on 'Start Screen' UI.
+  * 🔧 Today: Completed 'Start Screen' UI improvements; starting implementation of a video retrieval on/off toggle.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-10
+* **Minchan Kim**
+  * ✅ Yesterday: Worked on vectorDB frontend integration.
+  * 🔧 Today: Finalizing vectorDB integration and beginning testing.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Migrated to new server; implemented filtering prototype.
+  * 🔧 Today: Monitoring new server stability; starting discussion on improving video set retrieval performance.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Debugged 'chat status' bug.
+  * 🔧 Today: Resolved 'chat status' bug; reviewing signup/signin UI and preparing feedback.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Implemented image fallback logic.
+  * 🔧 Today: Reviewing signup/signin UI with Hyeongjun and preparing feedback.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Tested prompt engineering.
+  * 🔧 Today: Starting work on improving the 'Start Screen' UI.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-07
+* **Minchan Kim**
+  * ✅ Yesterday: Started vectorDB frontend integration.
+  * 🔧 Today: Continuing vectorDB frontend integration.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Set up new AWS server and proposed video filtering.
+  * 🔧 Today: Migrating services to the new AWS server and implementing a server-side filtering prototype.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Debugged 'chat status' bug.
+  * 🔧 Today: Continuing to debug the 'chat status' (first process) bug; detailing the video failure handling logic.
+  * ⚠️ Blockers: The 'chat status' bug is still unresolved.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Proposed image fallback solution.
+  * 🔧 Today: Implementing the logic to send an image if video transmission fails.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Discussed prompt engineering methods.
+  * 🔧 Today: Applying and testing the discussed prompt engineering techniques.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-06
+* **Minchan Kim**
+  * ✅ Yesterday: Proposed copy for 'chat video status'.
+  * 🔧 Today: Proposing prompt engineering methodologies; starting work on vectorDB frontend integration.
+  * ⚠️ Blockers: Determined that Changwoo's suggestion ('ask if memory is needed') is difficult with the current architecture.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Fixed model download path issue.
+  * 🔧 Today: Setting up a new AWS server; proposing the addition of server-side video filtering.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Implemented 'chat video status' UI.
+  * 🔧 Today: Proposing handling logic for video retrieval failure (use queue, FIFO); debugging 'chat status' display issue (first process not showing).
+  * ⚠️ Blockers: Difficulty resolving the 'chat status' bug.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Stabilized deployment.
+  * 🔧 Today: Proposing a fallback solution to send an image instead of video if video transmission fails.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Provided 'chat video status' UI feedback.
+  * 🔧 Today: Discussing prompt engineering improvements (proposed the 'ask memory' feature).
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-05
+* **Minchan Kim**
+  * ✅ Yesterday: Investigated M3/M4 hxel build failure.
+  * 🔧 Today: Proposing new copy (text) for the 'chat video status' UI being developed by Hyeongjun.
+  * ⚠️ Blockers: M3/M4 issue still under investigation.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Rolled back the backend due to the query API issue.
+  * 🔧 Today: Discovered and fixed a new issue with an incorrect model download path after the rollback.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Conducted chat integration testing.
+  * 🔧 Today: Implementing the 'chat video status' feature UI.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Joint testing and issue reporting.
+  * 🔧 Today: Resolved deployment issues that occurred during the rollback process and stabilized the environment.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Reported query API failure.
+  * 🔧 Today: Providing feedback on the UI position and color scheme for the 'chat video status' feature.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-04
+* **Minchan Kim**
+  * ✅ Yesterday: Successfully built and ran hxel on M1 Mac.
+  * 🔧 Today: Investigating hxel build failure issue on M3 and M4 Macs.
+  * ⚠️ Blockers: hxel cpuinfo-related error occurring on M3/M4 Macs.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Reviewed AWS architecture.
+  * 🔧 Today: Stopped the dedicated EC2 instance for vectorDB to save costs; redeployed backend API to the main EC2 instance (8001: chat, 8002: screen).
+  * ⚠️ Blockers: Stability testing required after integrated deployment.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Reviewed chat UI features.
+  * 🔧 Today: Integration testing of chat functionality after backend redeployment.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Reviewed deployment pipeline.
+  * 🔧 Today: Joint testing of the new deployment environment with Junkyoung and Changwoo.
+  * ⚠️ Blockers: Discovered functional errors during testing.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Tested query API responses.
+  * 🔧 Today: Discovered and reported that the query API is not working during new environment testing.
+  * ⚠️ Blockers: Query API is unresponsive.
+
+## Date: 2025-11-03
+* **Minchan Kim**
+  * ✅ Yesterday: Set up M1 Mac environment over the weekend.
+  * 🔧 Today: Test building and running hxel on M1 Mac.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Reviewed project costs.
+  * 🔧 Today: Reviewing current AWS EC2 instance (vectorDB, backend) costs and architecture.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Weekly planning.
+  * 🔧 Today: Reviewing current chat UI features.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Weekly planning.
+  * 🔧 Today: Reviewing current deployment pipeline and video embedding features.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Weekly planning.
+  * 🔧 Today: Testing RAG system and query API responses.
+  * ⚠️ Blockers: None.
+
 # Iteration 3
 
 ## Date: 2025-11-02
