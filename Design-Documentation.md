@@ -20,6 +20,7 @@
 | 1.15    | 2025-11-01 | Jun-0913     | Add API Server testing result.            |
 | 1.16    | 2025-11-02 | Jun-0913     | Update Frontend design (2.6, 2.7)         |
 | 1.17    | 2025-11-16 | leejoey0921  | Update Backend API docs                   |
+| 1.18    | 2025-11-16 | YongHyeon02  | Update Frontend testing plan              |
 ---
 # System Design
 
@@ -827,6 +828,7 @@ The pipeline is either triggered manually, or by a Pull Request (PR) targeting t
   * Integration Testing: Playwright
 * Testing Strategy:
   * **Hybrid Approach**: Combines unit/integration tests (Vitest + React Testing Library) with E2E tests (Playwright) for comprehensive coverage
+  * **Test Update Strategy (Iteration 4-5)**: Due to significant code changes starting in **Iteration 4**, test code maintenance will be deferred. All related unit, integration, and E2E tests will be updated and stabilized in the **latter half of Iteration 5** after the core changes are complete.
   * **API Mocking**: MSW (Mock Service Worker) intercepts HTTP requests for isolated testing without real servers
   * **Overall Coverage Target**: 90%+
 * Coverage Goals:
