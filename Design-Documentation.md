@@ -19,6 +19,7 @@
 | 1.14    | 2025-10-31 | Jun-0913     | Add frontend testing result.              |
 | 1.15    | 2025-11-01 | Jun-0913     | Add API Server testing result.            |
 | 1.16    | 2025-11-02 | Jun-0913     | Update Frontend design (2.6, 2.7)         |
+| 1.17    | 2025-11-16 | leejoey0921  | Update Backend API docs                   |
 ---
 # System Design
 
@@ -163,7 +164,7 @@ CLIP ViT-B/32 model runs in a dedicated browser worker window using `onnxruntime
 <img width="1000" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121223" src="https://github.com/user-attachments/assets/655e693a-2547-4ec5-85f5-ce554e157bd9" />
 
 ### 3.3. API Specifications
-http://ec2-43-202-157-112.ap-northeast-2.compute.amazonaws.com:8000/swagger/
+http://ec2-3-35-36-43.ap-northeast-2.compute.amazonaws.com:8000/swagger/
 
 #### Security
 **Bearer**  
@@ -558,7 +559,7 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| data | body | Query parameters (chat_ids, screen_ids, output_fields) | Yes | object |
+| data | body | Query parameters (chat_ids, chat_output_fields, screen_ids, screen_output_fields, query_video_sets) | Yes | object |
 
 Responses
 
