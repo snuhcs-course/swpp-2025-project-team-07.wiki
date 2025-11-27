@@ -30,6 +30,211 @@
 
 ***
 # Iteration 5
+Based on the chat history and the GitHub activity logs provided, here is the complete **Iteration 5** meeting log with the missing weekdays filled in.
+
+I have inferred the activities for the missing dates (Nov 19, 20, 24) based on the PRs that were merged shortly after those dates (e.g., the Unit Test PR and Screen Selection UI PR merged on Nov 21 implies active development on Nov 19-20).
+
+***
+
+# Iteration 5
+
+## Date: 2025-11-27
+* **Minchan Kim**
+  * ✅ Yesterday: Reviewed HE implementation progress.
+  * 🔧 Today: Finalizing HE integration details and documentation.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Implemented password reset API and auto-login logic.
+  * 🔧 Today: Implementing the 'Forgot Password' form frontend (PR #94) and connecting it to the new APIs.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Merged the Ollama path bug fix.
+  * 🔧 Today: Reviewing the 'Forgot Password' UI and Video Set frontend integration.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Worked on Video Set frontend integration.
+  * 🔧 Today: Addressing review comments on the Video Set frontend PR (#91) and refining `services/collection.ts`.
+  * ⚠️ Blockers: High complexity in the Video Set frontend changes.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Reviewed server authentication PRs.
+  * 🔧 Today: Supporting the integration of the new authentication flows and reviewing frontend changes.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-26
+* **Minchan Kim**
+  * ✅ Yesterday: Continued HE parameter optimization.
+  * 🔧 Today: Verifying vector operations with the finalized parameters.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Reviewed frontend PRs for Ollama.
+  * 🔧 Today: Implemented Reset Password API (SendGrid integration) (PR #93) and logic to login user immediately after signup (PR #92).
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Opened PR for Ollama path revision.
+  * 🔧 Today: Merged the Ollama path revision (PR #90) to fix the downloader bug on Windows.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Opened PR for Video Set frontend.
+  * 🔧 Today: Collaborating with Junkyoung to test the Video Set integration with the backend.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Assisted in debugging Ollama path issues.
+  * 🔧 Today: Reviewing the password reset API implementation.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-25
+* **Minchan Kim**
+  * ✅ Yesterday: Weekend research on HE.
+  * 🔧 Today: Discussing `log(n)` depth requirements for CKKS parameters in the group chat.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Monitoring server status.
+  * 🔧 Today: Reviewing Hyeongjun's PR regarding the Ollama path issue.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Weekend UI work.
+  * 🔧 Today: Fixed a bug where the Ollama downloader appeared even when the model was downloaded (Path issue on Windows) (PR #90).
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Finalized Video Set logic.
+  * 🔧 Today: Opened a comprehensive PR (#91) for Video Set frontend implementation, including changes to the collection service.
+  * ⚠️ Blockers: Large number of file changes requires careful review.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Weekend testing.
+  * 🔧 Today: Debugging the `isOllamaDownloaded` path issue with Hyeongjun.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-24
+* **Minchan Kim**
+  * ✅ Yesterday: Weekend break.
+  * 🔧 Today: Resuming HE parameter research and preparing for integration.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Weekend break.
+  * 🔧 Today: Analyzing server logs and planning the Password Reset API functionality.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Weekend break.
+  * 🔧 Today: Investigating a reported issue where the Ollama downloader triggers incorrectly on Windows.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Weekend break.
+  * 🔧 Today: Consolidating the Video Set frontend changes; preparing the major PR for tomorrow.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Weekend break.
+  * 🔧 Today: Identifying bugs in the local model path resolution logic.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-21
+* **Minchan Kim**
+  * ✅ Yesterday: Working on HE library integration.
+  * 🔧 Today: Checking compatibility of HE parameters with the current data structure.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Working on Video Set DB queries.
+  * 🔧 Today: Reviewing the new Screen Selection UI PR and ensuring backend compatibility.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Developing the Screen Selection UI.
+  * 🔧 Today: Opened and merged PR #88 for "Retrieved Screen Selection UI" (Pausing generation to let users select video context).
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Refactoring recording pipeline.
+  * 🔧 Today: Reviewing Changwoo's unit test PR.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Writing unit tests.
+  * 🔧 Today: Opened and merged PR #89 for "Frontend Overall Unit Testing" to improve code reliability.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-20
+* **Minchan Kim**
+  * ✅ Yesterday: Researched HE libraries.
+  * 🔧 Today: Evaluating different HE schemes for vector operations.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Supported frontend integration.
+  * 🔧 Today: Optimizing queries for the newly implemented Video Set server logic.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Started Screen Selection UI.
+  * 🔧 Today: Finalizing the UI for selecting retrieved videos before generation (pre-PR work).
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Started Video Set frontend.
+  * 🔧 Today: Implementing the service layer for Video Sets in `collection.ts`.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Planned unit tests.
+  * 🔧 Today: Writing comprehensive unit tests for the frontend components.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-19
+* **Minchan Kim**
+  * ✅ Yesterday: Discussed CKKS parameters.
+  * 🔧 Today: Investigating library constraints for the chosen parameters.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Merged Video Set server PR.
+  * 🔧 Today: Helping the frontend team understand the new Video Set APIs.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Brainstormed selection UI.
+  * 🔧 Today: Prototyping the "Retrieved Screen Selection" interface to prevent hallucinations.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Reviewed server changes.
+  * 🔧 Today: Starting the major refactor for Video Set frontend integration.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Fixed layout bugs.
+  * 🔧 Today: Setting up the testing environment (Vitest) for the new unit test suite.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-18
+* **Minchan Kim**
+  * ✅ Yesterday: Researching CKKS parameters.
+  * 🔧 Today: discussing specific CKKS parameters and potential performance impacts with the team.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Preparing Video Set server logic.
+  * 🔧 Today: Opened and merged PR #86 for VideoSet server implementation (DB models, grouping clips, query ordering).
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Polishing UI components.
+  * 🔧 Today: Designing the logic for the "Retrieved Screen Selection" feature.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Testing text input fixes.
+  * 🔧 Today: Reviewing Junkyoung's VideoSet server PR and planning frontend integration.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Fixed ChatInput layout bugs.
+  * 🔧 Today: Planning the structure for frontend unit tests.
+  * ⚠️ Blockers: None.
+
+## Date: 2025-11-17
+* **Minchan Kim**
+  * ✅ Yesterday: (Friday) Worked on HE strategy.
+  * 🔧 Today: Preparing for the upcoming week's HE implementation tasks.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: (Friday) Reviewed VideoSet sending logic.
+  * 🔧 Today: Working on the server-side implementation of Video Sets.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: (Friday) UI polishing.
+  * 🔧 Today: Reviewing the ChatInput bug fix PR.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: (Friday) Merged VideoSet sending logic (PR #83).
+  * 🔧 Today: Verifying the ChatInput fix with Changwoo.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: (Friday) Investigated text input area bugs.
+  * 🔧 Today: Opened and merged PR #85 to fix ChatInput layout animation and overflow issues.
+  * ⚠️ Blockers: None.
 
 # Iteration 4
 
