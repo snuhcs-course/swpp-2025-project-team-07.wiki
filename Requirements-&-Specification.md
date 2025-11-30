@@ -9,13 +9,11 @@
 4. [Competitive Landscape](#competitive-landscape)
 5. [Functional Requirements](#functional-requirements)
    - [User Stories](#user-stories)
-     - [Epic 1: User Account & Profile Management](#epic-1-user-account--profile-management)
+     - [Epic 1: User Account Management](#epic-1-user-account-management)
      - [Epic 2: Core Chat Experience](#epic-2-core-chat-experience)
-     - [Epic 3: Chat History & Management](#epic-3-chat-history--management)
-     - [Epic 4: Screen Recording & Memory Management](#epic-4-screen-recording--memory-management)
-     - [Epic 5: Privacy & Security](#epic-5-privacy--security)
-     - [Epic 6: Advanced Personalization Features with Recorded Contents](#epic-6-advanced-personalization-features-with-recorded-contents)
-     - [Epic 7: Service Discovery and Client Access](#epic-7-service-discovery-and-client-access)
+     - [Epic 3: Chat Memory & Context Recall](#epic-3-chat-memory--context-recall)
+     - [Epic 4: Screen Recording & Visual Memory](#epic-4-screen-recording--visual-memory)
+     - [Epic 5: Chat Session Management](#epic-5-chat-session-management)
 6. [Non-functional Requirements](#non-functional-requirements)
 7. [User Interface Requirements](#user-interface-requirements)
 
@@ -29,12 +27,14 @@
 | 1.3     | 2025-10-06 | cloneisme    | Update logo.                              |
 | 1.4     | 2025-10-30 | Jun-0913     | Add Epic 7(about landing page)            |
 | 1.5     | 2025-11-01 | Jun-0913     | Revise Data Flow Visualization            |
----
+| 2.0     | 2025-11-30 | Jack-Chun    | Major revision aligned with UAT documents |
+
+
 # Project Abstract
 
 **Clone** is a desktop app that creates a highly personalized AI assistant by continuously recording and understanding your digital activities. Built with Electron, Clone captures everything you see and do on your screen—from YouTube videos you watch to messages you receive—and makes this context instantly searchable through natural language queries. Instead of manually copying and pasting information, users can simply ask "What were the shoes mentioned in the fashion video I watched earlier?" or "Suggest a response to James's message" and receive contextually aware, personalized answers. The system performs on-device LLM inference and leverages Retrieval-Augmented Generation (RAG) with your screen history to provide uniquely tailored responses that no cloud-based AI can match. To enable this unprecedented level of personalization, Clone employs homomorphic encryption, ensuring that your complete digital history remains private and secure—processed locally and stored as encrypted vectors that even the service provider cannot interpret. Clone transforms passive screen time into an active, queryable memory that makes AI assistance truly personal.
 
----
+
 # Customer
 
 * **General Audience:** Productivity-focused individuals, knowledge workers, content creators, and lifelong learners who spend significant time on their computers and want AI assistance that understands their unique context, habits, and history without manual data entry or context switching.
@@ -44,7 +44,7 @@
     * Personalization Enthusiasts: Early adopters who want AI that truly knows them—understanding their preferences, interests, work patterns, and personal context accumulated over time. They seek an AI assistant that evolves with them, learning from every interaction and screen they view.
     * Privacy-Aware Professionals: Individuals who want deep personalization but refuse to upload their entire digital life to external servers. They value the ability to have a completely personalized AI experience while maintaining full control over their data through local processing and encryption.
 
----
+
 # Competitive Landscape
 
 Clone differentiates itself by making your entire digital history searchable and usable as context for AI interactions. While ChatGPT uses chat history and user-provided memory for RAG, Clone automatically captures and indexes your screen activity—enabling queries about anything you've seen or done on your computer without manual input. Unlike Cluely's stealth meeting assistance or Limitless's audio-only wearable approach, Clone combines comprehensive visual context capture with on-device processing and homomorphic encryption for true privacy-preserving personalization.
@@ -61,269 +61,526 @@ Clone differentiates itself by making your entire digital history searchable and
 | Cross-Platform Desktop Support | O | O | X (wearable) | O |
 | Data Flow Visualization | X | X | X | O |
 
----
+
 # Functional Requirements
 
 ## User Stories
 
-### Epic 1: User Account & Profile Management
-*Stories related to user authentication, profiles, and personal settings.*
+### Epic 1: User Account Management
+*Stories related to user registration, authentication, and session persistence.*
 
-* **Story 1.1: Secure Sign-up and Login**
-  
-  **As a** new user, **I want** to sign up and log in securely, **so that** I can use Clone with my own encrypted data and personalized context.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Successful user registration
-    * **Given** I am on the registration page
-    * **When** I enter a valid email and a strong password
-    * **Then** my account is created, encryption keys are generated locally on my device, and I am logged in to the main interface
+**Requirement:** As a new user, I want to register an account with email and password and then log in, so that I can securely access my personalized AI assistant and have my data saved across sessions.
 
-* **Story 1.2: View Profile and Preferences**
-  
-  **As a** user, **I want** to view my profile and preferences, **so that** I can ensure the AI model settings, screen recording options, and UI align with my needs.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Accessing profile information
-    * **Given** I am logged in
-    * **When** I navigate to the profile settings page
-    * **Then** I can see my account details, current LLM model selection, screen recording status, and UI preferences
+#### Story 1.1: User Registration
 
-* **Story 1.3: Edit Profile and Preferences**
-  
-  **As a** user, **I want** to edit my profile and preferences, **so that** I can adjust the AI model parameters, and UI theme to suit my workflow.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Modifying user preferences
-    * **Given** I am on the profile settings page
-    * **When** I change my AI model settings, or select a different theme, and click save
-    * **Then** my preferences are updated immediately and reflected throughout the application
+**As a** new user,
+**I want** to create an account with my email, username, and password,
+**so that** I can have my own personalized AI assistant with my data saved securely.
 
----
+**Acceptance Criteria:**
+
+* **Scenario 1:** Access sign up form
+  * **Given** App is launched and user is on login screen
+  * **When** I click "Sign up" link below the login form
+  * **Then** Sign up form is displayed with email, username, password, confirm password fields and terms checkbox
+
+* **Scenario 2:** Password mismatch validation (Negative)
+  * **Given** User is on sign up form
+  * **When** I enter different values in password and confirm password fields
+  * **Then** Error message "Passwords do not match" appears below confirm password field
+
+* **Scenario 3:** Duplicate email validation (Negative)
+  * **Given** User is on sign up form with an email already registered in the system
+  * **When** I enter an email that is already registered and submit
+  * **Then** Error message "user with this email already exists." appears
+
+* **Scenario 4:** Successful registration (Positive)
+  * **Given** User is on sign up form
+  * **When** I enter valid email, username (2+ chars), strong password (8+ chars with uppercase, lowercase, number), check terms, and click Create account
+  * **Then** Account is created, user is automatically logged in, and main chat interface is displayed
+
+
+#### Story 1.2: User Login
+
+**As a** registered user,
+**I want** to log in with my email and password,
+**so that** I can access my personalized AI assistant and continue where I left off.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** Invalid credentials (Negative)
+  * **Given** User is on login screen with an existing account
+  * **When** I enter correct email but incorrect password and click Sign in
+  * **Then** Error message "Invalid email or password." appears
+
+* **Scenario 2:** Successful login (Positive)
+  * **Given** User is on login screen with a registered account
+  * **When** I enter correct email and password and click Sign in
+  * **Then** User is logged in successfully and chat interface with sidebar is displayed
+
+
+#### Story 1.3: Session Persistence
+
+**As a** returning user,
+**I want** my login session to persist after closing the app,
+**so that** I don't have to log in every time I open Clone.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Session maintained after app restart
+  * **Given** User is logged in
+  * **When** I close and reopen the application
+  * **Then** User session is maintained (token stored in localStorage) and user remains logged in
+
+
+#### Story 1.4: User Logout
+
+**As a** logged-in user,
+**I want** to securely log out of my account,
+**so that** I can protect my data when using shared devices.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Successful logout
+  * **Given** User is logged in
+  * **When** I click the logout button
+  * **Then** User session is terminated, token is cleared, and login screen is displayed
+
 
 ### Epic 2: Core Chat Experience
-*Stories focused on the primary interaction with the LLM assistant.*
+*Stories focused on the primary interaction with the AI assistant.*
 
-* **Story 2.1: Start a Chat and Get Fast Responses**
-  
-  **As a** user, **I want** to start a chat and see responses quickly, **so that** I can use the LLM like a normal assistant without frustrating delays.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Seamlessly initiate a conversation
-    * **Given** I am on the main chat screen
-    * **When** I type a message in the chat box and press enter
-    * **Then** my message appears in the chat history and the LLM begins processing immediately with a visual indicator
-  * **Scenario:** Receive a timely response
-    * **Given** I have sent a message to the LLM
-    * **When** the LLM has processed my query using on-device inference
-    * **Then** I should see a response appear in the chat within 3 seconds for standard queries
+**Requirement:** As a logged-in user, I want to have conversations with the AI assistant and receive intelligent responses, so that I can get help with my questions and tasks based on my personal context.
 
-* **Story 2.2: Maintain Conversation Context**
-  
-  **As a** user, **I want** the LLM to maintain context throughout the chat session, **so that** I can have a coherent and continuous conversation without needing to repeat previous information.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Context-aware follow-up questions
-    * **Given** I am in an ongoing conversation about a specific topic
-    * **When** I ask a follow-up question without restating the context
-    * **Then** the LLM understands the reference and provides a relevant response based on the conversation history
+#### Story 2.1: Start a New Conversation
 
-* **Story 2.3: Get Personalized Responses Using My Screen History**
-  
-  **As a** user, **I want** the LLM to use my recorded screen history as context through RAG, **so that** I receive personalized answers that reference my actual activities without manual context provision.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Context-aware query about past screen content
-    * **Given** I watched a YouTube video about sneakers two hours ago and the screen recorder captured it
-    * **When** I ask "What were the shoe brands mentioned in the video I watched earlier?"
-    * **Then** the LLM retrieves relevant segments from my encrypted screen history and provides an accurate answer with specific brand names
+**As a** logged-in user,
+**I want** to start a new chat conversation,
+**so that** I can ask the AI assistant questions and get help with my tasks.
 
----
+**Acceptance Criteria:**
 
-### Epic 3: Chat History & Management
-*Stories related to managing and navigating past conversations.*
+* **Scenario 1:** Empty state greeting
+  * **Given** User is logged in and on main chat interface with no session selected
+  * **When** I view the main chat area
+  * **Then** Empty state shows greeting "Hello, {username}" centered on screen with input field at bottom
 
-* **Story 3.1: View Paginated Chat List**
-  
-  **As a** returning user, **I want** a paginated chat list with last-message preview, **so that** I can find the right conversation thread quickly without scrolling endlessly.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Browsing past conversations
-    * **Given** I have multiple chat sessions from previous days
-    * **When** I open the chat history sidebar
-    * **Then** I see a paginated list showing each chat's title, timestamp, and preview of the last message, with 20 chats per page
-
-* **Story 3.2: Rename Chats with Auto-Suggestions**
-  
-  **As a** chat owner, **I want** inline rename functionality with auto-suggested titles, **so that** I don't have to manually type descriptive names for my conversations.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Renaming a conversation efficiently
-    * **Given** I have a chat session that needs a better title
-    * **When** I click on the chat title to rename it
-    * **Then** the system suggests 3 contextually relevant titles based on the conversation content, and I can either select one or type my own
-
-* **Story 3.3: Delete Chats with Confirmation and Undo**
-  
-  **As a** cautious user, **I want** delete confirmation with a brief undo period, **so that** I can recover from accidental deletions.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Safely deleting a conversation
-    * **Given** I want to delete a chat from my history
-    * **When** I click delete and confirm the action
-    * **Then** the chat is removed from the list, a notification appears with an "Undo" button for 10 seconds, and if I don't undo, the chat is permanently deleted along with its encrypted data
-
----
-
-### Epic 4: Screen Recording & Memory Management
-*Stories focused on capturing, storing, and managing screen context.*
-
-* **Story 4.1: Enable Screen Recording with Clear Consent**
-  
-  **As a** privacy-conscious user, **I want** a clear consent UI and persistent notification when recording is active, **so that** I know exactly what's being captured and can stop anytime.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** First-time screen recording setup
-    * **Given** I am setting up Clone for the first time
-    * **When** I reach the screen recording setup step
-    * **Then** I see a clear explanation of what will be recorded, how it's encrypted, where it's stored, and a prominent toggle to enable/disable the feature
-  * **Scenario:** Active recording indicator
-    * **Given** screen recording is enabled
-    * **When** I am using my computer
-    * **Then** I see a persistent but unobtrusive indicator showing that recording is active, with quick access to pause or stop
-
-* **Story 4.2: View and Manage Recorded Memories**
-  
-  **As a** user, **I want** to browse, search, and selectively delete my recorded screen memories, **so that** I maintain control over what context is stored and used by the AI.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Accessing memory management
-    * **Given** I have been using Clone with screen recording for several days
-    * **When** I navigate to the Memory Management interface
-    * **Then** I can see a timeline view of my recorded screens (represented as thumbnails or text summaries), filter by date or application, search by content, and delete individual memories or bulk selections
-
----
-
-### Epic 5: Privacy & Security
-*Stories focused on data encryption, consent, and transparency.*
-
-* **Story 5.1: On-Device Encryption Before Cloud Sync**
-  
-  **As a** user, **I want** my captured screen content to be embedded on-device and encrypted homomorphically before cloud sync, **so that** the server never sees my plaintext data.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Secure data processing workflow
-    * **Given** screen recording has captured new content
-    * **When** the content is processed for storage
-    * **Then** it is embedded into vectors locally on my device, encrypted using homomorphic encryption, and only the encrypted vectors are synced to cloud storage
-  * **Scenario:** Verification of encryption
-    * **Given** I want to verify my data is protected
-    * **When** I access the Data Flow Visualization
-    * **Then** I can see a real-time diagram showing data remaining in plaintext only on my device, with clear indicators that all cloud-bound data is encrypted
+* **Scenario 2:** Create new chat from sidebar
+  * **Given** User is logged in and sidebar shows existing sessions
+  * **When** I click "New Chat" button in sidebar
+  * **Then** currentSessionId is set to null, main area shows greeting "Hello, {username}", and previous sessions remain in sidebar
 
 
-* **Story 5.2: Transparent Processing Visibility During Query**
+#### Story 2.2: Send Messages and Receive Responses
 
-  **As a** user, **I want** to see what happens behind the scenes when Clone generates a response, **so that** I can understand the processing steps and trust that my data is being handled securely.
+**As a** user in a chat session,
+**I want** to send messages and receive streaming AI responses,
+**so that** I can have a natural, real-time conversation with the assistant.
 
-  **User Acceptance Criteria:**
+**Acceptance Criteria:**
 
-  * **Scenario:** Understanding processing during response generation
-    * **Given** I have submitted a query to Clone
-    * **When** the system is generating a response
-    * **Then** I see real-time status indicators showing:
-      - "🔍 Searching your memories..." (Retrieval phase with encrypted search)
-      - "🔐 Processing securely..." (Embedding generation)
-      - "✨ Generating response..." (RAG with retrieved context)
-    * **And** I can see the approximate time spent on each phase
-    * **And** I can optionally expand to see technical details (e.g., "Retrieved 5 relevant memories", "Processing encrypted data")
+* **Scenario 1:** Send first message and auto-create session
+  * **Given** User is on empty chat state (no session selected) and model is ready
+  * **When** I type "Hello" and press Enter
+  * **Then** New session is auto-created with title "New Conversation", user message appears on right side in rounded bubble, and AI response streams in on left side
 
-  * **Scenario:** Learning about the security process
-    * **Given** I want to understand how my data stays private
-    * **When** I visit the landing page's "How It Works" section
-    * **Then** I see a detailed visual diagram showing:
-      - Screen capture (on device)
-      - Local embedding generation
-      - Homomorphic encryption
-      - Encrypted cloud sync
-      - Secure retrieval process
-    * **And** the diagram uses color coding to distinguish encrypted vs. plaintext data
-    * **And** I can understand the full security architecture before using the service
+* **Scenario 2:** Empty message prevention (Negative)
+  * **Given** User is in chat session
+  * **When** I leave input empty or type only spaces and observe Send button
+  * **Then** Send button is disabled (grayed out with cursor-not-allowed class) and pressing Enter does nothing
 
----
+* **Scenario 3:** Streaming response for complex queries
+  * **Given** User is in chat session and model is ready
+  * **When** I send a complex question that requires a long response
+  * **Then** AI response appears token-by-token with streaming effect
 
-### Epic 6: Advanced Personalization Features with Recorded Contents
-*Stories that provide enhanced ways of interacting with the user's recorded context.*
+* **Scenario 4:** Special characters and Unicode support
+  * **Given** User is in chat session
+  * **When** I send message with special characters, Unicode, and emoji (e.g., "!@#$%^&*(){}[]<>汉字🎉")
+  * **Then** All characters display correctly in user bubble and AI responds appropriately with no encoding issues
 
-* **Story 6.1: Natural Language Search of Past Screen Content**
-  
-  **As a** user, **I want** to retrieve information about my past actions or previously viewed screens using natural language queries, **so that** I can instantly access information without remembering where or when I saw it.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Searching for past content
-    * **Given** I watched a tutorial video about Python yesterday
-    * **When** I ask "What was the library recommended in the Python video I watched yesterday?"
-    * **Then** the system searches my encrypted screen recordings using semantic similarity, retrieves the relevant segment, and provides an accurate answer with the library name
-  * **Scenario:** Cross-application search
-    * **Given** I read an article in my browser and received a related message in Slack
-    * **When** I ask "What did the article about AI say, and how did my colleague respond?"
-    * **Then** the system retrieves context from both applications and synthesizes a coherent answer
+* **Scenario 5:** AI provides appropriate responses
+  * **Given** User is in chat session
+  * **When** I send any message
+  * **Then** The AI responds with an appropriate answer based on the user's query
 
-* **Story 6.2: Contextual Suggested Replies**
-  
-  **As a** user, **I want** the system to automatically suggest replies to recent messages shown on my screen without me providing explicit context, **so that** I can respond quickly and appropriately.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Smart reply generation
-    * **Given** I received a message from James asking "Are you free for lunch tomorrow?"
-    * **When** the screen recorder captures this message and I open Clone
-    * **Then** the system proactively suggests contextually appropriate responses like "Yes, what time works for you?" or "Sorry, I have a meeting then" without me copying the message
 
-* **Story 6.3: Timeline View of Digital Activities**
-  
-  **As a** user, **I want** to view a visual timeline of my recorded activities, **so that** I can browse my digital history and rediscover content I've interacted with.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Browsing activity history
-    * **Given** I want to recall what I worked on last Tuesday
-    * **When** I navigate to the Timeline view and select last Tuesday
-    * **Then** I see a chronological visualization of my screen activities (websites visited, documents edited, videos watched) with thumbnails or text summaries, encrypted locally and decrypted only for display
+#### Story 2.3: Stop Response Generation
 
----
+**As a** user waiting for an AI response,
+**I want** to stop the response generation at any time,
+**so that** I can interrupt long responses or ask a different question.
 
-### Epic 7: Service Discovery and Client Access
+**Acceptance Criteria:**
 
-*Stories related to the public landing page (https://clone.is/) for information and client distribution.*
+* **Scenario 1:** Stop button appears during streaming
+  * **Given** AI is streaming response
+  * **When** I observe the Send button area
+  * **Then** Send button changes to Stop button (square icon) and input placeholder shows 'AI is thinking...'
 
-* **Story 7.1: Discover Service Information**
-  
-  **As a** potential user visiting `https://clone.is/`, **I want** to quickly understand the service's purpose, key features (like screen recording and RAG), and its strong privacy commitments, **so that** I can make an informed decision about whether to download and use 'Clone'.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Understanding the value proposition
-    * **Given** I land on `https://clone.is/`
-    * **When** I view the main "hero" section
-    * **Then** I can clearly understand the service's main value proposition (e.g., personalized AI based on screen history)
-  * **Scenario:** Exploring features and privacy
-    * **Given** I am on the landing page
-    * **When** I scroll down through the page
-    * **Then** I can find distinct sections explaining core features, the technology (RAG, on-device LLM), and the privacy model (homomorphic encryption)
+* **Scenario 2:** Stop response mid-stream
+  * **Given** AI is streaming response
+  * **When** I click Stop button (square icon)
+  * **Then** Response generation stops and partial response is preserved in chat
 
-* **Story 7.2: Download the Client**
-  
-  **As a** new user, **I want** to find a clear and prominent call-to-action (CTA) on `https://clone.is/` to download the client, **so that** I can install 'Clone' on my desktop.
-  
-  **User Acceptance Criteria:**
-  * **Scenario:** Locating the download
-    * **Given** I am on the landing page
-    * **When** I look for a way to get the application
-    * **Then** I can easily find a "Download" or "Get Started" button
-  * **Scenario:** Receiving the correct installer
-    * **Given** I click the download button
-    * **When** I am prompted to download
-    * **Then** the website provides the correct installer file (e.g., `.dmg`, `.exe`) for my operating system, either via auto-detection or manual selection
+* **Scenario 3:** Stop before first token
+  * **Given** AI is processing before first token appears
+  * **When** I click Stop button before any tokens received
+  * **Then** Empty AI message is removed from chat and status indicator shows stopping state
 
----
+
+#### Story 2.4: Auto-Generated Chat Titles
+
+**As a** user who starts new conversations,
+**I want** the chat title to be automatically generated based on the conversation,
+**so that** I can easily identify my chats without manually naming them.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Title auto-generation after first exchange
+  * **Given** New session with title "New Conversation" and no previous messages
+  * **When** I send first message and wait for AI response to complete
+  * **Then** After response completes, session title auto-updates from "New Conversation" to a generated title (max 5 words)
+
+
+#### Story 2.5: Multiline Message Input
+
+**As a** user composing a message,
+**I want** to write multiline messages using Shift+Enter,
+**so that** I can format longer or more complex questions.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** Shift+Enter creates new line
+  * **Given** User is in chat session
+  * **When** I type text, press Shift+Enter, then type more text
+  * **Then** Shift+Enter creates new line in textarea, message is NOT sent, and textarea height auto-expands
+
+* **Scenario 2:** Textarea auto-resizes for long messages
+  * **Given** User is in chat session
+  * **When** I type a long message and observe textarea behavior
+  * **Then** Textarea auto-resizes up to max-h-35 (max height limit), then becomes scrollable, and message sends successfully
+
+
+#### Story 2.6: Markdown Rendering in Responses
+
+**As a** user receiving AI responses,
+**I want** responses to render with proper Markdown formatting (code blocks, lists, headers),
+**so that** I can read technical content and code more easily.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Code block rendering with syntax highlighting
+  * **Given** User is in chat session
+  * **When** I send a message requesting code and wait for AI response
+  * **Then** AI response renders with Markdown formatting—code blocks have syntax highlighting and proper formatting is preserved
+
+
+#### Story 2.7: Video Search Toggle
+
+**As a** user who sometimes wants faster responses,
+**I want** to enable or disable video search,
+**so that** I can choose between faster responses or more context-aware assistance.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Toggle video search on
+  * **Given** User is in chat session and Video search button is visible
+  * **When** I click "Video search" toggle button
+  * **Then** Button becomes highlighted (enabled state)
+
+
+### Epic 3: Chat Memory & Context Recall
+*Stories related to the AI remembering information across conversations.*
+
+**Requirement:** As a user who wants personalized assistance, I want the AI to remember what I've told it in past conversations and use that information to provide more relevant responses, so that I don't have to repeat myself and the AI understands my preferences over time.
+
+#### Story 3.1: Within-Session Context
+
+**As a** user in a chat session,
+**I want** the AI to remember what I said earlier in the conversation,
+**so that** I can have a coherent dialogue without repeating myself.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** Store personal information
+  * **Given** User is in a new chat session with no prior messages
+  * **When** I send a message with personal information (e.g., "My name is Alex and I study computer science at SNU")
+  * **Then** AI acknowledges the information, message appears in chat, and status shows phases: searching → processing → generating
+
+* **Scenario 2:** Recall name within session
+  * **Given** Same session with at least one message exchange completed where user shared their name
+  * **When** I ask "What is my name?"
+  * **Then** AI recalls "Alex" from conversation history (local context)
+
+* **Scenario 3:** Recall other details within session
+  * **Given** Same session where user previously shared university information
+  * **When** I ask "What university do I attend?"
+  * **Then** AI recalls "SNU" from local conversation context (passed via messages array to LLM)
+
+
+#### Story 3.2: Cross-Session Memory Retrieval
+
+**As a** user with multiple past conversations,
+**I want** the AI to recall information from my previous sessions,
+**so that** it understands my preferences and context over time.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** Memory stored when starting new session
+  * **Given** User has completed conversation with personal information in a previous session
+  * **When** I click "New Chat" button to create new session
+  * **Then** New empty session is created, previous session remains in sidebar, and memory service has stored bundled messages in background
+
+* **Scenario 2:** Cross-session recall via vector search
+  * **Given** User is in NEW session (different from previous session), and previous session memory is stored
+  * **When** I send question about information from previous session (e.g., "What is my name?")
+  * **Then** AI retrieves context via vector search and responds with previously stored information (e.g., "Alex")
+
+
+#### Story 3.3: Memory Correction
+
+**As a** user who may provide updated information,
+**I want** the AI to acknowledge corrections to previously shared information,
+**so that** my context stays accurate.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** Correct information within session
+  * **Given** User previously told AI their name was Alex in current session
+  * **When** I say "Actually, my name is Sam, not Alex"
+  * **Then** AI acknowledges correction and updates understanding for current conversation context
+
+* **Scenario 2:** Verify corrected information persists
+  * **Given** Different session after correction
+  * **When** I ask "What is my name?"
+  * **Then** AI responds with the corrected name "Sam"
+
+
+#### Story 3.4: Memory Search Feedback
+
+**As a** user asking contextual questions,
+**I want** to see status indicators when the AI searches my memories,
+**so that** I understand what the AI is doing behind the scenes.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Status indicator during memory search
+  * **Given** User is in chat session
+  * **When** I send a message related to the chat memory feature
+  * **Then** The AI responds with an appropriate answer based on the user's query, with status indicators showing the search process
+
+
+### Epic 4: Screen Recording & Visual Memory
+*Stories related to capturing and recalling screen activity for context-aware assistance.*
+
+**Requirement:** As a user who wants personalized assistance, I want the app to record my screen activities and retrieve relevant context when I ask questions, so that the AI can provide contextually-aware responses based on what I was doing.
+
+#### Story 4.1: Start and Stop Screen Recording
+
+**As a** user who wants personalized assistance,
+**I want** to record my screen activities with a simple Start/Stop button,
+**so that** the AI can understand what I'm working on.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** Start recording
+  * **Given** User is logged in and not currently recording (Start button visible)
+  * **When** I click "Start" button in header (primary button with Circle icon)
+  * **Then** Button changes to red "Stop" button and recording begins
+
+* **Scenario 2:** Recording indicator visible
+  * **Given** Recording is active (Stop button visible)
+  * **When** I observe the header button state
+  * **Then** Red "Stop" button is displayed with Circle icon
+
+* **Scenario 3:** Screen capture during recording
+  * **Given** Recording is active
+  * **When** I perform various screen activities (open apps, browse, type)
+  * **Then** All screen activities are captured at 30fps, 5Mbps bitrate, VP9/VP8 codec, and video chunks are created
+
+* **Scenario 4:** Stop recording
+  * **Given** Recording is active with some chunks recorded
+  * **When** I click "Stop" button (red destructive button)
+  * **Then** Recording stops, final chunk is enqueued, button changes to "Processing..." (disabled), and chunks are processed sequentially
+
+* **Scenario 5:** Processing completion
+  * **Given** Recording stopped and chunks are being processed ("Embedding..." button shown)
+  * **When** I wait for embedding to complete
+  * **Then** Processing... button shows during processing, and once complete, button returns to "Start" state
+
+
+#### Story 4.2: No Recording History Handling
+
+**As a** user without recorded screen history,
+**I want** the AI to acknowledge when it doesn't have visual context,
+**so that** I understand the limitations of the response.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Query with no recording history (Negative)
+  * **Given** No recording history with video search ON
+  * **When** I ask for information that AI cannot know without screen recording history (e.g., "What were the main concerns of Jack in the email he sent to me?")
+  * **Then** AI acknowledges that it doesn't have information about the user's question
+
+
+#### Story 4.3: Visual Memory Retrieval
+
+**As a** user who has recorded screen activities,
+**I want** to retrieve relevant screen recordings when asking questions,
+**so that** the AI can provide context-aware responses based on what I was doing.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Video candidates displayed for contextual query
+  * **Given** Video search toggle is enabled and previous recordings exist
+  * **When** I send contextual question like "What was I looking at earlier?"
+  * **Then** CLIP text embedding is generated for query, vector search returns top videos (max 18), and video candidate grid is displayed
+
+
+#### Story 4.4: Video Selection for Context
+
+**As a** user with multiple screen recordings,
+**I want** to select which recordings to use for my query (up to 3),
+**so that** I can control which visual context the AI uses.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** View video candidate grid
+  * **Given** Video candidates are displayed in grid after search
+  * **When** I view the video candidate grid
+  * **Then** Grid shows 6 videos per page (3 columns × 2 rows), max 3 pages (18 total), each video auto-plays muted as thumbnail, and pagination is shown if >6 videos
+
+* **Scenario 2:** Select a video
+  * **Given** Video grid is displayed with candidates
+  * **When** I click on a video thumbnail to select it
+  * **Then** Video gets emerald green border and shadow
+
+* **Scenario 3:** Maximum selection limit (Negative)
+  * **Given** 3 videos are already selected
+  * **When** I try to select a 4th video
+  * **Then** Selection is ignored—cannot select more than 3 videos, existing selections preserved
+
+* **Scenario 4:** Deselect a video
+  * **Given** A video is selected in grid
+  * **When** I click the selected video again
+  * **Then** Video is deselected, green border is removed, Circle icon is restored, and selection count is decremented
+
+
+#### Story 4.5: Video Preview
+
+**As a** user selecting screen recordings,
+**I want** to preview videos before selecting them,
+**so that** I can verify which recording contains the relevant content.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** Open video preview modal
+  * **Given** Video grid is displayed
+  * **When** I click the expand icon (Maximize2) on any video thumbnail
+  * **Then** Video player modal opens with full video preview, video auto-plays with controls, and "Video preview" title is shown
+
+* **Scenario 2:** Close video preview modal
+  * **Given** Video preview modal is open
+  * **When** I press Escape key or click X button
+  * **Then** Modal closes smoothly with exit animation and returns to video grid selection
+
+
+#### Story 4.6: Generate Response from Selected Videos
+
+**As a** user who has selected relevant screen recordings,
+**I want** to generate an AI response using the selected videos as context,
+**so that** I receive contextually-aware answers.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** Generate with selected videos
+  * **Given** 1-3 videos are selected and Generate button is visible
+  * **When** I click "Generate" button
+  * **Then** Selected videos are sent to LLM and AI provides contextual response
+
+* **Scenario 2:** Generate button disabled without selection (Negative)
+  * **Given** Video grid is displayed but no videos are selected
+  * **When** I observe Generate button state
+  * **Then** Generate button is disabled until at least 1 video is selected
+
+* **Scenario 3:** Pagination for many results
+  * **Given** Many recordings stored (>6) and video search returns more than 6 results
+  * **When** I view pagination controls at bottom of grid
+  * **Then** Shows "Page 1 of N" with Previous/Next buttons, Previous is disabled on page 1, and Next navigates to page 2
+
+
+### Epic 5: Chat Session Management
+*Stories related to organizing and managing conversations.*
+
+**Requirement:** As an active user, I want to create, view, rename, and delete my chat sessions, so that I can organize my conversations with the AI assistant.
+
+#### Story 5.1: View Chat History
+
+**As a** returning user,
+**I want** to see a list of my previous chat sessions in the sidebar,
+**so that** I can find and continue past conversations.
+
+**Acceptance Criteria:**
+
+* **Scenario:** View session list in sidebar
+  * **Given** User is logged in with multiple chat sessions
+  * **When** I view sidebar with session list
+  * **Then** All sessions are displayed in sidebar with titles, sorted by most recent activity
+
+
+#### Story 5.2: Switch Between Sessions
+
+**As a** user with multiple conversations,
+**I want** to switch between different chat sessions,
+**so that** I can work on multiple topics without losing context.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Switch to different session
+  * **Given** Multiple sessions exist in sidebar
+  * **When** I click on a different session in sidebar
+  * **Then** Selected session loads, displays its full conversation history, and session is highlighted
+
+
+#### Story 5.3: Delete Chat Sessions
+
+**As a** user who wants to clean up,
+**I want** to delete chat sessions I no longer need,
+**so that** I can keep my chat history organized.
+
+**Acceptance Criteria:**
+
+* **Scenario 1:** Open delete confirmation dialog
+  * **Given** User is viewing a chat session
+  * **When** I click three-dot menu (⋯) on session, then click "Delete"
+  * **Then** Confirmation dialog appears with title "Delete Chat?" and message about permanent deletion
+
+* **Scenario 2:** Cancel deletion
+  * **Given** Delete confirmation dialog is shown
+  * **When** I click "Cancel" button
+  * **Then** Dialog closes, session is NOT deleted, and remains in sidebar
+
+* **Scenario 3:** Confirm deletion
+  * **Given** Delete confirmation dialog is shown
+  * **When** I click "Delete" button (red)
+  * **Then** Session is deleted, removed from sidebar, and view switches to empty state
+
+
+#### Story 5.4: Session Sync Across Devices
+
+**As a** user with multiple devices,
+**I want** my chat sessions to sync across devices,
+**so that** I can continue conversations from any device.
+
+**Acceptance Criteria:**
+
+* **Scenario:** Sessions sync on login
+  * **Given** User has sessions created on another device
+  * **When** I login on current device with same account
+  * **Then** Sessions are synced from server and visible, data persists across devices
+
+
 # Non-functional Requirements
 
 * **Personalization Quality:** The RAG-enhanced LLM must successfully retrieve relevant context from screen recordings with at least 80% accuracy for queries about recent activities (within the past week). Responses must demonstrably incorporate user-specific context that generic LLMs cannot provide.
@@ -338,11 +595,11 @@ Clone differentiates itself by making your entire digital history searchable and
 
 * **Reliability:** The application must maintain 99% uptime for local operations. Screen recording must handle application crashes gracefully.
 
-* **Transparency:** All cryptographic operations, data capture events, and RAG processes must be visualizable through the Data Flow Visualization interface, enabling users to verify that personalization doesn't compromise privacy.
+* **Transparency:** All cryptographic operations, data capture events, and RAG processes must be visualizable through status indicators, enabling users to verify that personalization doesn't compromise privacy.
 
 * **Cross-Platform Compatibility:** Electron-based application must run smoothly on Windows, macOS, and Linux desktop environments with consistent functionality across all platforms.
 
----
+
 # User Interface Requirements
 
 [Figma](https://www.figma.com/make/UeSqCcHQV2wrSOyU1SA2LU/Desktop-App-Auth-Flow?node-id=0-1&t=N8JFKqT925rcPs5s-1)
@@ -381,39 +638,43 @@ Clone differentiates itself by making your entire digital history searchable and
 - Network error: Display "Connection failed. Please try again"
 - Empty fields: Display "Please fill in all fields"
 
-**Figma Reference:**
+**UI Reference:**
 
-<img width="560" height="240" alt="Image" src="https://github.com/user-attachments/assets/699b494f-c58b-4cb5-9814-5a87151ce5c1" />
+<img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 40 33" src="https://github.com/user-attachments/assets/2ce7dcee-021c-454b-a735-8e6f1662c1d1" />
 
----
 
-### 2. Sign Up Success Screen
-**Purpose:** Confirmation screen shown immediately after successful account creation.
+
+### 2. Sign Up Screen
+**Purpose:** Account creation screen for new users.
 
 **Layout & Components:**
-- **Success Icon:** Green checkmark with sparkle animation
-- **Header:** "Welcome aboard!"
-- **Subtitle:** "Your account has been successfully created"
-- **Welcome Message:** "Hi there! We're excited to have you join our community."
-- **User Email Display:** Shows the registered email address (e.g., "2668992@snu.ac.kr")
-- **What's Next Section:**
-  - "Complete your profile setup"
-  - "Explore our features and tools"
-  - "Connect with your team"
-- **Continue Button:** "Continue to app →" full-width primary button
+- **App Icon:** Clone logo displayed at the top center
+- **Header:** "Create an account"
+- **Email Address Field:**
+  - Label: "Email address"
+  - Input field with envelope icon
+- **Username Field:**
+  - Label: "Username"
+  - Input field (minimum 2 characters)
+- **Password Field:**
+  - Label: "Password"
+  - Input field with lock icon (8+ chars with uppercase, lowercase, number)
+- **Confirm Password Field:**
+  - Label: "Confirm password"
+  - Input field with lock icon
+- **Terms Checkbox:** Agreement to terms and conditions
+- **Create Account Button:** Full-width primary button
+- **Sign In Link:** "Already have an account? Sign in"
 
-**User Interactions:**
-- Click "Continue to app" → Navigate to Main Chat Interface
-- Automatic key generation happens in background during this screen
+**Error Handling:**
+- Passwords do not match: Display "Passwords do not match"
+- Email already exists: Display "user with this email already exists."
+- Weak password: Display password requirements
 
-**Success Flow:**
-- User completes sign up → Encryption keys generated locally → Success screen shown → User clicks continue → Main Chat Interface
+**UI Reference:**
 
-**Figma Reference:**
+<img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 40 43" src="https://github.com/user-attachments/assets/c4882585-ce1b-4dee-957a-bc9bdec3065a" />
 
-<img width="560" height="240" alt="Image" src="https://github.com/user-attachments/assets/b1867dc4-b2fd-426b-88cb-6bb38052a1b7" />
-
----
 
 ### 3. Main Chat Interface
 **Purpose:** Primary workspace for AI conversations with context-aware assistance.
@@ -425,55 +686,106 @@ Clone differentiates itself by making your entire digital history searchable and
 - **Chat List:**
   - Each chat item displays:
     - Chat icon/avatar
-    - Chat title (e.g., "Project Planning Assistant", "Code Review Helper")
-    - Preview of last message
+    - Chat title (auto-generated, max 5 words)
     - Timestamp (e.g., "Just now", "1h ago")
-  - Three-dot menu (⋯) for additional options on hover
-- **App Version:** "AI Chat Assistant v1.0" displayed at bottom
+  - Three-dot menu (⋯) for delete option on hover
+  - Sessions sorted by most recent activity
+
+**Header Area:**
+- **Recording Controls:**
+  - "Start" button (primary, Circle icon) when not recording
+  - "Stop" button (red, destructive) when recording
+  - "Processing..." button (disabled) during embedding
+- **Video Search Toggle:** Enable/disable video context search
+- **User profile icon** (right side)
 
 **Center Panel (Conversation Area):**
-- **Chat Header:**
-  - AI icon/avatar
-  - Message count indicator (e.g., "1 messages")
-  - User profile icon (right side)
+- **Empty State:**
+  - Greeting "Hello, {username}" centered on screen
+  - Input field at bottom
 - **Message Display:**
-  - AI messages with avatar and timestamp
-  - User messages (not shown in current screenshot but will be right-aligned)
-  - Timestamp format: "오후 08:31"
-- **Empty State:** Large conversation area ready for messages
+  - User messages: Right-aligned in rounded bubbles
+  - AI messages: Left-aligned with avatar
+  - Streaming indicator during response generation
+  - Status phases: searching → processing → generating
+- **Markdown Rendering:**
+  - Code blocks with syntax highlighting
+  - Lists, headers, and formatting preserved
 
 **Bottom Input Area:**
 - **Message Input Field:**
   - Placeholder: "Type your message..."
-  - Multi-line text input support
-  - Send button (paper plane icon) on the right
+  - Multi-line support (Shift+Enter for new line)
+  - Auto-resize up to max height, then scrollable
+- **Send/Stop Button:**
+  - Send button (paper plane icon) when idle
+  - Stop button (square icon) during AI response
+  - Disabled state when input is empty
 - **Helper Text:** "Press Enter to send, Shift + Enter for new line"
 
+**Video Selection Interface (when video search returns results):**
+- **Video Grid:**
+  - 6 videos per page (3 columns × 2 rows)
+  - Max 3 pages (18 total videos)
+  - Auto-playing muted thumbnails
+- **Selection UI:**
+  - Emerald green border on selected videos
+  - Max 3 videos selectable
+  - Selection counter
+- **Preview Modal:**
+  - Expand icon (Maximize2) to open preview
+  - Full video player with controls
+  - Close with Escape or X button
+- **Pagination:**
+  - "Page 1 of N" display
+  - Previous/Next buttons
+- **Generate Button:**
+  - Enabled when 1-3 videos selected
+  - Disabled when no videos selected
+
 **User Interactions:**
-- Click "＋ New Chat" → Start a new conversation
+- Click "＋ New Chat" → Start a new conversation (currentSessionId = null)
 - Click on chat in sidebar → Switch to that conversation
 - Type message and press Enter → Send message to AI
-- Click three-dot menu → Rename, delete, or manage chat
-- Click user profile icon → Open Settings
-
-**Features to be Implemented:**
-- Visual indicator when AI is retrieving context from screen recordings
-- Loading animations during LLM inference
-- Screen recording status indicator in header
-- Quick access to Memory Management and Data Flow Visualization
+- Shift+Enter → Add new line without sending
+- Click Stop button → Interrupt response generation
+- Click three-dot menu → Delete chat
+- Click Video search toggle → Enable/disable video context
+- Click Start/Stop → Control screen recording
+- Click video thumbnail → Select/deselect for context
+- Click expand icon → Preview video in modal
+- Click Generate → Send selected videos to LLM
 
 **Error Handling:**
 - Network error during message send: Display "Failed to send message" with retry option
 - LLM inference failure: Display "Unable to generate response. Please try again."
-- Long response time: Show loading indicator with "Generating response..."
+- Long response time: Show loading indicator with status phases
 
-**Figma Reference:**
+**UI Reference:**
 
-<img width="560" height="240" alt="Image" src="https://github.com/user-attachments/assets/39ea5471-6bb4-4902-8cc5-6dd9baefd19d" />
+<img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 41 04" src="https://github.com/user-attachments/assets/1d8c29bb-d1fd-4316-aa06-e1d6178cd91a" />
 
----
 
-### 4. Settings Screen
+
+### 4. Delete Confirmation Dialog
+**Purpose:** Confirmation before permanently deleting a chat session.
+
+**Layout & Components:**
+- **Title:** "Delete Chat?"
+- **Message:** Warning about permanent deletion
+- **Cancel Button:** Secondary style
+- **Delete Button:** Red/destructive style
+
+**User Interactions:**
+- Click "Cancel" → Close dialog, session preserved
+- Click "Delete" → Delete session, return to empty state
+
+**UI Reference:**
+
+<img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 41 34" src="https://github.com/user-attachments/assets/c8e1dc7e-9609-453d-8c46-bc3f06c8309e" />
+
+
+### 5. Settings Screen
 **Purpose:** User profile and application configuration.
 
 **Layout & Components:**
@@ -495,10 +807,10 @@ Clone differentiates itself by making your entire digital history searchable and
   - Supported formats: "JPG, PNG or GIF. Max size 2MB"
 - **Full Name Field:**
   - Label: "Full Name"
-  - Input field with current value (e.g., "Alex Johnson")
+  - Input field with current value
 - **Email Address Field:**
   - Label: "Email Address"
-  - Input field with current value (e.g., "alexjohnson@example.com")
+  - Input field with current value
 - **Action Buttons:**
   - "Cancel" button (secondary)
   - "Save Changes" button (primary, black)
@@ -511,102 +823,17 @@ Clone differentiates itself by making your entire digital history searchable and
 - Click "Save Changes" → Update profile information and show success message
 - Click × or outside modal → Close settings
 
-**Additional Settings Sections (To be implemented):**
-- **Appearance:**
-  - Theme selector: Light / Dark / System
-  - Font size adjuster
-  - Display density options
-- **Notifications:**
-  - Enable/disable desktop notifications
-  - Sound preferences
-  - Message preview settings
-- **Privacy:**
-  - Screen recording controls
-  - Data retention policies
-  - Encryption key management
-  - Export/delete account data
-
 **Error Handling:**
 - Invalid email format: Display "Please enter a valid email address"
 - Image too large: Display "Image must be smaller than 2MB"
 - Network error on save: Display "Failed to save changes" with retry option
 - Successful save: Display "Profile updated successfully" toast notification
 
-**Figma Reference:**
+**UI Reference:**
 
-<img width="560" height="240" alt="Image" src="https://github.com/user-attachments/assets/53784960-cd3d-4592-8a18-e47a4b9ea211" />
+<img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 41 46" src="https://github.com/user-attachments/assets/3c81c58d-8cac-410d-8aaf-6344b380fd88" />
 
----
 
-## Screens to be Implemented
-
-### 5. Memory Management Interface
-**Purpose:** Dashboard for viewing, searching, and managing recorded screen context and chat history.
-
-**Planned Components:**
-- **Overview Dashboard:**
-  - Total memories count and storage usage
-  - Breakdown: Chat history vs. Screen recordings
-  - Encryption status indicators
-- **Timeline View:**
-  - Chronological visualization of screen captures
-  - Filter by date range, application, content type
-  - Thumbnail/preview for each memory
-  - Delete and export options
-- **Search Functionality:**
-  - Natural language search bar
-  - Semantic search through encrypted memories
-  - Results with relevance scoring
-- **Settings:**
-  - Retention period configuration
-  - Auto-delete policies
-  - Recording frequency options
-  - Excluded applications list
-
----
-
-### 6. Screen Recorder Setup Wizard
-**Purpose:** Guided onboarding flow for enabling and configuring screen recording feature.
-
-**Planned Steps:**
-1. **Introduction:**
-   - Explanation of personalization benefits
-   - Visual diagram of data flow
-   - Privacy guarantees
-   - "Enable" or "Skip" options
-
-2. **Permissions:**
-   - OS-level screen recording permission request
-   - Platform-specific instructions
-   - Test recording functionality
-
-3. **Configuration:**
-   - Recording frequency selection
-   - Application exclusions
-   - Storage limits
-   - Confirmation of active recording
-
----
-
-### 7. Processing Status Indicators (In-Chat Processing Display)
-**Purpose:** Real-time visibility into query processing steps to build trust and understanding of the system's secure operation.
-
-**Location:** Within the Main Chat Interface, displayed during response generation
-
-**Components:**
-- **Phase Indicators:**
-  - 🔍 "Searching your memories..." (Retrieval phase)
-  - 🔐 "Processing securely..." (Embedding generation with encrypted data)
-  - ✨ "Generating response..." (RAG with retrieved context)
-- **Timing Information:**
-  - Real-time elapsed time for current phase
-  - Optional: breakdown of time spent per phase after completion
-- **Expandable Details (Optional):**
-  - "Retrieved 5 relevant memories"
-  - "Processing encrypted data"
-  - "Secure search completed"
-  - Technical metrics (latency, number of embeddings searched)
----
 
 ## Navigation Flow
 
@@ -615,15 +842,13 @@ Sign In Screen
     ↓ (successful login)
 Main Chat Interface (default landing)
     ↔ (sidebar) Chat History
+    → (new chat) Empty state with greeting
     → (profile icon) Settings
         → Profile / Appearance / Notifications / Privacy tabs
-    → (future) Memory Management
-    → (future) Data Flow Visualization
-    
-Sign Up → Success Screen → Main Chat Interface
+    → (three-dot menu) Delete confirmation dialog
 
-First-time users (future):
-Sign Up → Success → Screen Recorder Setup Wizard → Main Chat Interface
+Sign Up → Main Chat Interface (auto-login on success)
+
+Returning users:
+App Launch → (session persisted) → Main Chat Interface
 ```
-
----
