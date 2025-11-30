@@ -23,6 +23,7 @@
 | 1.18    | 2025-11-16 | YongHyeon02  | Update Frontend testing plan              |
 | 1.19    | 2025-11-30 | YongHyeon02  | Update Frontend design (2.3, 2.4, 2.7)    |
 | 1.20    | 2025-11-30 | leejoey0921  | Update all ERD diagrams                   |
+| 1.20    | 2025-11-30 | leejoey0921  | Update all server API docs                |
 ---
 # System Design
 
@@ -180,7 +181,7 @@ CLIP ViT-B/32 model runs in a dedicated browser worker window using `onnxruntime
 http://ec2-3-35-36-43.ap-northeast-2.compute.amazonaws.com:8000/swagger/
 
 #### Security
-**Bearer**  
+**Bearer**  
 
 |apiKey|*API Key*|
 |---|---|
@@ -199,7 +200,7 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| data | body |  | Yes | [UserLogin](#UserLogin) |
+| data | body |  | Yes | [UserLogin](#UserLogin) |
 
 Responses
 
@@ -235,6 +236,44 @@ Security
 
 ---
 
+#### POST /auth/password-reset-confirm/
+
+Description: Confirm password reset with OTP
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| data | body |  | Yes | [PasswordResetConfirm](#PasswordResetConfirm) |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Password reset successful |
+| 400 | Bad Request - Invalid email or OTP |
+
+---
+
+#### POST /auth/password-reset/
+
+Description: Request a password reset OTP
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| data | body |  | Yes | [PasswordResetRequest](#PasswordResetRequest) |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OTP sent if email exists |
+| 400 | Bad Request |
+
+---
+
 #### POST /auth/refresh/
 
 Description: Takes a refresh type JSON web token and returns an access type JSON web token if the refresh token is valid.
@@ -243,13 +282,13 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| data | body |  | Yes | [TokenRefresh](#TokenRefresh) |
+| data | body |  | Yes | [TokenRefresh](#TokenRefresh) |
 
 Responses
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 |  | [TokenRefresh](#TokenRefresh) |
+| 201 |  | [TokenRefresh](#TokenRefresh) |
 
 ---
 
@@ -261,7 +300,7 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| data | body |  | Yes | [UserSignup](#UserSignup) |
+| data | body |  | Yes | [UserSignup](#UserSignup) |
 
 Responses
 
@@ -282,13 +321,13 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| message_id | path |  | Yes | string |
+| message_id | path |  | Yes | string |
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Message details |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Message details | [ChatMessage](#ChatMessage) |
 | 404 | Message not found |
 | 401 | Unauthorized - Invalid or missing token |
 
@@ -308,7 +347,7 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| message_id | path |  | Yes | string |
+| message_id | path |  | Yes | string |
 
 Responses
 
@@ -334,14 +373,14 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| message_id | path |  | Yes | string |
 | data | body | New message content | Yes | object |
+| message_id | path |  | Yes | string |
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Message updated successfully |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Message updated successfully | [ChatMessage](#ChatMessage) |
 | 400 | Bad Request |
 | 404 | Message not found |
 | 401 | Unauthorized - Invalid or missing token |
@@ -360,9 +399,9 @@ Description: List all chat sessions for the authenticated user. Sessions are ord
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | List of chat sessions |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | List of chat sessions | array of [ChatSession](#ChatSession) |
 | 401 | Unauthorized - Invalid or missing token |
 
 Security
@@ -385,9 +424,9 @@ Parameters
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 201 | Session created successfully |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Session created successfully | [ChatSession](#ChatSession) |
 | 400 | Bad Request |
 | 401 | Unauthorized - Invalid or missing token |
 
@@ -407,13 +446,13 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| session_id | path |  | Yes | string |
+| session_id | path |  | Yes | string |
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Session details |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Session details | [ChatSessionDetail](#ChatSessionDetail) |
 | 404 | Session not found |
 | 401 | Unauthorized - Invalid or missing token |
 
@@ -433,7 +472,7 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| session_id | path |  | Yes | string |
+| session_id | path |  | Yes | string |
 
 Responses
 
@@ -453,21 +492,21 @@ Security
 
 #### GET /chat/sessions/{session_id}/messages/
 
-Description: List all messages in a session. Supports pagination (default 50 per page). Set page_size=0 to disable pagination and fetch all messages.
+Description: List all messages in a session. Supports pagination (default 50 per page). Set page\_size=0 to disable pagination and fetch all messages. Messages are ordered in descending order by client-generated epoch timestamp.
 
 Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| session_id | path |  | Yes | string |
+| session_id | path |  | Yes | string |
 | page | query | Page number | No | integer |
 | page_size | query | Number of messages per page (set to 0 to disable pagination) | No | integer |
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | List of messages |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | List of messages | array of [ChatMessage](#ChatMessage) |
 | 404 | Session not found |
 | 401 | Unauthorized - Invalid or missing token |
 
@@ -481,20 +520,20 @@ Security
 
 #### POST /chat/sessions/{session_id}/messages/create/
 
-Description: Create a new message in a session. Updates session.last_message_timestamp automatically.
+Description: Create a new message in a session. Updates session.last\_message\_timestamp automatically.
 
 Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| session_id | path |  | Yes | string |
-| data | body |  | Yes | [ChatMessageCreate](#ChatMessageCreate) |
+| data | body |  | Yes | [ChatMessageCreate](#ChatMessageCreate) |
+| session_id | path |  | Yes | string |
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 201 | Message created successfully |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Message created successfully | [ChatMessage](#ChatMessage) |
 | 400 | Bad Request |
 | 404 | Session not found |
 | 401 | Unauthorized - Invalid or missing token |
@@ -515,14 +554,14 @@ Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| session_id | path |  | Yes | string |
 | data | body | New session title | Yes | object |
+| session_id | path |  | Yes | string |
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Session updated successfully |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Session updated successfully | [ChatSession](#ChatSession) |
 | 400 | Bad Request |
 | 404 | Session not found |
 | 401 | Unauthorized - Invalid or missing token |
@@ -537,22 +576,42 @@ Security
 
 ### COLLECTIONS
 
-#### POST /collections/insert/
+#### POST /collections/clear/
 
-Description: Insert data into collection in vectordb.
+Description: [DEBUG ONLY] Clear (drop and re-create) chat and/or screen collections for specified user. Collection will be created if it doesn't exist.
 
 Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| data | body | List of JSON objects (chat_data, screen_data) | Yes | object |
+| data | body | Contains user\_id, clear\_chat, clear\_screen, and optional collection\_version | Yes | object |
+
+Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Collections cleared successfully |
+| 400 | Bad Request - Invalid parameters |
+| 500 | Server Error - VectorDB operation failed |
+
+---
+
+#### POST /collections/insert/
+
+Description: Insert data into collection in vectordb. Screen data entries can include optional 'video\_set\_id' field to group video chunks.
+
+Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| data | body | Contains chat\_data, screen\_data, and optional collection\_version | Yes | object |
 
 Responses
 
 | Code | Description |
 | ---- | ----------- |
 | 201 | Data stored successfully |
-| 400 | Bad Request - Both chat_data and screen_data are empty |
+| 400 | Bad Request - Both chat\_data and screen\_data are empty |
 | 401 | Unauthorized - Invalid or missing token |
 | 500 | Server Error - VectorDB operation failed |
 
@@ -566,19 +625,19 @@ Security
 
 #### POST /collections/query/
 
-Description: (Plaintext Mock) Query documents by ID and return selected fields.
+Description: Query documents by ID and return selected fields. Set 'query\_video\_sets' to return screen recordings grouped by video set.
 
 Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| data | body | Query parameters (chat_ids, chat_output_fields, screen_ids, screen_output_fields, query_video_sets) | Yes | object |
+| data | body | Contains document IDs, output fields, query\_video\_sets, and optional collection\_version | Yes | object |
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Retrieved documents |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Retrieved documents. When query\_video\_sets=true, screen\_results is a list of video sets. | object |
 | 400 | Bad Request - No query parameters provided |
 | 401 | Unauthorized - Invalid or missing token |
 | 500 | Server Error - VectorDB operation failed |
@@ -593,20 +652,20 @@ Security
 
 #### POST /collections/search/
 
-Description: (Plaintext Mock) Perform homomorphic search across collections. Returns HE-encrypted similarity scores.
+Description: Perform homomorphic search across collections. Returns HE-encrypted similarity scores.
 
 Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| data | body | List of JSON objects (chat_data, screen_data) | Yes | object |
+| data | body | Contains chat\_data, screen\_data, and optional collection\_version | Yes | object |
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Scores returned |
-| 400 | Bad Request - Both chat_data and screen_data are empty |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Scores returned | object |
+| 400 | Bad Request - Both chat\_data and screen\_data are empty |
 | 401 | Unauthorized - Invalid or missing token |
 | 500 | Server Error - VectorDB operation failed |
 
@@ -626,9 +685,9 @@ Description: Get current user's profile information
 
 Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | User profile retrieved successfully |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | User profile retrieved successfully | [User](#User) |
 | 401 | Unauthorized - Invalid or missing token |
 
 Security
@@ -645,77 +704,108 @@ Security
 
 | Field | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| email | string (email) | Yes |  |
-| password | string | Yes |  |
+| email | string (email) | Yes | |
+| password | string | Yes | |
+
+---
+
+#### PasswordResetConfirm
+
+| Field | Type | Required | Description |
+| ---- | ---- | ---- | ---- |
+| email | string (email) | Yes | |
+| otp | string | Yes | |
+| password | string | Yes | |
+
+---
+
+#### PasswordResetRequest
+
+| Field | Type | Required | Description |
+| ---- | ---- | ---- | ---- |
+| email | string (email) | Yes | |
+
+---
 
 #### TokenRefresh
 
 | Field | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| refresh | string | Yes |  |
-| access | string | No (read-only) |  |
+| refresh | string | Yes | |
+| access | string | No (read-only) | |
+
+---
 
 #### UserSignup
 
 | Field | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| email | string (email) | Yes |  |
-| username | string | Yes |  |
-| password | string | Yes |  |
-| password_confirm | string | Yes |  |
+| email | string (email) | Yes | |
+| username | string | Yes | |
+| password | string | Yes | |
+| password\_confirm | string | Yes | |
+
+---
 
 #### ChatMessage
 
 | Field | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| id | integer (read-only) | No |  |
-| session | integer | Yes |  |
-| role | string ("user", "assistant", "system") | Yes |  |
-| content | string | Yes |  |
-| timestamp | integer | Yes |  |
-| created_at | string (date-time, read-only) | No |  |
+| id | integer | No (read-only) | |
+| session | integer | Yes | |
+| role | string (enum) | Yes | Role |
+| content | string | Yes | |
+| timestamp | integer | Yes | |
+| created\_at | string (date-time) | No (read-only) | |
+
+---
 
 #### ChatSession
 
 | Field | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| id | integer (read-only) | No |  |
-| title | string | Yes |  |
-| created_at | string (date-time, read-only) | No |  |
-| updated_at | string (date-time, read-only) | No |  |
-| last_message_timestamp | integer (nullable, read-only) | No |  |
-| message_count | integer (read-only) | No |  |
+| id | integer | No (read-only) | |
+| title | string | Yes | |
+| created\_at | string (date-time) | No (read-only) | |
+| updated\_at | string (date-time) | No (read-only) | |
+| last\_message\_timestamp | integer | No (read-only) | |
+| message\_count | integer | No (read-only) | |
+
+---
 
 #### ChatSessionDetail
 
 | Field | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| id | integer (read-only) | No |  |
-| title | string | Yes |  |
-| created_at | string (date-time, read-only) | No |  |
-| updated_at | string (date-time, read-only) | No |  |
-| last_message_timestamp | integer (nullable, read-only) | No |  |
-| messages | array of [ChatMessage](#ChatMessage) | No (read-only) |  |
+| id | integer | No (read-only) | |
+| title | string | Yes | |
+| created\_at | string (date-time) | No (read-only) | |
+| updated\_at | string (date-time) | No (read-only) | |
+| last\_message\_timestamp | integer | No (read-only) | |
+| messages | array of [ChatMessage](#ChatMessage) | No (read-only) | |
+
+---
 
 #### ChatMessageCreate
 
 | Field | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| id | integer (read-only) | No |  |
-| role | string ("user", "assistant", "system") | Yes |  |
-| content | string | Yes |  |
-| timestamp | integer | Yes |  |
-| created_at | string (date-time, read-only) | No |  |
+| id | integer | No (read-only) | |
+| role | string (enum) | Yes | Role |
+| content | string | Yes | |
+| timestamp | integer | Yes | |
+| created\_at | string (date-time) | No (read-only) | |
+
+---
 
 #### User
 
 | Field | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| id | integer (read-only) | No |  |
-| email | string (email) | Yes |  |
-| username | string | Yes |  |
-| date_joined | string (date-time, read-only) | No |  |
-
+| id | integer | No (read-only) | |
+| email | string (email) | Yes | |
+| username | string | Yes | |
+| date\_joined | string (date-time) | No (read-only) | |
 
 
 ### 3.4. Security Considerations
