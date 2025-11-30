@@ -166,7 +166,7 @@ CLIP ViT-B/32 model runs in a dedicated browser worker window using `onnxruntime
 ## 3. API Server Design
 
 ### 3.1. Class Diagrams
-<img width="6061" height="3622" alt="Private-GPT Sequence-2025-11-30-131402" src="https://github.com/user-attachments/assets/72ac46f4-7d47-4bbd-b78f-2ee32f645cf8" />
+<img width="1000" alt="Private-GPT Sequence-2025-11-30-131402" src="https://github.com/user-attachments/assets/72ac46f4-7d47-4bbd-b78f-2ee32f645cf8" />
 
 
 * The API Server's operation revolves around the `User` class. As we follow the standard MVT architecture, we have the `User` model and multiple `Views` for signup, login, logout, and retrieving the user profile. We do not have any `Templates` as our application only responds with JSON data.
