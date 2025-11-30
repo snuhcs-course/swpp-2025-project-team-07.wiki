@@ -56,7 +56,7 @@ In addition, there are the following auxillary components:
 <img alt="Untitled diagram _ Mermaid Chart-2025-10-05-114734" src="https://github.com/user-attachments/assets/862a5b29-df9b-478e-afc8-db446cacb42c" style="max-width:100%; height:auto; display:block; margin:0 auto;" />
 
 #### 1.2.3. Chat
-<img width="1000" alt="Untitled diagram _ Mermaid Chart-2025-10-05-112520" src="https://github.com/user-attachments/assets/9790a180-1981-4aaa-81e9-21a56969eb7f" />
+<img width="1000" alt="Private-GPT Sequence-2025-11-30-123702" src="https://github.com/user-attachments/assets/25fa10d9-445d-4a02-9819-504c27c7e4ac" />
 
 ## 2.Frontend Design
 
