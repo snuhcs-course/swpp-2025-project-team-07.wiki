@@ -21,6 +21,7 @@
 | 1.16    | 2025-11-02 | Jun-0913     | Update Frontend design (2.6, 2.7)         |
 | 1.17    | 2025-11-16 | leejoey0921  | Update Backend API docs                   |
 | 1.18    | 2025-11-16 | YongHyeon02  | Update Frontend testing plan              |
+| 1.19    | 2025-11-30 | YongHyeon02  | Update Frontend design (2.3, 2.4, 2.7)    |
 ---
 # System Design
 
@@ -71,24 +72,29 @@ Process boundaries are strict by design:
 
 ### 2.3. UI Composition
 
-| Component                                                            | Path                               | Notes                                                |
-|----------------------------------------------------------------------|------------------------------------|------------------------------------------------------|
-| App                                                                  | `src/App.tsx`                      | Root composition & routing shell                     |
-| AppContainer                                                         | `src/components/AppContainer.tsx`  | Layout + guards                                      |
-| AuthFlow                                                             | `src/components/AuthFlow.tsx`      | Auth orchestration                                   |
-| LoginForm / SignupForm / ForgotPasswordForm                          | `src/components/*.tsx`             | Forms + validation                                   |
-| ChatInterface                                                        | `src/components/ChatInterface.tsx` | Chat page scaffold                                   |
-| ChatHeader / ChatMessages / ChatInput / ChatSidebar / SettingsDialog | `src/components/*.tsx`             | Chat UI parts (header, stream, input, nav, settings) |
+| Component                                                            | Path                               | Notes                                                                |
+|----------------------------------------------------------------------|------------------------------------|----------------------------------------------------------------------|
+| App                                                                  | `src/App.tsx`                      | Root composition & routing shell                                     |
+| AppContainer                                                         | `src/components/AppContainer.tsx`  | Layout + guards                                                      |
+| AuthFlow                                                             | `src/components/AuthFlow.tsx`      | Auth orchestration                                                   |
+| LoginForm / SignupForm / ForgotPasswordForm                          | `src/components/*.tsx`             | Forms + validation                                                   |
+| ChatInterface                                                        | `src/components/ChatInterface.tsx` | The main chat screen. Orchestrates the RAG flow and LLM streaming.   |
+| ChatHeader / ChatMessages / ChatInput / ChatSidebar / SettingsDialog / ChatStatusIndicators | `src/components/*.tsx`             | Chat UI parts (header, stream, input, nav, settings)                 |
+| VideoCandidateGrid / VideoPlayerModal                                | `src/components/*.tsx`             | Displays retrieved video                                             |
+| OnboardingTooltip                                                    | `src/components/OnboardingTooltip.tsx` | Provides guided walkthroughs for new users.                      |
 
 ### 2.4. Services (Renderer)
 
 | Service        | Path                        | Responsibility                                                                  |
 |----------------|-----------------------------|---------------------------------------------------------------------------------|
 | AuthService    | `src/services/auth.ts`      | Login/signup/reset; will migrate to `ApiClient`                                 |
-| ApiClient      | `src/services/api.ts`       | Unified HTTP wrapper (auth header, retry/backoff, streaming)                    |
+| ApiRequest     | `src/services/apiRequest.ts`       | Unified HTTP wrapper (auth header, retry/backoff, streaming)                    |
 | LlmService     | `src/services/llm.ts`       | On-device LLM query abstraction (streaming) via Preload                         |
-| RecorderService| `src/services/recorder.ts`  | Start/stop screen/mic capture; chunk production                                 |
+| CollectionService | `src/services/collection.ts` | Communicates with the VectorDB API to search, retrieve, and manage chat and screen data. |
+| EmbeddingService | `src/services/embedding.ts` | Calls Main process APIs to generate embeddings for text queries or context. |
 | MemoryService  | `src/services/memory.ts`    | Text/video “memory” index/list/remove; decrypt & assemble for playback          |
+| ProcessingStatus | `src/services/processing-status.ts` | Propagates RAG stage events to the UI. |
+| RecorderProvider | `src/recording/provider.tsx` | Manages screen recording, video chunking, and the background embedding queue. |
 
 ### 2.5. State Models (Stores)
 
@@ -149,9 +155,12 @@ CLIP ViT-B/32 model runs in a dedicated browser worker window using `onnxruntime
 
 #### Architecture Notes
 - **Text Embeddings**: Run in Main process via `@xenova/transformers` with onnxruntime-node backend
-- **Video Embeddings**: Run in separate browser worker window for parallel processing with WebGPU support
-- **Frame Sampling**: Uniform temporal sampling with center-crop preprocessing (224×224)
-- **Chunked Processing**: Videos are split into configurable chunks (default 30s) for progressive embedding
+- **Micro-Chunking**: Screen recordings are split into **0.5-second micro-chunks** to capture granular activity.
+- **Frame Extraction**: A single representative frame is extracted from each 0.5s chunk.
+- **Segment-Based Set Strategy (Max Pooling)**:
+    - 6 consecutive micro-chunks are grouped into a **Video Set** (covering a 3-second window).
+    - **Max Pooling Retrieval**: Retrieval is performed at the micro-chunk level. When searching, the system identifies the micro-chunk with the highest similarity score (Max Pooling) and retrieves its corresponding Video Set. This ensures the most relevant moment triggers the retrieval of the surrounding context.
+- **Runtime**: Video embedding runs in a separate browser worker window for parallel processing with WebGPU support.
 
 ## 3. API Server Design
 
