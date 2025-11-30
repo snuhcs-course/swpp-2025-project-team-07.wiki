@@ -28,15 +28,29 @@
   * 🔧 Today:
   * ⚠️ Blockers:
 
-***
 # Iteration 5
-Based on the chat history and the GitHub activity logs provided, here is the complete **Iteration 5** meeting log with the missing weekdays filled in.
 
-I have inferred the activities for the missing dates (Nov 19, 20, 24) based on the PRs that were merged shortly after those dates (e.g., the Unit Test PR and Screen Selection UI PR merged on Nov 21 implies active development on Nov 19-20).
-
-***
-
-# Iteration 5
+## Date: 2025-11-28
+* **Minchan Kim**
+  * ✅ Yesterday: Reviewed HE implementation progress.
+  * 🔧 Today: Finalizing HE integration details and documentation.
+  * ⚠️ Blockers: None.
+* **Junkyoung Lee**
+  * ✅ Yesterday: Implementing the 'Forgot Password' form frontend (PR #94) and connecting it to the new APIs.
+  * 🔧 Today: Revise the Design Doc.
+  * ⚠️ Blockers: None.
+* **Hyeongjun Jang**
+  * ✅ Yesterday: Reviewing the 'Forgot Password' UI and Video Set frontend integration.
+  * 🔧 Today: None.
+  * ⚠️ Blockers: None.
+* **Yonghyeon Cho**
+  * ✅ Yesterday: Addressing review comments on the Video Set frontend PR (#91) and refining `services/collection.ts`.
+  * 🔧 Today: Update the Frontend unit test codes.
+  * ⚠️ Blockers: None.
+* **Changwoo Cheon**
+  * ✅ Yesterday: Supporting the integration of the new authentication flows and reviewing frontend changes.
+  * 🔧 Today: Manage the schedule and finalize the docs.
+  * ⚠️ Blockers: None.
 
 ## Date: 2025-11-27
 * **Minchan Kim**
