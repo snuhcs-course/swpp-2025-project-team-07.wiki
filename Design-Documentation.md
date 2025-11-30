@@ -23,7 +23,8 @@
 | 1.18    | 2025-11-16 | YongHyeon02  | Update Frontend testing plan              |
 | 1.19    | 2025-11-30 | YongHyeon02  | Update Frontend design (2.3, 2.4, 2.7)    |
 | 1.20    | 2025-11-30 | leejoey0921  | Update all ERD diagrams                   |
-| 1.20    | 2025-11-30 | leejoey0921  | Update all server API docs                |
+| 1.20    | 2025-11-30 | leejoey0921  | Update all server API docs and testing    |
+| 1.20    | 2025-11-30 | leejoey0921  | Update Frontend design                    |
 ---
 # System Design
 
@@ -69,84 +70,104 @@ Process boundaries are strict by design:
 * Renderer: pure UI + lightweight business logic; never uses Node APIs directly.
 
 ### 2.2. Class Diagrams and Data Models
-<img alt="Screenshot 2025-10-05 at 10 29 31 PM" src="https://github.com/user-attachments/assets/064ced60-987e-464e-bb5e-ee133f7b46e6" style="max-width:100%; height:auto; display:block; margin:0 auto;" />
+#### 2.2.1 User & Auth
+<img width="1000" alt="Private-GPT Sequence-2025-11-30-132623" src="https://github.com/user-attachments/assets/b088e266-3613-4129-864f-949a54cda039" />
+
+#### 2.2.2 Chat
+<img width="1200" alt="Private-GPT Sequence-2025-11-30-132756" src="https://github.com/user-attachments/assets/c7ad52a2-887f-4613-b268-36ac329d73e7" />
 
 
 ### 2.3. UI Composition
 
 | Component                                                            | Path                               | Notes                                                                |
 |----------------------------------------------------------------------|------------------------------------|----------------------------------------------------------------------|
-| App                                                                  | `src/App.tsx`                      | Root composition & routing shell                                     |
-| AppContainer                                                         | `src/components/AppContainer.tsx`  | Layout + guards                                                      |
-| AuthFlow                                                             | `src/components/AuthFlow.tsx`      | Auth orchestration                                                   |
-| LoginForm / SignupForm / ForgotPasswordForm                          | `src/components/*.tsx`             | Forms + validation                                                   |
-| ChatInterface                                                        | `src/components/ChatInterface.tsx` | The main chat screen. Orchestrates the RAG flow and LLM streaming.   |
-| ChatHeader / ChatMessages / ChatInput / ChatSidebar / SettingsDialog / ChatStatusIndicators | `src/components/*.tsx`             | Chat UI parts (header, stream, input, nav, settings)                 |
-| VideoCandidateGrid / VideoPlayerModal                                | `src/components/*.tsx`             | Displays retrieved video                                             |
-| OnboardingTooltip                                                    | `src/components/OnboardingTooltip.tsx` | Provides guided walkthroughs for new users.                      |
+| App                                                                  | `src/App.tsx`                      | Root React component                                                 |
+| AppContainer                                                         | `src/components/AppContainer.tsx`  | Manages auth state; renders AuthFlow or ChatInterface               |
+| AuthFlow                                                             | `src/components/AuthFlow.tsx`      | Auth orchestration (login/signup/forgot-password state machine)     |
+| LoginForm / SignupForm / ForgotPasswordForm                          | `src/components/*.tsx`             | Auth forms with validation and API integration                       |
+| ChatInterface                                                        | `src/components/ChatInterface.tsx` | Main chat orchestrator; manages RAG flow, sessions, LLM streaming, video selection |
+| ChatSidebar                                                          | `src/components/ChatSidebar.tsx`   | Session list navigation with new/delete actions                      |
+| ChatHeader                                                           | `src/components/ChatHeader.tsx`    | Session title display, sidebar toggle, user menu with sign out      |
+| ChatMessages                                                         | `src/components/ChatMessages.tsx`  | Message list with auto-scroll; renders MarkdownMessage components   |
+| ChatInput                                                            | `src/components/ChatInput.tsx`     | Message input with video RAG toggle and stop button                 |
+| ChatStatusIndicators                                                 | `src/components/ChatStatusIndicators.tsx` | RAG phase indicators, retrieval metrics, video grid toggle  |
+| VideoCandidateGrid                                                   | `src/components/VideoCandidateGrid.tsx` | Displays retrieved screen recordings with selection (max 3)    |
+| VideoPlayerModal                                                     | `src/components/VideoPlayerModal.tsx` | Modal for playing selected videos with sequence support         |
+| MarkdownMessage                                                      | `src/components/MarkdownMessage.tsx` | Renders markdown content with syntax highlighting                 |
+| ModelDownloadDialog                                                  | `src/components/ModelDownloadDialog.tsx` | LLM model download UI with progress tracking                  |
+| SettingsDialog                                                       | `src/components/SettingsDialog.tsx` | User settings configuration modal                                   |
+| OnboardingTooltip                                                    | `src/components/OnboardingTooltip.tsx` | Guided walkthrough using react-joyride                         |
 
 ### 2.4. Services (Renderer)
 
 | Service        | Path                        | Responsibility                                                                  |
 |----------------|-----------------------------|---------------------------------------------------------------------------------|
-| AuthService    | `src/services/auth.ts`      | Login/signup/reset; will migrate to `ApiClient`                                 |
-| ApiRequest     | `src/services/apiRequest.ts`       | Unified HTTP wrapper (auth header, retry/backoff, streaming)                    |
-| LlmService     | `src/services/llm.ts`       | On-device LLM query abstraction (streaming) via Preload                         |
-| CollectionService | `src/services/collection.ts` | Communicates with the VectorDB API to search, retrieve, and manage chat and screen data. |
-| EmbeddingService | `src/services/embedding.ts` | Calls Main process APIs to generate embeddings for text queries or context. |
-| MemoryService  | `src/services/memory.ts`    | Text/video “memory” index/list/remove; decrypt & assemble for playback          |
-| ProcessingStatus | `src/services/processing-status.ts` | Propagates RAG stage events to the UI. |
-| RecorderProvider | `src/recording/provider.tsx` | Manages screen recording, video chunking, and the background embedding queue. |
+| AuthService    | `src/services/auth.ts`      | Login/signup/logout/token refresh; localStorage token management; password reset |
+| ApiRequest     | `src/utils/apiRequest.ts`   | Unified HTTP wrapper with auth headers, token refresh, and error handling      |
+| ChatService    | `src/services/chat.ts`      | Chat session and message CRUD operations with automatic encryption/decryption   |
+| LLMService     | `src/services/llm.ts`       | Singleton service for LLM communication via IPC; handles streaming, sessions, title generation |
+| CollectionService | `src/services/collection.ts` | VectorDB interface for RAG; manages chat embeddings and screen recording vectors |
+| EmbeddingService | `src/services/embedding.ts` | Singleton service for text/video embeddings (DRAGON query/context, CLIP video) |
+| MemoryService  | `src/services/memory.ts`    | Message bundling with sliding window; stores conversation embeddings in VectorDB |
+| ProcessingStatusService | `src/services/processing-status.ts` | Event-driven service tracking RAG pipeline phases (understanding, searching, processing, generating) |
+| QueryTransformationService | `src/services/query-transformation.ts` | Transforms vague queries into specific search keywords using LLM with confidence scoring |
+| RecorderProvider | `src/recording/provider.tsx` | React context provider managing screen recording state and lifecycle |
 
-### 2.5. State Models (Stores)
+### 2.5. State Management
 
-| Store          | Path                       | Core State / Actions                                          |
-|----------------|----------------------------|---------------------------------------------------------------|
-| ChatStore      | `src/stores/chat.ts`       | `threads`, `messagesByThread`, `activeThreadId`, `send(text)` |
-| RecordingStore | `src/stores/recording.ts`  | `isRecording`, `chunks`, `start()`, `stop()`                  |
-| MemoryStore    | `src/stores/memory.ts`     | `items`, `refresh()`, `delete(id)`                            |
+The application uses React's built-in state management with hooks and context providers instead of dedicated state management libraries.
+
+| State Management Pattern | Location | Managed State |
+|--------------------------|----------|---------------|
+| Component Local State (useState) | `src/components/ChatInterface.tsx` | Sessions, messages, current session, sidebar state, video candidates, run state |
+| Component Local State (useState) | `src/components/AuthFlow.tsx` | Auth state (login/signup/forgot-password), form data, loading states |
+| Context Provider | `src/recording/provider.tsx` | Recording state, video chunks, embedding queue |
+| Service Singletons | `src/services/llm.ts`, `src/services/embedding.ts` | LLM sessions, active streams, model availability |
+| Event Emitter Pattern | `src/services/processing-status.ts` | RAG pipeline phase events, retrieval metrics |
+| localStorage | `src/services/auth.ts` | Auth tokens, user data (encrypted chat data stored server-side) |
 
 
 ### 2.6. Local LLM Integration
-The application integrates an on-device LLM (Gemma 3 4B Multimodal) running via Ollama in the Main process for privacy-preserving AI assistance with multimodal support.
+The application integrates an on-device LLM (Gemma 3 4B) running via Ollama in the Main process for privacy-preserving AI assistance with multimodal support.
 
 #### Architecture
-- **Main Process**: Hosts OllamaManager, ElectronOllama server, and model lifecycle
-- **Preload**: Exposes safe IPC bridge (`window.llmAPI`)
-- **Renderer**: LLMService singleton consumes streamed responses
+- **Main Process**: Hosts OllamaManager, ElectronOllama server for managing Ollama lifecycle
+- **Preload**: Exposes safe IPC bridge (`window.llmAPI`) for renderer-to-main communication
+- **Renderer**: LLMService singleton consumes streamed responses and manages client-side sessions
 
 #### Key Components
 | Component        | Path                          | Responsibility                                              |
 |------------------|-------------------------------|-------------------------------------------------------------|
-| OllamaManager    | `src/llm/ollama-manager.ts`   | Model management, session control, multimodal inference     |
-| ElectronOllama   | `electron-ollama` (npm)       | Manages embedded Ollama server lifecycle and binary downloads |
-| ModelDownloader  | `src/utils/downloader.ts`     | Downloads embedding models (~832MB total) to userData       |
-| LLMService       | `src/services/llm.ts`         | Renderer-side singleton API (streaming, session control)    |
-| VideoFrameExtractor | `src/utils/video-frame-extractor.ts` | Extracts frames from videos using FFmpeg for multimodal input |
+| OllamaManager    | `src/llm/ollama-manager.ts`   | Chat interface to Ollama, session/system prompts, streaming, multimodal (images) support |
+| ElectronOllama   | `electron-ollama` (npm)       | Manages embedded Ollama server lifecycle, binary downloads, and server process |
+| LLMService       | `src/services/llm.ts`         | Renderer-side singleton API; IPC bridge for streaming, sessions, title generation |
+| VideoFrameExtractor | `src/utils/video-frame-extractor.ts` | Extracts frames from videos using FFmpeg for multimodal input (base64 encoding) |
 
 #### Model Details
-- **LLM**: Gemma 3 4B (Q4_0 quantization via Ollama, ~4.13 GB)
-- **Features**: Multimodal support (text + images), streaming responses, session management
+- **LLM**: Gemma 3 4B (`gemma3:4b` via Ollama)
+- **Features**: Multimodal support (text + base64 images), streaming responses, per-session system prompts
 - **Context Size**: 128k tokens
+- **Host**: Local Ollama server at `http://localhost:11434`
 
 ### 2.7. Embedding Extraction
 We use dual embedding systems for different data types: DRAGON encoders for text chat embeddings and CLIP for video frame embeddings.
 
 #### Text Embeddings (DRAGON)
-DRAGON (Dense Retrieval Augmented Generation Optimization Network) uses separate query and context encoders running via `@xenova/transformers` with ONNX Runtime in Node.js environment.
+DRAGON (Dense Retrieval Augmented Generation Optimization Network) uses separate query and context encoders running via `@xenova/transformers` with ONNX Runtime in Node.js environment (Main process). Returns 768-dimensional embeddings.
 
 #### Video Embeddings (CLIP)
-CLIP ViT-B/32 model runs in a dedicated browser worker window using `onnxruntime-web` for frame-level video embeddings with WebGPU acceleration support.
+CLIP ViT-B/32 model runs in a dedicated browser worker window using `onnxruntime-web` for frame-level video embeddings with WebGPU acceleration support. Returns 512-dimensional embeddings.
 
 #### Key Components
 | Component                | Path                                  | Responsibility                                           |
 |--------------------------|---------------------------------------|----------------------------------------------------------|
-| EmbeddingManager         | `src/llm/embedding.ts`                | Manages DRAGON query/context encoders using ONNX Runtime Node.js |
-| ClipVideoEmbedder        | `src/embedding/ClipVideoEmbedder.ts`  | Manages CLIP ViT-B/32 model for video frame embeddings  |
-| VideoFrameSampler        | `src/embedding/video-sampler.ts`      | Uniformly samples frames from video blobs (center-crop)  |
-| ONNXWebConfig            | `src/embedding/ort.ts`                | Configures onnxruntime-web with WASM paths and settings  |
-| ModelDownloader          | `src/utils/downloader.ts`             | Downloads models from S3 to userData directory           |
-| VideoFrameExtractor      | `src/utils/video-frame-extractor.ts`  | Server-side FFmpeg frame extraction at configurable FPS  |
+| EmbeddingService         | `src/services/embedding.ts`           | Renderer-side singleton API for DRAGON query/context and CLIP video embeddings via IPC |
+| EmbeddingManager         | `src/llm/embedding.ts`                | Main process manager for DRAGON query/context encoders using ONNX Runtime Node.js |
+| ClipVideoEmbedder        | `src/embedding/ClipVideoEmbedder.ts`  | Manages CLIP ViT-B/32 model for video frame embeddings in renderer |
+| VideoFrameSampler        | `src/embedding/video-sampler.ts`      | Uniformly samples frames from video blobs (center-crop) at 1 FPS |
+| ONNXWebConfig            | `src/embedding/ort.ts`                | Configures onnxruntime-web with WASM paths and WebGPU settings |
+| ModelDownloader          | `src/utils/downloader.ts`             | Downloads DRAGON models (~832MB total) from S3 to userData directory |
+| VideoFrameExtractor      | `src/utils/video-frame-extractor.ts`  | Main process FFmpeg frame extraction at configurable FPS |
 
 #### Model Details
 | Model                    | Size      | Purpose                           | Runtime Environment    |
@@ -987,8 +1008,9 @@ model-bakery==1.19.5
 * Coverage Goals:
   * Database Models: 80%
   * Views and Serializers: 90%
-* Testing Results (Test Date: 10/31)
-  <img width="1000" alt="Image" src="https://github.com/user-attachments/assets/3d5ff1af-e6ee-43c7-afef-aab65fc2a74d" />
+* Testing Results (Test Date: 11/30)
+<img width="701" height="776" alt="Screenshot 2025-11-30 at 10 36 57 PM" src="https://github.com/user-attachments/assets/878a2d6a-a793-47f9-8d02-08b3c9e6a632" />
+
 
 
 ### VectorDB
