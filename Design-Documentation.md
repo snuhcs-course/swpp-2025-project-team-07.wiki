@@ -22,6 +22,7 @@
 | 1.17    | 2025-11-16 | leejoey0921  | Update Backend API docs                   |
 | 1.18    | 2025-11-16 | YongHyeon02  | Update Frontend testing plan              |
 | 1.19    | 2025-11-30 | YongHyeon02  | Update Frontend design (2.3, 2.4, 2.7)    |
+| 1.20    | 2025-11-30 | leejoey0921  | Update all ERD diagrams                   |
 ---
 # System Design
 
@@ -165,13 +166,15 @@ CLIP ViT-B/32 model runs in a dedicated browser worker window using `onnxruntime
 ## 3. API Server Design
 
 ### 3.1. Class Diagrams
-<img width="1000" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121341" src="https://github.com/user-attachments/assets/cdcf4b3b-c046-46a5-9379-20076be6c1ee" />
+<img width="6061" height="3622" alt="Private-GPT Sequence-2025-11-30-131402" src="https://github.com/user-attachments/assets/72ac46f4-7d47-4bbd-b78f-2ee32f645cf8" />
+
 
 * The API Server's operation revolves around the `User` class. As we follow the standard MVT architecture, we have the `User` model and multiple `Views` for signup, login, logout, and retrieving the user profile. We do not have any `Templates` as our application only responds with JSON data.
 * Each user owns JWT tokens for authentication, and Collections that contain metadata for querying the VectorDB.
 
 ### 3.2. Database Models
-<img width="1000" alt="Untitled diagram _ Mermaid Chart-2025-10-05-121223" src="https://github.com/user-attachments/assets/655e693a-2547-4ec5-85f5-ce554e157bd9" />
+<img width="1000" alt="Private-GPT Sequence-2025-11-30-124804" src="https://github.com/user-attachments/assets/69ed6f11-8a95-44f1-94cb-4e2ec9e1e551" />
+
 
 ### 3.3. API Specifications
 http://ec2-3-35-36-43.ap-northeast-2.compute.amazonaws.com:8000/swagger/
