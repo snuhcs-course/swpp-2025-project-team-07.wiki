@@ -23,8 +23,8 @@
 | 1.18    | 2025-11-16 | YongHyeon02  | Update Frontend testing plan              |
 | 1.19    | 2025-11-30 | YongHyeon02  | Update Frontend design (2.3, 2.4, 2.7)    |
 | 1.20    | 2025-11-30 | leejoey0921  | Update all ERD diagrams                   |
-| 1.20    | 2025-11-30 | leejoey0921  | Update all server API docs and testing    |
-| 1.20    | 2025-11-30 | leejoey0921  | Update Frontend design                    |
+| 1.21    | 2025-11-30 | leejoey0921  | Update all server API docs and testing    |
+| 1.22    | 2025-11-30 | leejoey0921  | Update Frontend design                    |
 ---
 # System Design
 
