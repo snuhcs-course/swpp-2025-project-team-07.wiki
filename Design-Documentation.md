@@ -25,6 +25,7 @@
 | 1.20    | 2025-11-30 | leejoey0921  | Update all ERD diagrams                   |
 | 1.21    | 2025-11-30 | leejoey0921  | Update all server API docs and testing    |
 | 1.22    | 2025-11-30 | leejoey0921  | Update Frontend design                    |
+| 1.23    | 2025-12-07 | leejoey0921  | Update Server test coverage               |
 ---
 # System Design
 
@@ -1008,8 +1009,9 @@ model-bakery==1.19.5
 * Coverage Goals:
   * Database Models: 80%
   * Views and Serializers: 90%
-* Testing Results (Test Date: 11/30)
-<img width="701" height="776" alt="Screenshot 2025-11-30 at 10 36 57 PM" src="https://github.com/user-attachments/assets/878a2d6a-a793-47f9-8d02-08b3c9e6a632" />
+* Testing Results (Test Date: 12/07)
+
+<img width="700" height="765" alt="Screenshot 2025-12-07 at 11 24 56 PM" src="https://github.com/user-attachments/assets/0a82b82f-52ca-49ce-b19c-c2a76639ee95" />
 
 
 
