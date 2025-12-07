@@ -803,6 +803,11 @@ Clone differentiates itself by making your entire digital history searchable and
   - Placeholder: "Type your message..."
   - Multi-line support (Shift+Enter for new line)
   - Auto-resize up to max height, then scrollable
+- **Model Selector Dropdown:**
+  - Pill-shaped button showing current model name
+  - Chevron down icon indicating dropdown
+  - Dropdown menu with available models
+  - Checkmark icon on selected model
 - **Send/Stop Button:**
   - Send button (paper plane icon) when idle
   - Stop button (square icon) during AI response
@@ -818,6 +823,7 @@ Clone differentiates itself by making your entire digital history searchable and
 - Click three-dot menu → Delete chat
 - Click Video search toggle → Enable/disable video context
 - Click Start/Stop → Control screen recording
+- Click Model selector → Open dropdown to switch LLM provider
 - Click video thumbnail → Select/deselect for context
 - Click expand icon → Preview video in modal
 - Click Generate → Send selected videos to LLM
@@ -828,7 +834,9 @@ Clone differentiates itself by making your entire digital history searchable and
 - Long response time: Show loading indicator with status phases
 
 **UI Reference:**  
-<img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 41 04" src="https://github.com/user-attachments/assets/1d8c29bb-d1fd-4316-aa06-e1d6178cd91a" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 13 25 28" src="https://github.com/user-attachments/assets/fc0dcefd-b95f-4586-a923-2439cceaac8d" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 13 25 34" src="https://github.com/user-attachments/assets/822cd3e0-6125-44e0-a4b1-80f9ad4f2b3d" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 13 27 46" src="https://github.com/user-attachments/assets/650981c8-9788-46cf-8c66-a1a113d3d789" />
 
 
 
