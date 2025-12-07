@@ -16,18 +16,20 @@
      - [Epic 5: Chat Session Management](#epic-5-chat-session-management)
 6. [Non-functional Requirements](#non-functional-requirements)
 7. [User Interface Requirements](#user-interface-requirements)
+8. [Navigation Flow](#navigation-flow)
 
 # Document Revision History
 
-| Version | Date       | Username     | Key Changes                               |
-|---------|------------|--------------|-------------------------------------------|
-| 1.0     | 2025-09-23 | leejoey0921  | Initial Draft [no contents]               |
-| 1.1     | 2025-10-04 | Jun-0913     | Initial Version                           |
-| 1.2     | 2025-10-05 | cloneisme    | Update non-functional requirements.       |
-| 1.3     | 2025-10-06 | cloneisme    | Update logo.                              |
-| 1.4     | 2025-10-30 | Jun-0913     | Add Epic 7(about landing page)            |
-| 1.5     | 2025-11-01 | Jun-0913     | Revise Data Flow Visualization            |
-| 2.0     | 2025-11-30 | Jack-Chun    | Major revision aligned with UAT documents |
+| Version | Date       | Username     | Key Changes                                 |
+|---------|------------|--------------|---------------------------------------------|
+| 1.0     | 2025-09-23 | leejoey0921  | Initial Draft [no contents]                 |
+| 1.1     | 2025-10-04 | Jun-0913     | Initial Version                             |
+| 1.2     | 2025-10-05 | cloneisme    | Update non-functional requirements.         |
+| 1.3     | 2025-10-06 | cloneisme    | Update logo.                                |
+| 1.4     | 2025-10-30 | Jun-0913     | Add Epic 7(about landing page)              |
+| 1.5     | 2025-11-01 | Jun-0913     | Revise Data Flow Visualization              |
+| 2.0     | 2025-11-30 | Jack-Chun    | Major revision aligned with UAT documents   |
+| 2.1     | 2025-12-07 | Jack-Chun    | Supplemented the User Interface Requiremnts |
 
 
 # Project Abstract
@@ -638,8 +640,7 @@ Clone differentiates itself by making your entire digital history searchable and
 - Network error: Display "Connection failed. Please try again"
 - Empty fields: Display "Please fill in all fields"
 
-**UI Reference:**
-
+**UI Reference:**  
 <img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 40 33" src="https://github.com/user-attachments/assets/2ce7dcee-021c-454b-a735-8e6f1662c1d1" />
 
 
@@ -671,12 +672,97 @@ Clone differentiates itself by making your entire digital history searchable and
 - Email already exists: Display "user with this email already exists."
 - Weak password: Display password requirements
 
-**UI Reference:**
-
+**UI Reference:**  
 <img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 40 43" src="https://github.com/user-attachments/assets/c4882585-ce1b-4dee-957a-bc9bdec3065a" />
 
 
-### 3. Main Chat Interface
+### 3. Forgot Password Screen
+**Purpose:** Two-step password reset flow for users who forgot their password.
+
+**Layout & Components:**
+
+**Step 1 - Email Request:**
+- **Header:** "Reset Password"
+- **Subtitle:** "Enter your email to receive a reset code"
+- **Email Field:** Input with envelope icon
+- **Send Code Button:** Full-width primary button
+- **Back to Login Link:** Returns to sign in screen
+
+**Step 2 - OTP Verification & New Password:**
+- **Header:** "Enter Reset Code"
+- **OTP Input:** 6-digit code input field
+- **New Password Field:** Password input with strength requirements
+- **Confirm Password Field:** Must match new password
+- **Reset Password Button:** Full-width primary button
+- **Resend Code Link:** Request new OTP
+
+**User Interactions:**
+- Enter email → Receive 6-digit OTP via email
+- Enter OTP + new password → Password reset complete
+- Animated transition between steps
+
+**Error Handling:**
+- Invalid email: Display validation error
+- Invalid OTP: Display "Invalid or expired code"
+- Password mismatch: Display "Passwords do not match"
+- Success: Redirect to login with success message
+
+**UI Reference:**  
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 43 02" src="https://github.com/user-attachments/assets/071b058b-2596-4db9-8b16-32f698ea6ef9" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 43 23" src="https://github.com/user-attachments/assets/a1e0e6a8-868d-4ce9-993c-939d878f039e" />
+
+
+### 4. Onboarding Tour
+**Purpose:** Guided walkthrough for first-time users to learn key features.
+
+**Layout & Components:**
+
+**Tooltip Card:**
+- Dark themed card (zinc-800 background)
+- Rounded corners with shadow
+- Max width: 400px
+- Arrow pointing to target element
+
+**Header:**
+- Step title (bold, large text)
+- Close button (X icon) in top-right corner
+
+**Content:**
+- Step description text
+- Supportive instructions
+
+**Footer:**
+- Back button with arrow icon (hidden on first step)
+- Next/Finish button with arrow icon
+- Separated by border line
+
+**Onboarding Steps:**
+
+| Step | Target | Title | Content |
+|------|--------|-------|---------|
+| 1 | Recording button | "Start recording" | "Record your screen to share context with Clone." |
+| 2 | Chat input | "Chat with Clone" | "Ask Clone about things you want to recall from screen recordings or your past chat history." |
+| 3 | Video search toggle | "Toggle video search" | "Enable searching through your screen recordings for more context, disable it for faster responses." |
+
+**Behavior:**
+- Automatically starts on first login (if `onboarding_completed` not in localStorage)
+- Skipping or completing sets `onboarding_completed = 'true'` in localStorage
+- Overlay prevents interaction with background elements
+- Cannot be closed by clicking outside or pressing Escape
+
+**User Interactions:**
+- Click "Next" → Advance to next step
+- Click "Back" → Return to previous step (hidden on step 1)
+- Click "X" → Skip tour and mark as completed
+- Click "Finish" → Complete tour (on last step)
+
+**UI Reference:**  
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 44 34" src="https://github.com/user-attachments/assets/fafb0c19-2db5-4052-99fc-cae26d52caf2" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 44 37" src="https://github.com/user-attachments/assets/52209367-cb2f-43b8-9df8-b334934ea1bf" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 44 41" src="https://github.com/user-attachments/assets/aebbec92-0b4d-4b60-a349-85752fb0e1cf" />
+
+
+### 5. Main Chat Interface
 **Purpose:** Primary workspace for AI conversations with context-aware assistance.
 
 **Layout & Components:**
@@ -723,26 +809,6 @@ Clone differentiates itself by making your entire digital history searchable and
   - Disabled state when input is empty
 - **Helper Text:** "Press Enter to send, Shift + Enter for new line"
 
-**Video Selection Interface (when video search returns results):**
-- **Video Grid:**
-  - 6 videos per page (3 columns × 2 rows)
-  - Max 3 pages (18 total videos)
-  - Auto-playing muted thumbnails
-- **Selection UI:**
-  - Emerald green border on selected videos
-  - Max 3 videos selectable
-  - Selection counter
-- **Preview Modal:**
-  - Expand icon (Maximize2) to open preview
-  - Full video player with controls
-  - Close with Escape or X button
-- **Pagination:**
-  - "Page 1 of N" display
-  - Previous/Next buttons
-- **Generate Button:**
-  - Enabled when 1-3 videos selected
-  - Disabled when no videos selected
-
 **User Interactions:**
 - Click "＋ New Chat" → Start a new conversation (currentSessionId = null)
 - Click on chat in sidebar → Switch to that conversation
@@ -761,13 +827,12 @@ Clone differentiates itself by making your entire digital history searchable and
 - LLM inference failure: Display "Unable to generate response. Please try again."
 - Long response time: Show loading indicator with status phases
 
-**UI Reference:**
-
+**UI Reference:**  
 <img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 41 04" src="https://github.com/user-attachments/assets/1d8c29bb-d1fd-4316-aa06-e1d6178cd91a" />
 
 
 
-### 4. Delete Confirmation Dialog
+### 6. Delete Confirmation Dialog
 **Purpose:** Confirmation before permanently deleting a chat session.
 
 **Layout & Components:**
@@ -780,12 +845,11 @@ Clone differentiates itself by making your entire digital history searchable and
 - Click "Cancel" → Close dialog, session preserved
 - Click "Delete" → Delete session, return to empty state
 
-**UI Reference:**
-
+**UI Reference:**  
 <img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 41 34" src="https://github.com/user-attachments/assets/c8e1dc7e-9609-453d-8c46-bc3f06c8309e" />
 
 
-### 5. Settings Screen
+### 7. Settings Screen
 **Purpose:** User profile and application configuration.
 
 **Layout & Components:**
@@ -829,26 +893,280 @@ Clone differentiates itself by making your entire digital history searchable and
 - Network error on save: Display "Failed to save changes" with retry option
 - Successful save: Display "Profile updated successfully" toast notification
 
-**UI Reference:**
-
+**UI Reference:**  
 <img width="1000" height="646.4" alt="Screenshot 2025-11-30 at 22 41 46" src="https://github.com/user-attachments/assets/3c81c58d-8cac-410d-8aaf-6344b380fd88" />
+
+
+### 8. Chat Status Indicators
+**Purpose:** Multi-phase processing status display during AI response generation.
+
+**Layout & Components:**
+
+**Phase Indicator Card:**
+- Rounded card with colored border (phase-specific)
+- Emoji icon on the left
+- Phase label (bold) and description text
+- Spinning loader on the right
+
+**Processing Phases (Local LLM - Ollama):**
+
+| Phase | Emoji | Label | Description | Accent Color |
+|-------|-------|-------|-------------|--------------|
+| Understanding | 🤔 | "Understanding your request..." | "Analyzing the requirements for the video search" | Lime |
+| Searching | 🔍 | "Searching your memories..." | "Encrypted recall in progress" | Blue |
+| Processing | 🔐 | "Processing securely..." | "All data stays encrypted end-to-end" | Purple |
+| Generating | ✨ | "Thinking about the best response for you..." | "Carefully combining context into a response" | Amber |
+
+**Processing Phases (Cloud LLM - OpenAI):**
+
+| Phase | Emoji | Label | Description | Accent Color |
+|-------|-------|-------|-------------|--------------|
+| Understanding | 🤔 | "Understanding your request..." | "Analyzing the requirements for the video search" | Lime |
+| Searching | 🔍 | "Searching your memories..." | "Retrieving relevant context" | Blue |
+| Processing | ☁️ | "Processing with cloud LLM..." | "Data is sent to the cloud LLM for processing" | Purple |
+| Generating | ✨ | "Thinking about the best response for you..." | "Carefully combining context into a response" | Amber |
+
+**Error State:**
+- Warning emoji (⚠️)
+- Red destructive styling
+- Error message: "Secure processing interrupted: {error message}"
+
+**Video Candidates Section (when videos found):**
+- Dashed border container with rounded corners
+- Header: "Related video candidates"
+- Instructions: "Select 1–3 videos to use for this answer. If none of these videos match what you intended, stop and please try describing the video again using more specific words."
+- Embedded VideoCandidateGrid component
+- Selection counter: "{n} of 3 selected."
+- "Answer with selected videos" button
+
+**Empty Video State:**
+- Dashed border container
+- Message: "No related videos were found. If you have a specific video in mind, please describe it in more detail (for example, key scenes, actions, or timing)."
+
+**Stop Indicator:**
+
+| State | Emoji | Label | Description |
+|-------|-------|-------|-------------|
+| Stopping | 🛑 | "Stopping response..." | "Finishing up with the model—almost done." |
+| Stopped | 🛑 | "Response stopped" | "You can send a new one." |
+
+**User Interactions:**
+- Observe status → Understand current processing stage
+- Wait for completion → See final response
+- On error → Retry or modify query
+
+**UI Reference:**  
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 55 51" src="https://github.com/user-attachments/assets/82add449-00f9-4438-8d71-0837d0b5f740" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 56 49" src="https://github.com/user-attachments/assets/087a7f4f-759d-46ea-9b70-acf88ba419c1" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 57 11" src="https://github.com/user-attachments/assets/5311aebd-d972-4978-a971-ebd708dcb69f" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 58 08" src="https://github.com/user-attachments/assets/a3ad16fc-1fdf-4753-a123-e64829b0ed20" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 13 01 22" src="https://github.com/user-attachments/assets/67fed927-61b1-403f-a8ca-d24153b1d310" />
+
+
+### 9. Video Candidate Grid
+**Purpose:** Grid display of video candidates from screen recordings for context selection.
+
+**Layout & Components:**
+
+**Grid Layout:**
+- 3 columns × 2 rows = 6 videos per page
+- Maximum 3 pages (18 videos total)
+- Responsive spacing
+
+**Video Thumbnail:**
+- Auto-playing muted video loop
+- Aspect ratio preserved
+- Rounded corners
+
+**Selection Overlay:**
+- Checkbox icon (top-left corner)
+- Selection number badge (1, 2, or 3)
+- Emerald green border and shadow when selected
+
+**Expand Button:**
+- Maximize icon (top-right corner)
+- Opens Video Player Modal on click
+
+**Pagination Controls:**
+- "Page X of Y" display
+- Previous/Next buttons
+- Disabled states at boundaries
+
+**Selection Rules:**
+- Minimum: 1 video required to generate
+- Maximum: 3 videos can be selected
+- Click thumbnail to toggle selection
+
+**Visual States:**
+
+| State | Border | Icon |
+|-------|--------|------|
+| Unselected | None | Circle |
+| Selected | Emerald green with shadow | Check with number |
+| Hover | Gray | - |
+
+**User Interactions:**
+- Click thumbnail → Toggle video selection
+- Click expand icon → Open video preview modal
+- Click Previous/Next → Navigate between pages
+
+**UI Reference:**  
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 57 21" src="https://github.com/user-attachments/assets/eccba3c7-344c-4036-afa8-72e37ae18e20" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 57 41" src="https://github.com/user-attachments/assets/41744c1a-89e2-47d5-8783-fdf64f49df26" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 58 36" src="https://github.com/user-attachments/assets/4a659606-3aea-4909-a79b-a30df07c52e6" />
+
+
+### 10. Video Player Modal
+**Purpose:** Full-screen video preview for screen recordings.
+
+**Layout & Components:**
+
+**Modal Overlay:**
+- Dark backdrop with fade animation
+- Click outside to close
+
+**Video Container:**
+- Full video player with native controls
+- Auto-play on open (muted)
+- Play/pause, seek, volume, fullscreen controls
+
+**Header:**
+- Title: "Video preview"
+- Close button (X icon)
+
+**Animation:**
+- Scale and fade entrance effect
+- Smooth exit animation
+
+**User Interactions:**
+- Click expand icon on video thumbnail → Open modal
+- Press Escape key → Close modal
+- Click X button → Close modal
+- Click backdrop → Close modal
+- Video controls → Play, pause, seek, fullscreen
+
+**UI Reference:**  
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 12 57 57" src="https://github.com/user-attachments/assets/bf4cfbff-6074-4ccd-8570-8ca377a5e1c1" />
+
+
+### 11. Model Download Dialog
+**Purpose:** LLM model download management with progress tracking.
+
+**Layout & Components:**
+
+**Header:**
+- Title: "Model Download Required"
+- Informational icon
+
+**Model Information:**
+- Model name: "Gemma 3 4B (Multimodal)"
+- Components: Main LLM + Embedders
+- Total size: ~6.9 GB
+
+**Progress Section:**
+- Progress bar with percentage
+- Download speed (MB/s)
+- ETA calculation
+- Transferred/Total bytes display
+
+**Action Buttons:**
+- "Download" button (initiates download)
+- "Cancel" button (during download)
+- "Retry" button (on error)
+- "Close" button (after completion)
+
+**States:**
+
+| State | Display | Actions |
+|-------|---------|---------|
+| Idle | Model info | Download button |
+| Downloading | Progress bar, speed, ETA | Cancel button |
+| Completed | Success message | Close button |
+| Error | Error message | Retry button |
+
+**User Interactions:**
+- Click "Download" → Start model download
+- Click "Cancel" → Abort download (with confirmation)
+- Progress updates in real-time
+- Close button disabled during download
+
+**UI Reference:**  
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 13 12 53" src="https://github.com/user-attachments/assets/93ab6e90-0e4f-4511-aa20-31db2d12db69" />
+<img width="1000" height="646.4" alt="Screenshot 2025-12-07 at 13 12 59" src="https://github.com/user-attachments/assets/14bad983-1ad4-4685-b4ed-ddc13d7f7e7c" />
 
 
 
 ## Navigation Flow
 
 ```
-Sign In Screen
-    ↓ (successful login)
-Main Chat Interface (default landing)
-    ↔ (sidebar) Chat History
-    → (new chat) Empty state with greeting
-    → (profile icon) Settings
-        → Profile / Appearance / Notifications / Privacy tabs
-    → (three-dot menu) Delete confirmation dialog
+┌─────────────────────────────────────────────────────────────────┐
+│                     AUTHENTICATION FLOW                         │
+└─────────────────────────────────────────────────────────────────┘
 
-Sign Up → Main Chat Interface (auto-login on success)
+Sign In Screen
+    ├── (click "Sign up") → Sign Up Screen → Main Chat Interface
+    ├── (click "Forgot password?") → Forgot Password Screen
+    │       ├── Step 1: Enter email → Send OTP
+    │       └── Step 2: Enter OTP + new password → Sign In Screen
+    └── (successful login) → Main Chat Interface
 
 Returning users:
-App Launch → (session persisted) → Main Chat Interface
+    App Launch → (session persisted) → Main Chat Interface
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                      ONBOARDING (First-Time Users)              │
+└─────────────────────────────────────────────────────────────────┘
+
+First Login (onboarding_completed !== 'true'):
+    Main Chat Interface → Onboarding Tour
+        ├── Step 1: Recording button → "Start recording"
+        ├── Step 2: Chat input → "Chat with Clone"
+        ├── Step 3: Video search toggle → "Toggle video search"
+        └── (Finish/Skip) → Set onboarding_completed = 'true' → Main Chat Interface
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                      MAIN CHAT INTERFACE                        │
+└─────────────────────────────────────────────────────────────────┘
+
+Main Chat Interface
+    │
+    ├── Sidebar (Chat History)
+    │       ├── (click "New Chat") → Empty state with greeting
+    │       ├── (click session) → Load conversation
+    │       └── (click ⋯ → Delete) → Delete Confirmation Dialog
+    │
+    ├── Header
+    │       ├── (click Start) → Begin screen recording
+    │       ├── (click Stop) → Stop recording → Processing state
+    │       └── (click avatar) → Profile Dropdown
+    │               ├── Settings → Settings Dialog
+    │               └── Sign out → Sign In Screen
+    │
+    └── Chat Area
+            ├── (send message) → Chat Status Indicators
+            │       ├── Understanding phase (🤔)
+            │       ├── Searching phase (🔍)
+            │       ├── Processing phase (🔐/☁️)
+            │       └── Generating phase (✨) → AI Response
+            │
+            └── (video search enabled + send message)
+                    └── Chat Status Indicators → Video Candidate Grid
+                            ├── (click thumbnail) → Toggle selection
+                            ├── (click expand) → Video Player Modal
+                            │       └── (Escape/X/backdrop) → Back to grid
+                            └── (click "Answer with selected videos") → AI Response
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                        MODEL DOWNLOAD                           │
+└─────────────────────────────────────────────────────────────────┘
+
+First Launch / Model Required:
+    Main Chat Interface → Model Download Dialog
+        ├── (click Download) → Downloading state (progress bar)
+        ├── (click Cancel) → Abort download
+        ├── (error) → Error state → (click Retry)
+        └── (complete) → Close → Main Chat Interface (model ready)
 ```
