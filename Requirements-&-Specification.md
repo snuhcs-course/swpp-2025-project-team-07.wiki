@@ -29,7 +29,8 @@
 | 1.4     | 2025-10-30 | Jun-0913     | Add Epic 7(about landing page)              |
 | 1.5     | 2025-11-01 | Jun-0913     | Revise Data Flow Visualization              |
 | 2.0     | 2025-11-30 | Jack-Chun    | Major revision aligned with UAT documents   |
-| 2.1     | 2025-12-07 | Jack-Chun    | Supplemented the User Interface Requiremnts |
+| 2.1     | 2025-12-07 | Jack-Chun    | Supplemented the User Interface Requirements|
+| 2.2     | 2025-12-07 | YongHyeon02  | Revised accuracy requirement                |
 
 
 # Project Abstract
@@ -585,7 +586,7 @@ Clone differentiates itself by making your entire digital history searchable and
 
 # Non-functional Requirements
 
-* **Personalization Quality:** The RAG-enhanced LLM must successfully retrieve relevant context from screen recordings with at least 80% accuracy for queries about recent activities (within the past week). Responses must demonstrably incorporate user-specific context that generic LLMs cannot provide.
+* **Personalization Quality:** The RAG-enhanced LLM must successfully retrieve relevant context from screen recordings with at least 20% accuracy for queries about recent activities (within a 10-minute recording). Responses must demonstrably incorporate user-specific context that generic LLMs cannot provide.
 
 * **Response Latency:** Standard chat queries must complete within 5 seconds, including search, return, and on-device model inference.
 
